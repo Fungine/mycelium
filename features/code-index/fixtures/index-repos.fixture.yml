@@ -1,0 +1,26 @@
+repos:
+  - name: util-base
+    url: fixtures/repos/util-base
+    kind: util
+    restricted: false
+    deployment: false
+  - name: util-notify
+    url: fixtures/repos/util-notify
+    kind: util
+    restricted: false
+    deployment: false
+  - name: trading-app
+    url: fixtures/repos/trading-app
+    kind: app
+    restricted: false
+    deployment: false
+  - name: portal-ui
+    url: fixtures/repos/portal-ui
+    kind: angular
+    restricted: false
+    deployment: false
+  - name: broken-lib
+    url: fixtures/repos/broken-lib
+    kind: util
+    restricted: false
+    deployment: false

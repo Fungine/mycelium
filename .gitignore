@@ -1,0 +1,18 @@
+# local tooling / agent scratch
+.superpowers/
+.claude/settings.local.json
+
+# code-index: secrets and generated output (never commit)
+features/code-index/podman/.env
+features/code-index/out/
+features/code-index/tmp/
+features/code-index/tools/
+features/code-index/jqassistant/store/
+features/code-index/jqassistant/report/
+
+# build / editor noise
+target/
+*.iml
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,34 @@
+services:
+  neo4j-writer:
+    image: docker.io/library/neo4j:5.26-community
+    container_name: neo4j-writer
+    profiles: ["load"]                     # only up during load.sh
+    ports: ["127.0.0.1:7688:7687"]
+    environment:
+      NEO4J_AUTH: neo4j/${WRITER_PASSWORD}
+      NEO4J_PLUGINS: '["apoc"]'            # downloaded at first start; pre-seed the jar for offline hosts
+      NEO4J_server_memory_heap_max__size: ${HEAP:-2G}
+      NEO4J_server_memory_pagecache_size: ${PAGECACHE:-4G}
+    volumes: ["writer-data:/data", "dumps:/dumps"]
+  neo4j-reader:
+    image: docker.io/library/neo4j:5.26-community
+    container_name: neo4j-reader
+    stop_grace_period: 60s                 # clean shutdown so the swap backup needs no recovery
+    ports: ["127.0.0.1:7474:7474", "127.0.0.1:7687:7687"]
+    environment:
+      NEO4J_AUTH: neo4j/${READER_PASSWORD}
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_server_databases_read__only: "${READER_READONLY-neo4j}"   # key chosen over default_to_read_only: that also locks system (auth bootstrap fails). Empty on first start only, see README
+      NEO4J_dbms_security_procedures_allowlist: "apoc.meta.*"
+      NEO4J_db_transaction_timeout: "30s"
+      NEO4J_server_memory_heap_max__size: ${HEAP:-2G}
+      NEO4J_server_memory_pagecache_size: ${PAGECACHE:-4G}
+    volumes: ["reader-data:/data", "dumps:/dumps"]
+  neo4j-graphify:                          # bake-off only, removed afterwards
+    image: docker.io/library/neo4j:5.26-community
+    container_name: neo4j-graphify
+    profiles: ["pilot"]
+    ports: ["127.0.0.1:7689:7687"]
+    environment: { NEO4J_AUTH: "neo4j/${GRAPHIFY_PASSWORD}" }
+    volumes: ["graphify-data:/data"]
+volumes: { writer-data: {}, reader-data: {}, dumps: {}, graphify-data: {} }

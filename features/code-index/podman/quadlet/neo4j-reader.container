@@ -1,0 +1,29 @@
+# Quadlet twin of the neo4j-reader service in ../compose.yaml. Install: see docs/rollout.md.
+[Unit]
+Description=Neo4j reader (read-only code index)
+
+[Container]
+Image=docker.io/library/neo4j:5.26-community
+ContainerName=neo4j-reader
+# Loopback only. Binding the VM's internal interface (e.g. 10.x.y.z:7474) requires approvals A5 + A6.
+PublishPort=127.0.0.1:7474:7474
+PublishPort=127.0.0.1:7687:7687
+# Secret value is the full "neo4j/<READER_PASSWORD>" string; created out-of-band with `podman secret create`.
+Secret=neo4j-reader-auth,type=env,target=NEO4J_AUTH
+Environment=NEO4J_PLUGINS='["apoc"]'
+# Key chosen over default_to_read_only (that also locks system). Set to empty via a drop-in on the very first start only.
+Environment=NEO4J_server_databases_read__only=neo4j
+Environment=NEO4J_dbms_security_procedures_allowlist=apoc.meta.*
+Environment=NEO4J_db_transaction_timeout=30s
+Environment=NEO4J_server_memory_heap_max__size=2G
+Environment=NEO4J_server_memory_pagecache_size=4G
+Volume=reader-data.volume:/data
+Volume=dumps.volume:/dumps
+StopTimeout=60
+
+[Service]
+Restart=on-failure
+TimeoutStopSec=90
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,2 @@
+self-hosted-runner:
+  labels: [index-host, podman, fixture-ci]

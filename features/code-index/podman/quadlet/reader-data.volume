@@ -1,0 +1,3 @@
+[Volume]
+# VOLP default "podman": scripts/lib.sh expects ${VOLP}_<vol> (adm/dsh mount these by name)
+VolumeName=podman_reader-data

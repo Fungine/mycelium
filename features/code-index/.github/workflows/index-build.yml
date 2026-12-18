@@ -1,0 +1,147 @@
+# Two-stage so repo code never meets a secret:
+#   clone  : holds INDEX_REPO_TOKEN (environment secret), runs no repo code, uploads sources (1 day).
+#   build  : UNTRUSTED (runs mvn on repo code). References NO secrets at all, Neo4j or otherwise.
+name: index-build
+on:
+  schedule: [{cron: "17 2 * * *"}]
+  workflow_dispatch:
+    inputs:
+      repos-file:
+        description: Repos yml, relative to features/code-index/
+        default: index-repos.yml
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: features/code-index
+env:
+  REPOS_FILE: ${{ inputs.repos-file || 'index-repos.yml' }}
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - id: m
+        run: |
+          case "$REPOS_FILE" in /*|*..*) echo "::error::repos-file must be a relative path without .."; exit 1;; esac
+          if [ ! -f "$REPOS_FILE" ]; then
+            [ "$GITHUB_EVENT_NAME" = schedule ] || { echo "::error::$REPOS_FILE not found"; exit 1; }
+            echo "::notice::$REPOS_FILE not found (rollout not enabled yet), nothing to build"
+            echo 'matrix={"name":[]}' >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          yq -e '.repos[].name | select(test("^[A-Za-z0-9._-]+$") | not)' "$REPOS_FILE" >&2 && { echo "::error::bad repo name"; exit 1; }
+          echo "matrix=$(yq -o=json -I0 '{"name": [.repos[].name]}' "$REPOS_FILE")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: index-repos, path: "features/code-index/${{ env.REPOS_FILE }}", if-no-files-found: ignore}
+  clone:
+    needs: setup
+    if: needs.setup.outputs.matrix != '{"name":[]}'
+    runs-on: ubuntu-latest
+    environment: index-build   # holds INDEX_REPO_TOKEN; deployment branches: default branch only
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Install gitleaks
+        run: |
+          v=8.30.1; b=gitleaks_${v}_linux_x64.tar.gz; u=https://github.com/gitleaks/gitleaks/releases/download/v$v
+          curl -fsSL -O "$u/$b" -O "$u/gitleaks_${v}_checksums.txt"
+          grep " $b\$" "gitleaks_${v}_checksums.txt" | sha256sum -c -
+          sudo tar -xzf "$b" -C /usr/local/bin gitleaks
+      - name: Clone ${{ matrix.name }}
+        env:
+          INDEX_REPO_TOKEN: ${{ secrets.INDEX_REPO_TOKEN }}
+          NAME: ${{ matrix.name }}
+        run: |
+          # No repo code runs here. A failure for one repo is a warning: its build leg then takes build.sh's stale/missing path.
+          cat > "$RUNNER_TEMP/clone.sh" <<'EOS'
+          url=$(yq -r '.repos[] | select(.name == strenv(NAME)) | .url' "$REPOS_FILE")
+          restricted=$(yq -r '.repos[] | select(.name == strenv(NAME)) | .restricted // false' "$REPOS_FILE")
+          d=$PWD/../src/$NAME; rm -rf "$PWD/../src"; mkdir -p "$PWD/../src"
+          if [ -d "$url" ]; then   # local directory (fixtures): copy, never git-clone
+            cp -r "$url" "$d"
+            if [ -d "$d/.git" ]; then commit=$(git -C "$d" rev-parse HEAD)
+            else commit=$(cd "$d" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-40); fi   # synthetic: content hash
+          else
+            # one-shot header: nothing is written to git config
+            # the token never sits in an exported variable past this point: only the git process gets it
+            hdr="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$INDEX_REPO_TOKEN" | base64 -w0)"; unset INDEX_REPO_TOKEN
+            # header scoped to the url's own host (a repo's .lfsconfig / redirects must not receive it); LFS smudge disabled
+            [[ "$url" =~ ^(https://[A-Za-z0-9.-]+(:[0-9]+)?)/ ]] || { echo "url must be https://host/..." >&2; exit 1; }
+            GIT_LFS_SKIP_SMUDGE=1 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.${BASH_REMATCH[1]}/.extraheader" GIT_CONFIG_VALUE_0="$hdr" \
+              git -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false clone -q --depth 1 "$url" "$d"
+            unset hdr
+            commit=$(git -C "$d" rev-parse HEAD)
+          fi
+          unset INDEX_REPO_TOKEN hdr   # (local-directory branch never used it)
+          rm -rf "$d/.git"   # no git objects leave this job: deleted/restricted files must not survive in a pack
+          find "$d" -type l -delete   # symlinks could point at runner files (e.g. /proc/self/environ): never carried into the index build
+          gl=$RUNNER_TEMP/gl-$NAME.json; rc=0
+          gitleaks detect --no-git -s "$d" -r "$gl" -f json --redact >/dev/null 2>&1 || rc=$?   # same flags as build.sh
+          [ "$rc" -le 1 ] && [ -s "$gl" ] || exit 1
+          jq -j '.[] | .File + "\u0000"' "$gl" | xargs -0 -r rm -f --
+          if [ "$restricted" = true ]; then   # restricted repos leave this job as pom.xml only
+            k=$(mktemp -d); { [ -f "$d/pom.xml" ] && [ ! -L "$d/pom.xml" ] && cp "$d/pom.xml" "$k/"; } || true; rm -rf "$d"; mkdir "$d"; cp -r "$k/." "$d/"
+          fi
+          rm -f "$d/.index-commit"; printf '%s\n' "$commit" > "$d/.index-commit"
+          tar -czf "$PWD/../src-$NAME.tar.gz" -C "$PWD/../src" "$NAME"
+          EOS
+          rm -f "../src-$NAME.tar.gz"
+          bash -euo pipefail "$RUNNER_TEMP/clone.sh" || echo "::warning::clone of $NAME failed; its build will fall back to stale/missing"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: "src-${{ matrix.name }}", path: "src-${{ matrix.name }}.tar.gz", retention-days: 1, if-no-files-found: ignore}
+  build:
+    needs: [setup, clone]
+    if: ${{ !cancelled() && needs.setup.result == 'success' && needs.setup.outputs.matrix != '{"name":[]}' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: {distribution: temurin, java-version: "21"}
+      - name: Install gitleaks
+        run: |
+          v=8.30.1; b=gitleaks_${v}_linux_x64.tar.gz; u=https://github.com/gitleaks/gitleaks/releases/download/v$v
+          curl -fsSL -O "$u/$b" -O "$u/gitleaks_${v}_checksums.txt"
+          grep " $b\$" "gitleaks_${v}_checksums.txt" | sha256sum -c -
+          sudo tar -xzf "$b" -C /usr/local/bin gitleaks
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true   # clone failed: no source, build.sh reports stale/missing
+        with: {name: "src-${{ matrix.name }}", path: "${{ github.workspace }}/features/code-index/tmp"}
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: features/code-index/tmp/store
+          key: index-store-${{ matrix.name }}-${{ github.run_id }}
+          restore-keys: index-store-${{ matrix.name }}-
+      - name: Build ${{ matrix.name }}
+        env:
+          NAME: ${{ matrix.name }}
+        run: |
+          if [ -f "tmp/src-$NAME.tar.gz" ]; then
+            mkdir -p tmp/src; tar -xzf "tmp/src-$NAME.tar.gz" -C tmp/src; src="$PWD/tmp/src/$NAME"
+          else
+            echo "::warning::no source for $NAME (clone failed)"; src=/nonexistent/$NAME   # unresolvable on purpose
+          fi
+          export NAME SRC="$src"
+          yq '(.repos[] | select(.name == strenv(NAME)).url) = strenv(SRC)' "$REPOS_FILE" > tmp/repos-one.yml
+          rc=0; scripts/build.sh --repos tmp/repos-one.yml --out out --store tmp/store --only "$NAME" || rc=$?
+          case $rc in
+            0) ;;
+            3) echo "::warning::$NAME is missing (no build, no stale copy); status.json says so";;
+            *) exit "$rc";;
+          esac
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: build-${{ matrix.name }}
+          path: features/code-index/out/${{ matrix.name }}
+          retention-days: 1
+          if-no-files-found: error

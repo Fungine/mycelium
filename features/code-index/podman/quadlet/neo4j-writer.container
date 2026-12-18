@@ -1,0 +1,21 @@
+# Quadlet twin of the neo4j-writer service in ../compose.yaml (profile "load").
+# No [Install] section on purpose: the writer never starts at boot, load.sh starts and stops it.
+[Unit]
+Description=Neo4j writer (load step only)
+
+[Container]
+Image=docker.io/library/neo4j:5.26-community
+ContainerName=neo4j-writer
+# Loopback only. Keep it that way: the writer is never exposed (A5/A6 cover the reader only).
+PublishPort=127.0.0.1:7688:7687
+# Secret value is the full "neo4j/<WRITER_PASSWORD>" string; created out-of-band with `podman secret create`.
+Secret=neo4j-writer-auth,type=env,target=NEO4J_AUTH
+Environment=NEO4J_PLUGINS='["apoc"]'
+Environment=NEO4J_server_memory_heap_max__size=2G
+Environment=NEO4J_server_memory_pagecache_size=4G
+Volume=writer-data.volume:/data
+Volume=dumps.volume:/dumps
+StopTimeout=60
+
+[Service]
+TimeoutStopSec=90
