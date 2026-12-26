@@ -46,7 +46,7 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - **Claim:** In one benchmark, about 10% of agent solutions were both working and secure, and security hints barely helped. In another test, 29% of generated Java passed the security check, the lowest of four languages.
 - **Sources:** S93 (December 2025, revised 2026), S94 (2026-03-24)
 - **Evidence:** one academic study on Python with older models, and one test by a vendor of scanning tools using 80 short tasks
-- **What to do:** run a security scanner in the build, and review login, input handling and logging by hand.
+- **What to do:** run a security scanner in the build, such as SpotBugs with Find Security Bugs (free, not yet evaluated here), and review login, input handling and logging by hand.
 - **Recheck by:** 2027-01-26
 
 ## Gaps

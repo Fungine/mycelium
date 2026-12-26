@@ -12,16 +12,18 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). The examples
 
 ## Tools
 
-| Tool | What it checks | Needs | Reached by the agent through |
-| --- | --- | --- | --- |
-| ArchUnit | Any rule on packages, classes, layers and cycles, including onion architecture | Test code only | The normal test command |
-| jMolecules with ArchUnit | Rules between aggregates, entities, value objects and repositories | Annotations or interfaces in the code | The normal test command |
-| Spring Modulith | Module cycles, access to internals, allowed dependencies, and jMolecules rules if present | A Spring application arranged in modules | The normal test command |
-| jQAssistant with its jMolecules plugin | Types in several bounded contexts, mutable value objects, value objects that point to entities, forbidden dependencies between contexts | Annotations, and a graph scan | The build, or a query on the graph |
-| Context Mapper with ArchUnit | Whether annotated code matches a written domain model | A model in Context Mapper's language | The normal test command |
-| SonarQube architecture | Actual against intended dependencies | SonarQube Cloud, with a paid plan for the agent tools | SonarQube's MCP server |
+| Tool | What it checks | Needs | Reached by the agent through | Licence |
+| --- | --- | --- | --- | --- |
+| ArchUnit | Any rule on packages, classes, layers and cycles, including onion architecture | Test code only | The normal test command | Apache 2.0 |
+| jMolecules with ArchUnit | Rules between aggregates, entities, value objects and repositories | Annotations or interfaces in the code | The normal test command | Apache 2.0 |
+| Spring Modulith | Module cycles, access to internals, allowed dependencies, and jMolecules rules if present | A Spring application arranged in modules | The normal test command | Apache 2.0 |
+| jQAssistant with its jMolecules plugin | Types in several bounded contexts, mutable value objects, value objects that point to entities, forbidden dependencies between contexts | Annotations, and a graph scan | The build, or a query on the graph | GPL 3.0 |
+| Context Mapper with ArchUnit | Whether annotated code matches a written domain model | A model in Context Mapper's language | The normal test command | Apache 2.0 |
+| SonarQube architecture (paid) | Actual against intended dependencies | SonarQube Cloud, with a paid plan for the agent tools | SonarQube's MCP server | Commercial; source-available MCP server |
 
-Sources: S58 to S65
+The free tools cover the checks we recommend. Licences are explained in [tools and licences](tools-and-licences.md).
+
+Sources: S58 to S65 and S99
 
 ## Current claims
 
@@ -58,7 +60,8 @@ Sources: S58 to S65
 - **Recheck by:** 2027-06-26
 
 ### AR6. Use MCP to inform and the build to enforce
-- **Claim:** SonarQube's MCP tools return the actual and the intended architecture, so an agent can check a dependency before writing it. An agent may ignore this, and the violation then appears only at the next analysis.
+- **Claim:** SonarQube, a paid option, shows the pattern. Its MCP tools return the actual and the intended architecture, so an agent can check a dependency before writing it. An agent may ignore this, and the violation then appears only at the next analysis.
+- **What to do:** for a free version, keep the architecture rules in the repository where the agent can read them, and enforce them with ArchUnit.
 - **Sources:** S64 (2026-05-07), S65 (2026-10-30)
 - **Evidence:** vendor documentation. In May the agent feature was in open beta for Team and Enterprise cloud plans.
 - **Recheck by:** 2027-01-26

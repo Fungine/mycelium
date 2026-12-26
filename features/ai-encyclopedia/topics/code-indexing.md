@@ -13,8 +13,8 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). The examples
 | Approach | Good for | Limits |
 | --- | --- | --- |
 | Text search | Exact names and simple lookups; nothing to maintain | Many steps on relationship questions |
-| Language server | Exact definitions, references and call hierarchies in one project | Needs a project that builds |
-| Code graph | Impact across repositories, builds and configuration | Must be rebuilt as code changes |
+| Language server, such as Eclipse JDT or Serena | Exact definitions, references and call hierarchies in one project | Needs a project that builds |
+| Code graph, such as mycelium's jQAssistant index | Impact across repositories, builds and configuration | Must be rebuilt as code changes |
 | Semantic search | Finding code by meaning when names are unknown | Needs an index, and results are approximate |
 
 This table is our summary. The claims below give the sources.

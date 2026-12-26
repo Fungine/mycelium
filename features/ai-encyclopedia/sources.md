@@ -102,3 +102,7 @@
 | S96 | [Code review agents in pull requests](https://arxiv.org/abs/2604.03196) | Study | 2026-04-03 | 2026-10-07, abstract only | VF7 |
 | S97 | [IntelliJ code style settings](https://www.jetbrains.com/help/idea/copying-code-style-settings.html) | Vendor docs | Undated | 2026-12-10 | FM5 |
 | S98 | [Adapter for Eclipse Code Formatter](https://plugins.jetbrains.com/plugin/6546) | Plugin listing | Undated | Date not reported | FM5 |
+| S99 | [Licence files of the tools listed](topics/tools-and-licences.md) | Project licences | Read from each repository's default branch | 2026-12-26 | architecture-and-ddd, OS1, OS2, OS3, OS4 |
+| S100 | [OpenRewrite licensing](https://docs.openrewrite.org/licensing/openrewrite-licensing) | Vendor docs | Undated | 2026-12-26 | OS3 |
+| S101 | [Local open-weight models in coding harnesses, Sebastian Raschka](https://sebastianraschka.com/blog/2026/local-open-weight-llms-coding-harnesses.html) | Practitioner test | 2026-06-26 | 2026-12-26 | OS4 |
+| S102 | [IntelliJ IDEA as a unified product](https://www.jetbrains.com/help/idea/intellij-idea-single-distribution.html.md) | Vendor docs | Undated | Date not reported | tools-and-licences |

@@ -25,8 +25,9 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - **Recheck by:** 2027-01-26
 
 ### LC3. Record current behaviour before changing it
-- **Claim:** Capture what the code does now in tests, make mechanical changes with a tool such as OpenRewrite, then let the agent handle the remaining failures in small steps. Do not accept lower test coverage.
+- **Claim:** Capture what the code does now in tests, make mechanical changes with a rule-based tool, then let the agent handle the remaining failures in small steps. Do not accept lower test coverage.
 - **Source:** S82 (2026-10-03)
+- **Tools:** OpenRewrite's core is open source, but its Spring recipes are not (OS3).
 - **Evidence:** our recommendation. The study counted a migration only if all original tests passed and coverage fell by no more than 5 points.
 - **Recheck by:** 2027-06-26
 

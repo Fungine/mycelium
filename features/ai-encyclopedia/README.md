@@ -2,6 +2,8 @@
 
 State of the field as of 2026-12-26. Every statement below points to a claim with its sources, dates and recheck date.
 
+**Tool policy:** free and open source tools are recommended first, with their licences. Paid options are marked.
+
 ## Where things stand
 
 Agents now handle long tasks well when the result can be checked automatically (ST2). They are weaker on judgement, and very large projects still mostly fail (ST3). They clearly produce more code, but far less of that gain reaches releases (EV1). How much time they save one developer is still unknown (EV2).
@@ -53,6 +55,7 @@ Items 1, 6 and 7 have measured support. The others rest mainly on vendor or prac
 | [Architecture and DDD](topics/architecture-and-ddd.md) | Validating domain-driven design and boundaries in Java | AR |
 | [Code formatting](topics/code-formatting.md) | Applying an existing formatter configuration | FM |
 | [Code indexing](topics/code-indexing.md) | Search, language servers and code graphs | IX |
+| [Tools and licences](topics/tools-and-licences.md) | Free and open source tools, and what to use instead of paid ones | OS |
 | [Safety](topics/safety.md) | Permissions, sandboxing, prompt injection | SF |
 | [Unattended runs](topics/unattended-runs.md) | CI, schedules, cloud agents | UR |
 | [Legacy code](topics/legacy-code.md) | Java upgrades and migrations | LC |

@@ -56,4 +56,5 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 
 ## Gaps
 
+- PIT is a free mutation testing tool for Java (see [tools and licences](tools-and-licences.md)).
 - Mutation testing and approved scenarios are suggested in S39, but no larger study of them with agents was found.
