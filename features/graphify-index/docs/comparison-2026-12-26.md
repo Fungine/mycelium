@@ -4,10 +4,11 @@ Researched 2026-12-26 with Graphify 0.9.133 and jQAssistant 2.9.1. No existing c
 
 ## Conclusion
 
-The proposed split holds up: **Graphify as the everyday code index, jQAssistant for refactors and occasional checks.** It depends on two conditions:
+The proposed split holds up: **Graphify as the everyday code index, jQAssistant for refactors and occasional checks.** It depends on three conditions:
 
 1. **Index all repositories from one parent folder.** Do not build one graph per repository and join them with `merge-graphs`. That loses most links between repositories.
 2. **Cover Spring XML another way.** Graphify does not read it, and reports "No affected nodes found" for a class that only XML uses. Agents must also search the XML files, or use jQAssistant before a refactor.
+3. **At 40 or more repositories, use two levels.** Each repository gets its own small index that is refreshed often. One shared index is rebuilt on a schedule and served over MCP. See [Scale](#scale-40-or-more-repositories).
 
 ## What was measured
 
@@ -37,6 +38,41 @@ Some of Graphify's unconfirmed 8% may be real. Source code can use things that l
 
 Merging also matches calls by short class name. In a small test it linked a call on `com.thirdparty.Client` to an unrelated `y.b.Client`. Indexing from one parent folder did not.
 
+One parent folder has its own false links, though. When a test calls a statically imported `get(...)`, and only one indexed class has a method called `get`, Graphify guesses that this is the target. In a five-repository sample it created 15 such links between unrelated projects. They are marked `INFERRED`, so agents should confirm those in the code.
+
+## Scale: 40 or more repositories
+
+Tested on 42 public Java repositories, six of them large: Hibernate ORM, Spring Framework, Spring Boot, Kafka, Spring Security and Spring Integration. The machine had 4 processors and 15 GB of memory. Some runs overlapped, so times are approximate. Grouping (`--no-cluster` turns it off) was off unless stated.
+
+| | Main code only | Main and test code |
+|---|---|---|
+| Java files | 39,000 | 73,000 |
+| Java lines | 5.1 million | 10.4 million |
+| Index from nothing | 9 min, 3.6 GB memory | 30 min, 8.4 GB memory |
+| Index with grouping | 15 min | Not run |
+| Graph file | 1.3 GB | 3.0 GB |
+| MCP server start | 1 min | 2 min |
+| "What is affected" over MCP | Under 0.3 s | About 1 s |
+| Free-text question over MCP | 7 to 20 s | 11 to 43 s |
+| MCP server memory | 3.5 GB | 9.3 GB |
+| Same questions on the command line | 20 to 70 s each | Not run |
+
+Indexing works at this size, but keeping one shared index current after every change does not:
+
+- **`graphify update` after one small change** took over 4 minutes and 13 GB on the 39,000 files. A second attempt ran out of memory.
+- **Indexing again with `extract`** took 7 minutes and 6 GB, so it is the safer way to refresh the shared index.
+- **One large repository on its own** (3,500 to 4,500 Java files) took about 1 minute to index, 17 to 39 seconds to update and 6 to 9 seconds per command-line question.
+
+Graphify refuses to update or serve over MCP a graph file above 512 MB until `GRAPHIFY_MAX_GRAPH_BYTES` is raised, for example to `16GB`. Both sizes above are over that limit.
+
+Common class names become ambiguous. `JdbcTemplate` matched 4 places in main code and 15 with tests. Graphify lists the candidates instead of guessing, so agents must then name the file.
+
+### Recommended setup at this scale
+
+- **Per repository:** a small index, updated while the agent works. It answers most questions and includes uncommitted code.
+- **Shared:** one index of all repositories, rebuilt nightly on one machine with `extract --code-only --no-cluster` and served over MCP to everyone. It answers questions that cross repositories. Leaving tests out makes it about half the size, but it then can't say which tests in other repositories are affected.
+- The shared index is up to a day old. Agents should confirm its answers in the code.
+
 ## Strengths and weaknesses
 
 | | Graphify | jQAssistant |
@@ -62,7 +98,7 @@ Spring Petclinic's XML version defines `CallMonitoringAspect` only in `tools-con
 
 **Graphify, every day:** finding code, callers, implementations and affected code across repositories.
 
-- Keep all repositories under one parent folder and index that folder with `graphify extract . --code-only`.
+- Follow the two-level setup above. Build the shared index from one parent folder.
 - Tell agents that "nothing affected" is not proof, and to search the XML files as well.
 - Leave the hosted service out. The local tool is enough for this use.
 - Decide whether to keep query logging. By default it saves each question to `~/.cache/graphify-queries.log`. `GRAPHIFY_QUERY_LOG_DISABLE=1` turns it off.
@@ -74,14 +110,15 @@ Spring Petclinic's XML version defines `CallMonitoringAspect` only in `tools-con
 
 ## Effect on a new version
 
-- The shared index becomes much smaller: no nightly build, database server or publishing step for everyday questions.
+- The shared index becomes simpler: no compiling, database or publishing step. It still needs a nightly job and one machine with enough memory.
 - The [earlier Graphify design](../README.md) loads per-repository graphs into Neo4j. That should be dropped in favour of one parent folder.
 - The two tools stay independent, so either can be replaced.
 
 ## Not tested
 
 - Windows, Bazzite and Droid itself. Both tools ship Windows launchers or support Windows according to their documentation.
-- Real company code. Spring's modules follow consistent conventions, so results on older code may be lower.
+- Real company code. A script that measures it locally and reports only numbers was prepared for this. Spring's modules follow consistent conventions, so results on older code may be lower.
+- Several people using one shared MCP server at the same time.
 - Whether agents do better work with either tool. No independent evidence was found.
 - Angular calls to Java endpoints. Graphify did not link the fixture's Angular service to its controller. mycelium's current index does.
 - Two repositories that declare the same fully qualified class.
