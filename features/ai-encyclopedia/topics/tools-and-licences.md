@@ -24,8 +24,8 @@ Recommend free and open source tools first. Show the licence of every recommende
 | Domain-driven design roles | [jMolecules](https://github.com/xmolecules/jmolecules) and its [integrations](https://github.com/xmolecules/jmolecules-integrations) | Apache 2.0 |
 | Written domain model | [Context Mapper](https://github.com/ContextMapper/context-mapper-dsl) and its [ArchUnit extension](https://github.com/ContextMapper/context-mapper-archunit-extension) | Apache 2.0 |
 | Domain model over MCP | [Context Mapper MCP server](https://github.com/thijs-hakkenberg/contextmapper_mcp) | MIT |
-| Code graph across repositories | [jQAssistant](https://github.com/jQAssistant/jqassistant) with [Neo4j Community](https://github.com/neo4j/neo4j) | GPL 3.0 |
-| Code graph from source, without a build | [Graphify](https://github.com/Graphify-Labs/graphify) | Apache 2.0; older parts MIT |
+| Everyday code graph across repositories | [Graphify](https://github.com/Graphify-Labs/graphify) | Apache 2.0; older parts MIT |
+| Code graph for refactors and architecture checks | [jQAssistant](https://github.com/jQAssistant/jqassistant) with [Neo4j Community](https://github.com/neo4j/neo4j) | GPL 3.0 |
 | Code graph over MCP | [mcp-neo4j-cypher](https://github.com/neo4j-contrib/mcp-neo4j) | MIT |
 | Code navigation for Java | [Eclipse JDT Language Server](https://github.com/eclipse-jdtls/eclipse.jdt.ls) | EPL 2.0 |
 | Code navigation over MCP | [Serena](https://github.com/oraios/serena) | GPL 3.0 or later; its language server library is MIT |

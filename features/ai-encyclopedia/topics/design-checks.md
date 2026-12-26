@@ -24,7 +24,7 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). The example 
 | Module and layer boundaries | Spring Modulith, ArchUnit | Exact |
 | Domain-driven design roles | jMolecules rules | Exact, once the code is annotated |
 | Formatting and imports | Spotless | Exact |
-| Impact on other repositories | mycelium's code index | Exact for what the index covers |
+| Impact on other repositories | Graphify for everyday checks, jQAssistant before a refactor (IX7) | High but not complete, and Graphify misses Spring XML |
 | Decisions in prose, naming, fit with the domain | Fresh reviewer agent | Judgement |
 | Whether the design is right | A person | Judgement |
 

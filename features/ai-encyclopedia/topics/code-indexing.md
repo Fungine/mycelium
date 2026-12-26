@@ -7,7 +7,8 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). The examples
 - For a small repository, ordinary text search is often enough (IX1).
 - An index pays off for questions about relationships, such as what breaks if a type changes (IX1, IX2).
 - Test any index on your own questions. Results vary by task and model (IX3).
-- Graphify is a quick, free way to get a Java code graph, but it does not read Spring XML (IX4, IX5).
+- For mycelium: Graphify suits everyday questions across repositories, and jQAssistant suits refactors and occasional checks (IX7).
+- Graphify does not read Spring XML, so "nothing affected" is not proof (IX5, IX7).
 
 ## Main approaches
 
@@ -15,7 +16,7 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). The examples
 | --- | --- | --- |
 | Text search | Exact names and simple lookups; nothing to maintain | Many steps on relationship questions |
 | Language server, such as Eclipse JDT or Serena | Exact definitions, references and call hierarchies in one project | Needs a project that builds |
-| Code graph, such as mycelium's jQAssistant index or Graphify | Impact across repositories, builds and configuration | Must be rebuilt as code changes |
+| Code graph, such as mycelium's jQAssistant index or Graphify | Impact across repositories, builds and configuration | Must be updated as code changes |
 | Semantic search | Finding code by meaning when names are unknown | Needs an index, and results are approximate |
 
 This table is our summary. The claims below give the sources.
@@ -42,16 +43,16 @@ This table is our summary. The claims below give the sources.
 - **Recheck by:** 2027-03-26
 
 ### IX4. Graphify maps Java source without a build or a model
-- **Claim:** Graphify parses code locally into a graph and marks each link as read from the source or inferred. It is Apache 2.0, runs on Windows and Linux, and installs into both Claude Code and Droid. Documents and images do need a model, so use its `--code-only` option for code alone.
-- **Source:** S129 (version 0.9.133, 2026-12-23)
-- **Evidence:** project documentation and licence file
+- **Claim:** Graphify parses code locally into a graph and marks each link as read from the source or inferred. It is Apache 2.0, runs on Windows and Linux, and installs into both Claude Code and Droid. In Droid it adds instructions only, with no hook. Documents and images do need a model, so use its `--code-only` option for code alone.
+- **Sources:** S129 (version 0.9.133, 2026-12-23), S131 (2026-12-26)
+- **Evidence:** project documentation, licence file and our tests
 - **Watch out for:** its optional hosted service is separate from the local tool. The installer changes the agent's settings and hooks.
 - **Recheck by:** 2027-01-26
 
 ### IX5. Graphify follows Java interfaces, but not Spring XML
 - **Claim:** In our small trial, it linked a service to the interface it uses and to that interface's implementation. It also linked an event class to the code that sends it and the code that listens. It skipped the Spring XML file, so links defined only there were missing.
 - **Source:** S129 (version 0.9.133, 2026-12-23)
-- **Evidence:** our own run on Linux on 2026-12-26, with six small Java files and one XML file. This shows what it can do, not how accurate it is on a large codebase.
+- **Evidence:** our own run on Linux on 2026-12-26, with six small Java files and one XML file. IX7 has the larger test.
 - **Recheck by:** 2027-01-26
 
 ### IX6. Code graphs miss links and have not been shown to help agents find files
@@ -61,28 +62,43 @@ This table is our summary. The claims below give the sources.
 - **What to do:** rebuild the graph fully at times, and confirm important answers in the code.
 - **Recheck by:** 2027-03-26
 
-## Graphify or jQAssistant
+### IX7. Graphify finds most links across repositories if they are indexed together
+- **Claim:** From one parent folder, Graphify found 95% of class links and 87% of method calls between modules. jQAssistant found 95% and 91%. Building one graph for each repository and merging them cut Graphify to 31% and 53%.
+- **Source:** S131 (2026-12-26)
+- **Evidence:** our own test on 12 Spring Framework modules, about 4,200 Java files, checked against the compiled classes. Each module stood in for a repository.
+- **Applies to:** Graphify 0.9.133 and jQAssistant 2.9.1. Older company code may give lower results.
+- **Recheck by:** 2027-01-26
 
-| | jQAssistant index | Graphify |
+## Graphify and jQAssistant: a role for each
+
+| | Graphify | jQAssistant |
 | --- | --- | --- |
-| Reads | Compiled code, Maven and XML | Source code |
-| Spring XML | Yes | No, in our trial |
-| Needs a build | Yes | No |
-| Certainty | Scans of compiled code | Marks which links are inferred |
-| Licence | GPL 3.0 | Apache 2.0 |
-| State in mycelium | Primary index | Design only, deferred on 2026-12-18 |
+| Best for | Everyday questions: callers, implementations, affected code across repositories | Refactors, architecture rules, dead code questions and occasional checks |
+| Reads | Source code, including uncommitted work | Compiled code, Maven and XML |
+| Needs a build | No | Yes, for every repository in scope |
+| Links inside a module found | 86% of class links, 70% of method calls | 96% of class links, 91% of method calls |
+| Spring XML | Not read | Read |
+| Rules that can fail a build | None found | Yes |
+| Custom questions | Fixed commands and text search | Any graph query |
+| Licence | Apache 2.0 | GPL 3.0, with approval still open in mycelium |
 
-**Our recommendation:** keep jQAssistant as the main index, because Spring XML matters in a legacy Spring estate. Graphify is worth trying as a quick map of a single repository, or if the GPL approval is refused.
+Source: S131 (2026-12-26)
 
-[mycelium's Graphify design](../../graphify-index/README.md) asks for a check of Java support and the Neo4j options before any work. Java works, as IX5 shows. The export command can push straight to Neo4j, but its options do not include one for a custom node label or a repository name, which the design expects. We read this in the code and did not run a push.
+**Our recommendation:** use Graphify as the everyday index for agents, and jQAssistant before refactors and for occasional checks. Two conditions apply:
 
-Sources: S129, and mycelium's [architecture notes](../../code-index/docs/architecture.md)
+1. **Index all repositories from one parent folder** with `graphify extract . --code-only`. Do not merge separate graphs.
+2. **Cover Spring XML another way.** Tell agents to search the XML files too, or use jQAssistant before a refactor.
+
+This replaces our earlier advice from the same day to keep jQAssistant as the main index. That advice came before the test on real Spring code. The full results are in the [comparison](https://github.com/Fungine/mycelium/blob/1bfe2d4f8ea3a377966056ecdcc5fb1b2a117969/features/graphify-index/docs/comparison-2026-12-26.md).
 
 ## How this fits mycelium
 
-The [code index](../../code-index/README.md) is a code graph. It covers what a language server in one project cannot: impact, tests and applications across repositories, Spring XML and Angular calls. A language server would complement it for work inside one repository, where the graph can be out of date between nightly builds.
+As of 2026-12-26, the working [code index](../../code-index/README.md) still uses jQAssistant, and the [Graphify index](../../graphify-index/README.md) is only a design. That design loads one graph for each repository into Neo4j, which the comparison advises dropping in favour of one parent folder.
+
+The existing index also links Angular calls to Java endpoints. Graphify did not do so in the test. A language server would complement either tool for exact work inside one repository.
 
 ## Gaps
 
 - No independent comparison on a large Java codebase was found. S130 includes Guava, but a competing vendor ran it.
-- Graphify was not tried on Windows, on a large repository or against the jQAssistant index.
+- Neither tool was tested on Windows, on Bazzite, inside Droid or on company code.
+- Whether agents do better work with either tool is unknown.
