@@ -108,6 +108,58 @@ Spring Petclinic's XML version defines `CallMonitoringAspect` only in `tools-con
 - It can run by itself with its built-in database. The shared Neo4j server, its sanitizing step and the swap scripts are needed only if a shared index stays.
 - It still needs the GPL approval (A1), and a build of every repository in scope.
 
+## Proposed design
+
+Status: **proposed on 2026-12-26, nothing implemented.** Michal chose the two levels, the local build on demand and the GitHub Action. How agents reach the shared index is still open. Results from Michal's own code are still to come and may change the sizes below.
+
+| | Local index | Shared index |
+|---|---|---|
+| Covers | One repository, including uncommitted code | All repositories, main branches only |
+| Built by | The developer or the agent, on demand | A nightly GitHub Action |
+| Stored as | `graphify-out/` in the repository, kept out of Git | One compressed file, published by the Action |
+| Used for | Everyday work in that repository | Questions that cross repositories |
+| Database | None. The agent queries the file | Depends on the open choice below |
+
+### Local index
+
+- The agent refreshes the index before relying on it, and after a pull or branch switch. An old index gives wrong answers.
+- Graphify can also install Git hooks that rebuild after commits, merges and branch switches. These change the developer's repository setup, so they should be optional.
+- Podman is not needed.
+
+### Shared index
+
+1. The Action checks out all repositories side by side in one folder. The workflow's default token reads only its own repository, so it needs a separate read-only token.
+2. It runs `graphify extract . --code-only --no-cluster`.
+3. It checks the result before publishing: every repository is present, and the graph has not shrunk sharply. If a check fails, the previous index stays in use.
+4. It publishes the compressed graph with the commit of each repository, so that agents can see how old it is.
+
+**Runner size:** GitHub's standard Linux runner for private repositories has 2 processors, 8 GB of memory and 14 GB of disk. In the 42-repository test, main code needed 3.6 GB of memory, so it should fit. Main and test code needed 8.4 GB, which does not. That would need a larger runner or a self-hosted one.
+
+**File size:** compressed, the test graphs were 74 MB for main code and 146 MB with tests.
+
+### Open: how agents reach the shared index
+
+| | A. One MCP server | B. Shared Neo4j database | C. Each developer downloads the file |
+|---|---|---|---|
+| Runs on | One machine, always on | One machine, always on | Every developer's machine |
+| Memory | 3.5 GB, or 9.3 GB with tests | Not measured | The same as A, for each developer |
+| Agents ask through | Graphify's ready-made tools | Cypher queries that we write, plus a Neo4j MCP server | Graphify's ready-made tools |
+| Custom queries and browsing | No | Yes | No |
+| Work to build | Small | Large | Smallest |
+| Main risk | Many users at once is untested | Graphify's export is unsuitable at this size | Uses a lot of memory on laptops |
+
+**Recommendation: A.** It keeps Graphify's tools and needs no loading step. The Action builds the file, and the server picks it up. C is a good start for a pilot, because it needs no server. B is worth its cost only if custom graph queries are a real need.
+
+For A:
+- Graphify's server can run over HTTP with a shared key. Without one it accepts anyone who can reach it, so set a key and keep it on the internal network.
+- The size limit on graph files must be raised, as described under [Scale](#scale-40-or-more-repositories).
+
+For B, from reading Graphify's Neo4j export (not run):
+- It sends one statement for each node and each link. The main-code graph has about 470,000 nodes and 1.9 million links.
+- It looks up both ends of each link without using the indexes it creates, so loading should become very slow.
+- It only adds and updates. Deleted code stays until the database is emptied.
+- A usable version would need our own bulk import and a safe swap, much like the current code index.
+
 ## Effect on a new version
 
 - The shared index becomes simpler: no compiling, database or publishing step. It still needs a nightly job and one machine with enough memory.
@@ -126,6 +178,7 @@ Spring Petclinic's XML version defines `CallMonitoringAspect` only in `tools-con
 ## Sources
 
 - [Graphify package 0.9.133](https://pypi.org/project/graphifyy/): documentation, licence and source code
+- [GitHub's runner sizes](https://docs.github.com/en/actions/reference/runners/github-hosted-runners), read 2026-12-26
 - [jQAssistant manual](https://jqassistant.github.io/jqassistant/current): rules, severities, baseline and licence
 - [Wavect's Graphify review](https://wavect.io/blog/graphify-review-codebase-knowledge-graph/), 2026-12-04: a consultancy's test on one Python repository
 - [Review of the current code index](https://github.com/fungine/mycelium/blob/claude/project-thread-2fwvii/features/code-index/docs/review-2026-12-26.md)
