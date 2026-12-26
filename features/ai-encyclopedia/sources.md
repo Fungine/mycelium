@@ -132,3 +132,5 @@
 | S126 | [Droid custom droids](https://docs.factory.com/harness/subagents.md) | Vendor docs | Undated | 2026-12-26 | claude-code-and-droid |
 | S127 | [Droid MCP](https://docs.factory.com/harness/mcp.md) | Vendor docs | Undated | 2026-12-24 | claude-code-and-droid |
 | S128 | [Droid interaction modes](https://docs.factory.com/autonomy-and-safety/specification-mode.md) | Vendor docs | Undated | Date not reported | claude-code-and-droid |
+| S129 | [Graphify repository](https://github.com/Graphify-Labs/graphify) | Project docs and our own trial | Version 0.9.133, 2026-12-23 | 2026-12-26 | IX4, IX5, code-indexing |
+| S130 | [Code graph benchmark, PipesHub](https://pipeshub.com/blog/code-graph-benchmark) | Vendor benchmark | 2026-10-22 | 2026-12-26 | IX6, code-indexing |
