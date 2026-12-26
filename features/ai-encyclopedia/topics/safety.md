@@ -7,6 +7,7 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - Prompt injection has no reliable fix, so limit what a misled agent can do (SF1, SF2).
 - Automatic approval is convenient but misses some harmful actions (SF3).
 - Treat MCP servers and skills as untrusted software (SF4, SF5).
+- Scan generated code for security problems, especially in Java (SF6).
 
 ## Current claims
 
@@ -41,6 +42,13 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - **Evidence:** measured study of two registries in January 2026. The authors' method suggests 157 is a minimum.
 - **Recheck by:** 2027-03-26
 
+### SF6. Working code is often not secure code
+- **Claim:** In one benchmark, about 10% of agent solutions were both working and secure, and security hints barely helped. In another test, 29% of generated Java passed the security check, the lowest of four languages.
+- **Sources:** S93 (December 2025, revised 2026), S94 (2026-03-24)
+- **Evidence:** one academic study on Python with older models, and one test by a vendor of scanning tools using 80 short tasks
+- **What to do:** run a security scanner in the build, and review login, input handling and logging by hand.
+- **Recheck by:** 2027-01-26
+
 ## Gaps
 
-- Agent-written security flaws in ordinary code are only touched on, under EV4.
+- No recent security comparison of the newest models on Java projects was found.

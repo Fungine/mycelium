@@ -1,0 +1,41 @@
+# Legacy code and migrations
+
+Written 2026-12-26 from the sources in [sources.md](../sources.md).
+
+## Summary
+
+- Expect partial success on large Java migrations, and plan for review (LC1, LC2).
+- Use exact tools for mechanical changes, and agents for what is left (LC3).
+- Compare behaviour before and after, because compiling proves little (LC2).
+
+## Current claims
+
+### LC1. Java version upgrades succeed about half the time at best
+- **Claim:** Moving 228 projects from Java 8 to 17, the best agent succeeded on 52.3%. A rule-based tool, OpenRewrite, managed 7% alone.
+- **Source:** S82 (2026-10-03)
+- **Evidence:** measured study, one run per project
+- **Applies to:** 2025 models such as Gemini 2.5 Flash, and mostly libraries built with Maven
+- **Recheck by:** 2027-01-26
+
+### LC2. Moving between frameworks is much harder
+- **Claim:** Moving applications between Spring, Jakarta EE and Quarkus, the best agent passed 15.3% of tests on small examples and 12.2% on whole applications. One of 204 tasks gave fully equal behaviour. Compiling did not mean the result was correct.
+- **Source:** S84 (2026-05-18)
+- **Evidence:** measured study with tests written by experts
+- **Applies to:** models of early 2026, such as Claude Opus 4.6 and GPT-5.4
+- **Recheck by:** 2027-01-26
+
+### LC3. Record current behaviour before changing it
+- **Claim:** Capture what the code does now in tests, make mechanical changes with a tool such as OpenRewrite, then let the agent handle the remaining failures in small steps. Do not accept lower test coverage.
+- **Source:** S82 (2026-10-03)
+- **Evidence:** our recommendation. The study counted a migration only if all original tests passed and coverage fell by no more than 5 points.
+- **Recheck by:** 2027-06-26
+
+### LC4. Legacy systems are harder to guide
+- **Claim:** Codebases differ in how well they support automatic checks, and older ones are harder. Add checks step by step, starting with frozen rules (AR3).
+- **Source:** S77 (2026-04-02)
+- **Evidence:** practitioner analysis
+- **Recheck by:** 2027-06-26
+
+## Gaps
+
+- No study on an estate of many connected repositories was found. mycelium's code index is aimed at that case.

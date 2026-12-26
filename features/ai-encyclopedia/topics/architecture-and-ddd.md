@@ -7,6 +7,7 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). The examples
 - Tools can check the structure of a domain-driven design. They cannot tell whether the model or its boundaries are right (AR1).
 - Put the rules in the build as tests, so the agent gets a pass or fail (AR2).
 - For a large legacy codebase, freeze today's violations and block new ones (AR3).
+- To make these rules part of an agent's stop condition, see [design checks in the loop](design-checks.md).
 - MCP is useful for showing the agent the architecture. The build should do the enforcing (AR6).
 
 ## Tools
@@ -72,7 +73,7 @@ Sources: S58 to S65
 
 The [code index](../../code-index/README.md) already scans every repository with jQAssistant into a read-only graph that agents query over MCP. A suggested order, not yet tested:
 
-1. **Write package-based ArchUnit rules** for the main boundaries, and freeze existing violations (AR3). This needs no annotations.
+1. **Write package-based ArchUnit rules** for the main boundaries, and freeze existing violations (AR3). This needs no annotations. In Spring applications already arranged in modules, Spring Modulith adds ready-made checks for boundaries and cycles.
 2. **Annotate one bounded context** with jMolecules and add its rules (AR4).
 3. **Try jQAssistant's jMolecules plugin** on the code index for checks across repositories, which ArchUnit tests in a single repository do not cover.
 

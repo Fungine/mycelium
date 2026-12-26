@@ -14,6 +14,7 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). The examples
 | You have | Use | Watch out for |
 | --- | --- | --- |
 | Eclipse formatter XML | Spotless with its Eclipse step | Set the Eclipse version so everyone gets the same result |
+| Eclipse configuration, but the team uses IntelliJ | Spotless with the Eclipse file as the only authority | See the section below |
 | Eclipse import order file | Spotless importOrder | Add the steps for unused and wildcard imports separately |
 | IntelliJ code style XML | IntelliJ's command-line formatter, directly or through Spotless | Slow in Spotless, which starts the IDE for each file. The command cannot run while another IntelliJ is open. |
 | IntelliJ already open | IntelliJ's MCP server, with reformat_file | Works only on the developer's machine, not in CI |
@@ -47,6 +48,22 @@ Sources: S69 to S71
 - **Evidence:** vendor documentation. The CI check is our recommendation, because hooks do not cover people or other tools.
 - **Recheck by:** 2027-01-26
 
+### FM5. IntelliJ can import an Eclipse profile, but let the build decide
+- **Claim:** IntelliJ imports Eclipse XML profiles directly. A separate plugin, Adapter for Eclipse Code Formatter, runs Eclipse's own formatter inside IntelliJ.
+- **Sources:** S97 (undated), S98 (undated)
+- **Evidence:** vendor documentation and the plugin listing, which did not show us its latest version
+- **Recheck by:** 2027-03-26
+
+## Eclipse configuration with IntelliJ
+
+This is our recommendation for a team in this position:
+
+1. **Keep the Eclipse files in the repository** as the only source of the rules.
+2. **Let Spotless apply them** for people, agents and CI. The result then does not depend on the IDE.
+3. **Set up IntelliJ to come close.** Import the Eclipse profile, or try the adapter plugin. IntelliJ uses its own formatter after an import, so expect small differences.
+4. **Do not use IntelliJ's reformat_file tool** for agents here. It could undo what Spotless produces.
+5. **Start with changed files only** (FM3).
+
 ## Suggested Maven setup
 
 A starting point based on the Spotless documentation. It has not been run on a real repository.
@@ -76,4 +93,5 @@ The agent runs `mvn spotless:apply` after editing. CI runs `mvn spotless:check`.
 
 ## Gaps
 
+- We have not checked whether the adapter plugin supports your IntelliJ version.
 - We have not compared the output of Spotless's Eclipse and IntelliJ steps on the same code.

@@ -17,7 +17,8 @@ Agents now handle long tasks well when the result can be checked automatically (
 7. **Use several agents only when work splits cleanly** (AG1, AG3).
 8. **Give every loop a measurable end and a limit** (LP2).
 9. **Keep changes small and review them yourself** (WF4).
-10. **Let tools enforce formatting and architecture**, and block only new violations in old code (FM1, FM3, AR2, AR3).
+10. **Check the design as well as the tests** before a loop may stop (DC1, DC2).
+11. **Let tools enforce formatting and architecture**, and block only new violations in old code (FM1, FM3, AR2, AR3).
 
 Items 1, 6 and 7 have measured support. The others rest mainly on vendor or practitioner guidance.
 
@@ -43,6 +44,7 @@ Items 1, 6 and 7 have measured support. The others rest mainly on vendor or prac
 | [Current state](topics/current-state.md) | Tools, models and limits | ST |
 | [Workflows](topics/workflows.md) | Explore, plan, implement, review | WF |
 | [Agent loops](topics/agent-loops.md) | Goals, timed loops, Ralph loop | LP |
+| [Design checks in the loop](topics/design-checks.md) | Stopping only when the agreed design is met | DC |
 | [Context](topics/context.md) | Instruction files, memory, long sessions | C |
 | [Tools and extensions](topics/tools-and-extensions.md) | MCP, skills, hooks | TL |
 | [Skill packs](topics/skill-packs.md) | Superpowers, Ponytail and others | SP |
@@ -52,12 +54,18 @@ Items 1, 6 and 7 have measured support. The others rest mainly on vendor or prac
 | [Code formatting](topics/code-formatting.md) | Applying an existing formatter configuration | FM |
 | [Code indexing](topics/code-indexing.md) | Search, language servers and code graphs | IX |
 | [Safety](topics/safety.md) | Permissions, sandboxing, prompt injection | SF |
+| [Unattended runs](topics/unattended-runs.md) | CI, schedules, cloud agents | UR |
+| [Legacy code](topics/legacy-code.md) | Java upgrades and migrations | LC |
+| [Cost and models](topics/cost-and-models.md) | What drives cost, choosing a model | CM |
+| [Team practice](topics/team-practice.md) | Ownership, understanding, team rules | TP |
+| [Measuring your setup](topics/measuring-your-setup.md) | Testing rules, skills and tools yourself | ME |
 | [Evidence](topics/evidence.md) | Productivity, quality, cost | EV |
 | [Failure patterns](topics/failure-patterns.md) | How agents go wrong | FL |
 | [Source log](sources.md) | All sources with dates | S |
 
 ## Limits
 
+- Not covered yet: licensing of generated code, comparisons of cloud agents and prices, user interface work, and building your own agents with an SDK.
 - Tool-specific guidance leans towards Claude Code, whose documentation was the most detailed source. This knowledge base was also written by Claude, an Anthropic model.
 - Many studies tested models that have since been replaced. Check "Applies to" before relying on a number.
 - Most sources were read through extracted summaries. The source log marks partial reads and older copies.

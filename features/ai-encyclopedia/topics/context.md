@@ -50,6 +50,13 @@ Pilot topic page. Written 2026-12-26 from the sources in [sources.md](../sources
 - **Evidence:** vendor experience
 - **Recheck by:** 2027-03-26
 
+### C11. Do not assume a memory tool will help
+- **Claim:** In tests of four memory systems, 11 of 12 combinations did no better than having no memory. Irrelevant memories lowered results for three of the models tested. Checked notes from earlier work gave small gains that were not statistically clear.
+- **Source:** S92 (2026-09-20)
+- **Evidence:** measured on 111 coding tasks
+- **Applies to:** models other than Claude and GPT. Memory built into coding tools was not tested.
+- **Recheck by:** 2027-03-26
+
 ### C9. Use subagents for isolation, not for better answers
 - **Claim:** Subagents suit parallel work, noisy output and independent review. They cost extra tokens, and handing over the same task does not improve the answer.
 - **Sources:** S7 (undated), S8 (undated)
@@ -87,4 +94,4 @@ Pilot topic page. Written 2026-12-26 from the sources in [sources.md](../sources
 ## Gaps
 
 - No independent study here covers one conversation per task (C5) or notes for long work (C8).
-- Memory features built into tools are not covered yet.
+- No test of the memory features built into coding tools was found.

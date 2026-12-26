@@ -10,9 +10,9 @@
 | S4 | [Harness engineering, OpenAI](https://www.openai.com/index/harness-engineering) | Vendor engineering | 2026-02-11 | 2026-12-26 | C1, C4 |
 | S5 | [Agent best practices, Cursor](https://cursor.com/blog/agent-best-practices) | Vendor guidance | 2026-01-09 | 2026-10-27 | FM1, C2, C4, C5, AG5, WF2 |
 | S6 | [Effective context engineering, Anthropic](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Vendor engineering | 2025-09-29 | 2026-12-26 | C4, C8, TL1 |
-| S7 | [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices.md) | Vendor docs | Undated | 2026-12-26 | FM4, C1, C2, C4, C5, C9, C7, FL2, AG2, AG5, TL1, TL3, TL6, VF1, VF2, VF3, VF4, WF1, WF2 |
-| S8 | [Codex best practices, OpenAI](https://learn.chatgpt.com/guides/best-practices) | Vendor docs | Undated | 2026-12-25 | C1, C5, C9, AG2, TL1, TL5, VF1, WF1, WF2 |
-| S9 | [Evaluating AGENTS.md, Gloaguen et al.](https://arxiv.org/abs/2602.11988) | Study | 2026-02-12, revised 2026-09-29 | 2026-11-28 (abstract), 2026-11-21 (text) | C2, C3 |
+| S7 | [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices.md) | Vendor docs | Undated | 2026-12-26 | FM4, C1, C2, C4, C5, C9, C7, CM4, DC6, FL2, AG2, AG5, TL1, TL3, TL6, UR4, VF1, VF2, VF3, VF4, WF1, WF2 |
+| S8 | [Codex best practices, OpenAI](https://learn.chatgpt.com/guides/best-practices) | Vendor docs | Undated | 2026-12-25 | C1, C5, C9, AG2, TL1, TL5, UR3, VF1, WF1, WF2 |
+| S9 | [Evaluating AGENTS.md, Gloaguen et al.](https://arxiv.org/abs/2602.11988) | Study | 2026-02-12, revised 2026-09-29 | 2026-11-28 (abstract), 2026-11-21 (text) | C2, C3, ME1 |
 | S10 | [Impact of AGENTS.md on efficiency, Lulla et al.](https://arxiv.org/abs/2601.20404) | Study | 2026-01-28, revised 2026-03-30 | 2026-10-07 (abstract), 2026-11-18 (text) | C3 |
 | S11 | [Context Rot, Chroma](https://trychroma.com/research/context-rot) | Study by a vendor | 2025-07-14 | 2026-12-26 | C6 |
 | S12 | [Agentic instruction categories, Polandra et al.](https://arxiv.org/pdf/2610.21421) | Study | No date on the page; arXiv number indicates October 2026 | 2026-10-20 | Logged, not used: five small libraries, one run per condition |
@@ -41,25 +41,25 @@
 | S35 | [Writing code vs. shipping code, Demirer et al.](https://nber.org/papers/w35275) | Study | 2026 | Stored copy with unknown date, abstract page only | EV1 |
 | S36 | [Failure is a process, Zhao et al.](https://arxiv.org/pdf/2607.09510) | Study | No date on the page; arXiv number indicates July 2026 | 2026-12-15, first part only | FL1, FL2, FL3, VF2 |
 | S37 | [Beyond resolution rates, Mehtiyev and Assunção](https://arxiv.org/abs/2604.02547) | Study | 2026-04-02 | 2026-10-07, abstract only | ST5, FL6, WF3 |
-| S38 | [SWE-Marathon](https://arxiv.org/pdf/2606.07682) | Study | 2026-06-05 | 2026-12-20 | ST3, EV5, FL4, VF5 |
+| S38 | [SWE-Marathon](https://arxiv.org/pdf/2606.07682) | Study | 2026-06-05 | 2026-12-20 | ST3, DC6, EV5, FL4, VF5 |
 | S39 | [TDD inside the agent loop, Birgitta Böckeler](https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html) | Practitioner experiment | Modified 2026-08-10 | 2026-12-25 | SP4, verification, WF5 |
 | S40 | [Spec-driven development as practiced, Agarwal et al.](https://arxiv.org/pdf/2608.25202) | Study | No date on the page; arXiv number indicates August 2026 | 2026-12-01, first part only | skill-packs, WF2, WF6 |
 | S41 | [TDD for full-stack web generation](https://arxiv.org/html/2605.17242v1) | Study | 2026-05-17 | 2026-11-04 | VF1, WF5 |
-| S42 | [Anti-patterns, Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/) | Practitioner guide | Updated 2026-03-04 (page metadata) | 2026-12-26 | WF4 |
+| S42 | [Anti-patterns, Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/) | Practitioner guide | Updated 2026-03-04 (page metadata) | 2026-12-26 | TP2, WF4 |
 | S43 | [Agentic manual testing, Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/) | Practitioner guide | Updated 2026-03-06 (page metadata) | 2026-12-26 | VF3 |
 | S44 | [Red/green TDD, Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/) | Practitioner guide | Updated 2026-02-23 (page metadata) | 2026-12-26 | WF5 |
 | S45 | [Better code, Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/better-code) | Practitioner guide | Updated 2026-03-10 (page metadata) | 2026-12-25 | Logged, not used: overlaps with S42 |
 | S46 | [Cursor changelog](https://cursor.com/changelog) | Vendor changelog | Latest entry seen 2026-10-20 | 2026-10-27 | current-state |
 | S47 | [Coding agent releases, December 2026, Tesseract](https://tesseract.dev/reports/coding-agents/month/2026-12/) | Secondary roundup | Data to 2026-12-26 | 2026-12-26 | ST1 |
 | S48 | [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) | Vendor docs | Undated | 2026-12-26 | agent-loops, LP2, LP3 |
-| S49 | [Getting started with loops, Anthropic](https://www.claude.com/blog/getting-started-with-loops) | Vendor guidance | 2026-06-30 | 2026-12-16 | agent-loops, LP2, LP5 |
+| S49 | [Getting started with loops, Anthropic](https://www.claude.com/blog/getting-started-with-loops) | Vendor guidance | 2026-06-30 | 2026-12-16 | agent-loops, LP2, LP5, CM4, UR3 |
 | S50 | [Ralph loop, Thoughtworks Radar](https://www.thoughtworks.com/en-us/radar/techniques/ralph-loop) | Expert assessment | 2026-04-15 | 2026-12-25 | agent-loops, LP4 |
 | S51 | [Practical loop engineering, Addy Osmani](https://addyosmani.com/blog/practical-loop-engineering/) | Practitioner guide | 2026-08-14 | 2026-12-26 | LP1, LP2, LP3, LP5 |
 | S52 | [Engineering the loops, Sandeco Macedo](https://arxiv.org/abs/2607.00038) | Study | 2026-06-28 | 2026-10-07, abstract only | LP1 |
 | S53 | [Superpowers repository](https://github.com/obra/superpowers) | Project docs | Version 7.1.0, 2026-12-11 | 2026-12-26 | skill-packs, SP1 |
 | S54 | [Superpowers review, Marc Nuri](https://blog.marcnuri.com/superpowers-claude-code-skills-framework) | Practitioner review | 2026-05-01, updated 2026-10-09 | 2026-12-26 | skill-packs, SP1, SP4 |
 | S55 | [Ponytail repository](https://github.com/dietrichgebert/ponytail) | Project docs | Undated; benchmark file 2026-10-07 | 2026-12-09 | skill-packs, SP2, SP3 |
-| S56 | [Ponytail tested, JetBrains](https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested/) | Outside test | 2026-07-28 | 2026-12-26 | skill-packs, SP5, SP3 |
+| S56 | [Ponytail tested, JetBrains](https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested/) | Outside test | 2026-07-28 | 2026-12-26 | ME1, ME3, skill-packs, SP5, SP3 |
 | S57 | [Agentic skills frameworks, Ry Walker](https://rywalker.com/research/agentic-skills-frameworks) | Secondary comparison | 2026-02-22, updated 2026-09-16 | Date not reported | skill-packs |
 | S58 | [jMolecules](https://github.com/xmolecules/jmolecules) | Project docs | Undated; newest jmolecules-ddd on Maven Central 2.1.0, 2026-11-27 | 2026-11-20 | architecture-and-ddd, AR1, AR4 |
 | S59 | [ArchUnit user guide](https://www.archunit.org/userguide/html/000_Index.html) | Project docs | Version 1.5.1, 2026-09-25 | 2026-12-26 | architecture-and-ddd, AR3 |
@@ -80,3 +80,25 @@
 | S74 | [JioHotstar retrieval tests, InfoQ](https://infoq.com/news/2026/11/jiohotstar-codingagent-retrieval) | News report | 2026-11-11 | Date not reported | IX3 |
 | S75 | [Architecture as capability equalizer](https://arxiv.org/pdf/2608.21747) | Study | 2026-08-22 | 2026-10-22 | Logged, not used: three runs per condition, no Java |
 | S76 | [Round-trip engineering for tactical DDD](https://arxiv.org/html/2603.26987v1) | Vision paper | 2026-03-27 | 2026-12-14 | Logged, not used: proposal without results |
+| S77 | [Harness engineering for coding agent users, Birgitta Böckeler](https://www.martinfowler.com/articles/harness-engineering.html) | Practitioner analysis | 2026-04-02 | 2026-12-25 | DC1, DC2, LC4 |
+| S78 | [Maintainability sensors for coding agents, Birgitta Böckeler](https://martinfowler.com/articles/sensors-for-coding-agents.html) | Practitioner experiment | 2026-05-27 | 2026-12-26 | DC2 |
+| S79 | [Detecting architectural decision violations](https://arxiv.org/abs/2602.07609) | Study | 2026-02-07 | 2026-11-26, abstract only | DC3 |
+| S80 | [One session or many, Zyurikov and Khodorchenko](https://alphaxiv.org/abs/2612.37939) | Study | 2026-12-22 | Date not reported, abstract only | DC4 |
+| S81 | [Specification-first convergence, Joël Abenhaïm](https://arxiv.org/pdf/2608.12440) | Single case report | 2026-07-31 | 2026-11-03 | DC5 |
+| S82 | [FreshBrew](https://arxiv.org/html/2510.04852) | Study | October 2025, revised 2026-10-03 | 2026-10-29 | DC6, LC1, LC3 |
+| S83 | [Does the agent's map match the territory](https://arxiv.org/pdf/2611.29916) | Study | No date on the page; arXiv number indicates November 2026 | 2026-12-01, first part only | DC7 |
+| S84 | [ScarfBench](https://arxiv.org/pdf/2605.06754) | Study | 2026-05-18 (version 2) | 2026-11-14, first part only | LC2 |
+| S85 | [How do AI agents spend your money](https://arxiv.org/pdf/2604.22750) | Study | No date on the page; arXiv number indicates April 2026 | 2026-12-15, first part only | CM1, CM3, ME3 |
+| S86 | [Token reduction is not cost reduction](https://arxiv.org/pdf/2607.12161) | Study | July 2026, revised 2026-08-12 | 2026-12-26, first part only | CM2 |
+| S87 | [Securing CI/CD in an agentic world, Microsoft](https://microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case) | Security research | 2026-06-05 | Date not reported | UR1 |
+| S88 | [GitInject](https://arxiv.org/html/2606.09935) | Study | June 2026, revised 2026-11-02 | 2026-11-04, first part only | UR2 |
+| S89 | [Cognitive debt in the GenAI era](https://arxiv.org/pdf/2610.37888) | Review of articles | No date on the page; arXiv number indicates October 2026 | 2026-11-21 | TP1 |
+| S90 | [AI coding adoption and governance, Infosecurity Magazine](https://infosecurity-magazine.com/news/ai-coding-adoption-governance-lags) | News report of a vendor survey | Undated; survey from March 2026 | Stored copy with unknown date | TP2, TP3 |
+| S91 | [Testing agent skills with evals, OpenAI](https://developers.openai.com/blog/eval-skills) | Vendor guidance | 2026-01-22 | 2026-12-18 | ME2 |
+| S92 | [VibeMemBench](https://arxiv.org/pdf/2609.23570) | Study | 2026-09-20 | 2026-11-05 | C11, ME1 |
+| S93 | [Is vibe coding safe](https://arxiv.org/pdf/2512.03262) | Study | December 2025, revised 2026 | 2026-11-29, first part only | SF6 |
+| S94 | [Spring 2026 code security update, Veracode](https://veracode.com/blog/spring-2026-genai-code-security) | Vendor test | 2026-03-24, modified 2026-07-09 | 2026-12-26 | SF6 |
+| S95 | [Is agentic code review helpful](https://arxiv.org/abs/2607.03316) | Study | 2026-07-03, revised 2026-07-23 | 2026-10-07, abstract only | VF7 |
+| S96 | [Code review agents in pull requests](https://arxiv.org/abs/2604.03196) | Study | 2026-04-03 | 2026-10-07, abstract only | VF7 |
+| S97 | [IntelliJ code style settings](https://www.jetbrains.com/help/idea/copying-code-style-settings.html) | Vendor docs | Undated | 2026-12-10 | FM5 |
+| S98 | [Adapter for Eclipse Code Formatter](https://plugins.jetbrains.com/plugin/6546) | Plugin listing | Undated | Date not reported | FM5 |

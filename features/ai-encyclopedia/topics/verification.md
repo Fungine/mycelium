@@ -48,6 +48,12 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - **Evidence:** measured by an independent group
 - **Recheck by:** 2027-03-26
 
+### VF7. Treat AI review comments as suggestions
+- **Claim:** Developers rejected 56.3% of CodeRabbit's reviews, often because they were wrong, repeated or out of scope. Pull requests reviewed only by agents were merged less often than those reviewed only by people, at 45% against 68%.
+- **Sources:** S95 (2026-07-03, revised 2026-07-23), S96 (2026-04-03)
+- **Evidence:** two measured studies. The second does not show that agent review caused the difference.
+- **Recheck by:** 2027-03-26
+
 ## Gaps
 
 - Mutation testing and approved scenarios are suggested in S39, but no larger study of them with agents was found.
