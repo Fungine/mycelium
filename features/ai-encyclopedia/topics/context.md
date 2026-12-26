@@ -15,7 +15,7 @@ Pilot topic page. Written 2026-12-26 from the sources in [sources.md](../sources
 ### C1. Keep the always-loaded instruction file short
 - **Claim:** Every line in AGENTS.md or CLAUDE.md takes attention on every task. OpenAI's team uses about 100 lines as a map to other files. Claude Code's docs recommend staying under 200.
 - **Sources:** S4 (2026-02-11), S7 (undated), S8 (undated)
-- **Evidence:** vendor guidance and vendor experience
+- **Evidence:** vendor guidance and vendor experience. One direct test found no loss of obedience up to 500 lines (OB1).
 - **Recheck by:** 2027-03-26
 
 ### C2. Write down only what the agent cannot find itself

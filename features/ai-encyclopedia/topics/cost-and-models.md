@@ -20,7 +20,7 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). Prices are l
 ### CM2. Tools that shrink output may not save money
 - **Claim:** One setup cut tool output by 38.4% but raised the bill by 6.8%, because the agent needed extra steps. Cache traffic made up about 80% of cost.
 - **Source:** S86 (July 2026)
-- **Evidence:** measured with Claude Code at July 2026 prices. A test on Codex gave a different result, so it depends on the setup.
+- **Evidence:** measured with Claude Code at July 2026 prices. A test on Codex gave a different result, so it depends on the setup. OB3 has a second study that points the same way.
 - **Recheck by:** 2027-01-26
 
 ### CM3. Cost varies a lot for the same task

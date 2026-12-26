@@ -111,12 +111,12 @@
 | S105 | [Droid plugins](https://docs.factory.com/harness/plugins.md) | Vendor docs | Undated | 2026-12-24 | CD2 |
 | S106 | [Droid hooks](https://docs.factory.com/harness/hooks.md) | Vendor docs | Undated | 2026-12-26 | agent-loops, claude-code-and-droid, CD3, CD5, FM4, TL3, windows-and-linux, PL1, PL2 |
 | S107 | [Factory release notes](https://docs.factory.com/changelog/release-notes) | Vendor changelog | Entries to 2026-12-25 | 2026-12-26 | claude-code-and-droid, CD4, CD8, windows-and-linux, PL3 |
-| S108 | [Droid CLI reference](https://docs.factory.com/droid-cli/cli-reference.md) | Vendor docs | Undated | 2026-12-26 | agent-loops, claude-code-and-droid, CD4 |
+| S108 | [Droid CLI reference](https://docs.factory.com/droid-cli/cli-reference.md) | Vendor docs | Undated | 2026-12-26 | agent-loops, claude-code-and-droid, CD4, PT4 |
 | S109 | [Factory Missions](https://docs.factory.com/missions/overview.md) | Vendor docs | Undated | 2026-12-26 | CD6 |
 | S110 | [Factory workstreams](https://docs.factory.com/workstreams/overview.md) | Vendor docs | Undated | 2026-12-26 | claude-code-and-droid, CD6 |
 | S111 | [Droid 1.0, Factory](https://factory.com/news/frontier-harness) | Vendor benchmark | 2026-10-29 | 2026-12-24 | CD7 |
 | S112 | [Factory and Claude Code, Continuum](https://continuumcode.ai/guides/factory-ai-vs-claude-code/) | Vendor comparison | Updated 2026-11-30 | 2026-12-25 | CD7 |
-| S113 | [Droid Exec](https://docs.factory.com/droid-exec/overview.md) | Vendor docs | Undated | Date not reported | claude-code-and-droid |
+| S113 | [Droid Exec](https://docs.factory.com/droid-exec/overview.md) | Vendor docs | Undated | Date not reported | claude-code-and-droid, loop-patterns |
 | S114 | [How Claude remembers your project](https://code.claude.com/docs/en/memory.md) | Vendor docs | Undated | 2026-12-26 | claude-code-and-droid, CD1 |
 | S115 | [Claude Code hooks guide](https://code.claude.com/docs/en/hooks-guide.md) | Vendor docs | Undated | 2026-12-26 | CD3 |
 | S116 | [Factory automated code review](https://docs.factory.com/automations/code-review-ci.md) | Vendor docs | Undated | Date not reported | claude-code-and-droid |
@@ -152,3 +152,33 @@
 | S146 | [Karpathy CLAUDE.md rules, AI Builder Club](https://www.aibuilderclub.com/blog/karpathy-claude-md-rules) | Secondary article | 2026-05-22, updated 2026-06-18 | 2026-12-26 | karpathy |
 | S147 | [Karpathy agents.md, AI Builder Club](https://www.aibuilderclub.com/blog/karpathy-agents-md-framework) | Secondary article | 2026-06-09, updated 2026-08-24 | 2026-12-10 | karpathy |
 | S148 | [Karpathy's AI engineering playbook, AI Builder Club](https://www.aibuilderclub.com/blog/karpathy-ai-engineering-playbook) | Secondary article | 2026-06-29, updated 2026-07-31 | Date not reported | karpathy |
+| S149 | [Ralph, Geoffrey Huntley](https://ghuntley.com/ralph/) | Practitioner post | 2025-07-14, modified 2026-02-19 | 2026-12-26 | PT1, PT3 |
+| S150 | [Effective harnesses for long-running agents, Anthropic](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents) | Vendor engineering | 2025-11-26, modified 2026-10-18 | 2026-12-26 | PT2 |
+| S151 | [Agentic coding recommendations, Armin Ronacher](https://lucumr.pocoo.org/2025/6/12/agentic-coding/) | Practitioner post | 2025-06-12 | 2026-12-26 | PT3 |
+| S152 | [Feedback sensors for coding agents, Thoughtworks Radar](https://www.thoughtworks.com/en-au/radar/techniques/feedback-sensors-for-coding-agents) | Expert assessment | 2026-04-15; not in the current edition | 2026-12-13 | PT3 |
+| S153 | [Claude Code worktrees](https://code.claude.com/docs/en/worktrees.md) | Vendor docs | Undated | 2026-12-26 | PT4 |
+| S154 | [Parallel coding agents, Simon Willison](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) | Practitioner post | 2025-10-05 | 2026-12-25 | PT4 |
+| S155 | [Architect and editor, aider](https://aider.chat/2024/09/26/architect.html) | Tool maker's benchmark | 2024-09-26 | 2026-12-26 | PT5 |
+| S156 | [SWE-Edit](https://arxiv.org/html/2604.26102) | Study | No date on the page; arXiv number indicates April 2026 | Date not reported | PT5 |
+| S157 | [Building effective agents, Anthropic](https://anthropic.com/engineering/building-effective-agents) | Vendor guidance | 2024-12-19, modified 2026-10-09 | 2026-12-26 | PT6 |
+| S158 | [Our test of the pasted loop scripts](topics/loop-patterns.md) | Our own test | 2026-12-26 | 2026-12-26 | PT7 |
+| S159 | [Ralph script, snarktank](https://github.com/snarktank/ralph) | Project code | Undated | 2026-12-26 | PT7 |
+| S160 | [Reflexion, Shinn et al.](https://arxiv.org/abs/2303.11366) | Study | 2023-03-20, revised 2023-10-10 | 2026-12-20, abstract only | PT8 |
+| S161 | [ReAct, Yao et al.](https://arxiv.org/abs/2210.03629) | Study | 2022-10-06, revised 2023-03-10 | 2026-11-21, abstract only | PT8 |
+| S162 | [SWE-agent, Yang et al.](https://arxiv.org/abs/2405.15793) | Study | 2024-05-06, revised 2024-11-11 | 2026-10-07, abstract only | PT9 |
+| S163 | [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) | Project docs | Undated | 2026-12-26 | PT9 |
+| S164 | [Why do multi-agent LLM systems fail?](https://arxiv.org/html/2503.13657v3) | Study | March 2025, revised 2025-10-26 | 2026-11-25, first part only | OB4 |
+| S165 | [HarnessTax](https://arxiv.org/pdf/2612.05657) | Study | No date on the page; arXiv number indicates December 2026 | 2026-12-15, first part only | OB5 |
+| S166 | [Harness or model?](https://arxiv.org/pdf/2609.11987) | Study | 2026-09-08 | 2026-12-24 | OB5 |
+| S167 | [Claude Code MCP](https://code.claude.com/docs/en/mcp.md) | Vendor docs | Undated | 2026-12-26, tool search section | OB2 |
+| S168 | [Claude Code tool search test, Towards AI](https://pub.towardsai.net/claude-code-tool-search-nearly-halves-your-context-bill-a14defdf42f3) | Practitioner test | 2026-09-30 | Date not reported | OB2 |
+| S169 | [Deferred context engine, Factory](https://factory.com/news/deferred-context-engine) | Vendor article | 2026-05-20 | Date not reported | OB2 |
+| S170 | [Instruction adherence in coding agent configuration files](https://arxiv.org/pdf/2605.10039) | Study | No date on the page; arXiv number indicates May 2026 | 2026-11-14 | OB1 |
+| S171 | [Guardrails beat guidance](https://arxiv.org/html/2604.11088v2) | Study | April 2026, revised 2026-05-28 | 2026-11-01 | OB1 |
+| S172 | [TurnCost](https://arxiv.org/pdf/2610.15093) | Study | No date on the page; arXiv number indicates October 2026 | 2026-10-20 | OB3 |
+| S173 | [Context-efficient backpressure, HumanLayer](https://humanlayer.dev/blog/context-efficient-backpressure) | Practitioner article | 2025-12-09 | 2026-12-26 | OB8 |
+| S174 | [Claude Code sandboxing, Anthropic engineering](https://anthropic.com/engineering/claude-code-sandboxing) | Vendor article | 2025-10-20, modified 2026-10-18 | 2026-12-26 | OB6 |
+| S175 | [State of secrets sprawl 2026, GitGuardian](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/) | Security vendor | 2026-03-17 | 2026-12-25 | OB7 |
+| S176 | [Study of agent frameworks on GitHub](https://arxiv.org/pdf/2512.01939v1) | Study | No date on the page; arXiv number indicates December 2025 | Date not reported, first part only | OB5 |
+| S177 | [Empirical study of harness design](https://arxiv.org/pdf/2609.20804) | Study | 2026-09-17 | 2026-12-23, first part only | OB9 |
+| S178 | [Our test of Maven output and git staging](topics/dead-or-current.md) | Our own test | 2026-12-26 | 2026-12-26 | OB7, OB8 |

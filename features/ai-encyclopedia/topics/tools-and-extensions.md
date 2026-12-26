@@ -12,7 +12,7 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 ## Current claims
 
 ### TL1. Connect only the tools you need
-- **Claim:** A signed-in command-line tool is usually the easiest route. MCP suits systems without one. Each connected server adds to the context, and overlapping tools confuse the agent.
+- **Claim:** A signed-in command-line tool is usually the easiest route. MCP suits systems without one. Overlapping tools confuse the agent. Idle servers used to fill the context, but both agents now delay loading their tools (OB2).
 - **Sources:** S7 (undated), S6 (2025-09-29), S8 (undated)
 - **Evidence:** vendor guidance; the preference for command-line tools comes from S7 only
 - **Recheck by:** 2027-03-26

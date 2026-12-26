@@ -37,7 +37,7 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - **Recheck by:** 2027-01-26
 
 ### AG5. Give parallel agents separate working copies
-- **Claim:** Git worktrees let several agents work at once without overwriting each other's files.
+- **Claim:** Git worktrees let several agents work at once without overwriting each other's files. PT4 covers what they do not separate.
 - **Sources:** S5 (2026-01-09), S7 (undated)
 - **Evidence:** vendor guidance, consistent across two vendors
 - **Recheck by:** 2027-03-26

@@ -7,6 +7,7 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - In a loop, the agent acts, checks the result and repeats until a condition is met (LP1).
 - The stop condition decides whether a loop works. Make it measurable and add a limit (LP2).
 - For design as well as tests in the stop condition, see [design checks in the loop](design-checks.md).
+- For scripts and building blocks, see [loop patterns](loop-patterns.md).
 - Start with the simplest kind of loop, and avoid loops for work that needs taste or judgement (LP3, LP4).
 
 ## The main kinds

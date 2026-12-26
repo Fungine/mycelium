@@ -39,7 +39,10 @@ Items 1, 6 and 7 have measured support. The others rest mainly on vendor or prac
 - Writing rules in capitals (TL6)
 - Following MCP guides built on sessions (TL7)
 - Choosing tools by SWE-bench Pro scores (ST6)
+- Assuming agents need custom tools instead of plain Bash (PT9)
 - Quoting "AI makes developers 19% slower" as current (EV6)
+
+See [Dead or current?](topics/dead-or-current.md) for more practices that are often called obsolete, and which of those claims hold.
 
 ## Pages
 
@@ -50,6 +53,8 @@ Items 1, 6 and 7 have measured support. The others rest mainly on vendor or prac
 | [Windows and Linux](topics/windows-and-linux.md) | Hooks, shells, sandboxes and line endings, including Bazzite | PL |
 | [Workflows](topics/workflows.md) | Explore, plan, implement, review | WF |
 | [Agent loops](topics/agent-loops.md) | Goals, timed loops, Ralph loop | LP |
+| [Loop patterns](topics/loop-patterns.md) | Six building blocks, a corrected script and common faults | PT |
+| [Dead or current?](topics/dead-or-current.md) | 14 common claims about obsolete and current practice, checked | OB |
 | [Design checks in the loop](topics/design-checks.md) | Stopping only when the agreed design is met | DC |
 | [Karpathy's practices](topics/karpathy.md) | What Andrej Karpathy recommends, and what is wrongly credited | KP |
 | [Context](topics/context.md) | Instruction files, memory, long sessions | C |
