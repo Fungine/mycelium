@@ -3,6 +3,7 @@
 Status: **deferred**, by user decision on 2026-12-18. The design is kept; nothing is implemented.
 
 - Primary index: jQAssistant + Neo4j ([`features/code-index`](../code-index/README.md))
+- Research from 2026-12-26 on which role suits each tool: [comparison](docs/comparison-2026-12-26.md)
 
 ## When to pick it up again
 
