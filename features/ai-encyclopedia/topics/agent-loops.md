@@ -17,9 +17,10 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 | Goal | The previous turn ends | A second model confirms the condition, or a limit is reached | Claude Code /goal; no documented match in Droid (CD4) |
 | Enforced check | The agent tries to stop | Your script passes | Stop hook in Claude Code or Droid |
 | Timed | An interval passes | You cancel it, or the work is finished | /loop in Claude Code or Droid |
+| Autoresearch loop | The last experiment is measured | You stop it, so add your own limit | Improve one number, and keep or revert each change ([Karpathy](karpathy.md)) |
 | Ralph loop | The previous run ends | The spec or plan is complete | Same prompt each time, with an empty context |
 
-Sources: S48 (undated), S49 (2026-06-30), S50 (2026-04-15), S106 (undated), S108 (undated)
+Sources: S48 (undated), S49 (2026-06-30), S50 (2026-04-15), S106 (undated), S108 (undated), S135 (March 2026)
 
 ## Current claims
 

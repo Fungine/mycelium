@@ -136,3 +136,19 @@
 | S130 | [Code graph benchmark, PipesHub](https://pipeshub.com/blog/code-graph-benchmark) | Vendor benchmark | 2026-10-22 | 2026-12-26 | IX6, code-indexing |
 | S131 | [Graphify and jQAssistant compared, mycelium](https://github.com/Fungine/mycelium/blob/d8b5b614868e91ddaae30fb6c3616ce2d2aebd95/features/graphify-index/docs/comparison-2026-12-26.md) | Our own test | 2026-12-26 | 2026-12-26 | IX8, IX9, IX10, IX11, IX4, IX7, code-indexing |
 | S132 | [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) | Vendor docs | Undated | 2026-12-26, read for the comparison in S131 | IX9 |
+| S133 | [Notes from Claude coding, Andrej Karpathy](https://x.com/karpathy/status/2015883857489522876) | Practitioner post | 2026-01-26 | 2026-12-26, through a search copy and a mirror | karpathy, KP1, KP3, KP9 |
+| S134 | [Software Is Changing (Again), Andrej Karpathy, transcript](https://cdn.billmill.org/static/yt-transcribe/karpathy/httpswwwyoutubecomwatchvLCEmiRjPEtQ.html) | Talk transcript | 2025-06-17 | 2026-12-26 | karpathy, KP2, KP8 |
+| S135 | [autoresearch, Andrej Karpathy](https://github.com/karpathy/autoresearch) | Project code and docs | March 2026 | 2026-12-26 | agent-loops, karpathy, KP5 |
+| S136 | [From Vibe Coding to Agentic Engineering, Andrej Karpathy, transcript](https://singjupost.com/andrej-karpathy-from-vibe-coding-to-agentic-engineering-w-stephanie-zhan-transcript/) | Talk transcript | Spring 2026; transcript posted 2026-08-29 | 2026-12-26 | KP3, KP4, KP8 |
+| S137 | [The autoresearch pattern, Artificer Digital](https://grimoire.artificerdigital.com/scouts/2026-03-15-autoresearch-pattern/) | Secondary analysis | 2026-03-15 | Date not reported | karpathy, KP6 |
+| S138 | [Karpathy advises a tight leash, Visual Studio Magazine](https://visualstudiomagazine.com/articles/2025/04/25/vibe-coding-pioneer-advises-tight-leash-to-rein-in-ai-bs.aspx) | News article | 2025-04-25 | Date not reported | KP2 |
+| S139 | [How Software Gets Made Now, notes on Karpathy's No Priors interview](https://gist.github.com/imaurer/ef57c1b705b7853fede6f0618844c964) | Secondary summary | Interview from March 2026 | 2026-12-07 | KP5 |
+| S140 | [Loop engineering and Karpathy, AI Builder Club](https://www.aibuilderclub.com/blog/loop-engineering-karpathy) | Secondary article | 2026-07-09, updated 2026-08-03 | Date not reported | karpathy |
+| S141 | [Autoresearch ran 700 experiments, Verified](https://buttondown.com/verified/archive/the-dawn-of-autonomous-ml-how-andrej-karpathys/) | Secondary summary | March 2026 | 2026-12-11 | KP5 |
+| S142 | [Shopify Liquid, Simon Willison](https://simonwillison.net/2026/Mar/13/liquid/) | Practitioner note | 2026-03-13 | 2026-12-26 | KP6 |
+| S143 | [LLM wiki, Andrej Karpathy](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | Practitioner proposal | 2026-04-04 | 2026-12-12 | KP7 |
+| S144 | [Karpathy-inspired guidelines, Jiayuan Zhang](https://github.com/forrestchang/andrej-karpathy-skills) | Project docs | Undated | 2026-12-26 | karpathy |
+| S145 | [Andrej Karpathy skills explained, Rough Works](https://roughworks.ca/blog/andrej-karpathy-skills/) | Practitioner review | 2026-12-12 | 2026-12-26 | karpathy |
+| S146 | [Karpathy CLAUDE.md rules, AI Builder Club](https://www.aibuilderclub.com/blog/karpathy-claude-md-rules) | Secondary article | 2026-05-22, updated 2026-06-18 | 2026-12-26 | karpathy |
+| S147 | [Karpathy agents.md, AI Builder Club](https://www.aibuilderclub.com/blog/karpathy-agents-md-framework) | Secondary article | 2026-06-09, updated 2026-08-24 | 2026-12-10 | karpathy |
+| S148 | [Karpathy's AI engineering playbook, AI Builder Club](https://www.aibuilderclub.com/blog/karpathy-ai-engineering-playbook) | Secondary article | 2026-06-29, updated 2026-07-31 | Date not reported | karpathy |

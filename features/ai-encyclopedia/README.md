@@ -51,6 +51,7 @@ Items 1, 6 and 7 have measured support. The others rest mainly on vendor or prac
 | [Workflows](topics/workflows.md) | Explore, plan, implement, review | WF |
 | [Agent loops](topics/agent-loops.md) | Goals, timed loops, Ralph loop | LP |
 | [Design checks in the loop](topics/design-checks.md) | Stopping only when the agreed design is met | DC |
+| [Karpathy's practices](topics/karpathy.md) | What Andrej Karpathy recommends, and what is wrongly credited | KP |
 | [Context](topics/context.md) | Instruction files, memory, long sessions | C |
 | [Tools and extensions](topics/tools-and-extensions.md) | MCP, skills, hooks | TL |
 | [Skill packs](topics/skill-packs.md) | Superpowers, Ponytail and others | SP |

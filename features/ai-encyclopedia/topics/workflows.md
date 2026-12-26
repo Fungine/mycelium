@@ -54,6 +54,8 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - **Our reading:** the evidence supports giving the agent tests to run. It does not settle whether the agent must write them first.
 - **Recheck by:** 2027-03-26
 
+For Andrej Karpathy's view of specs, small steps and review, see [Karpathy's practices](karpathy.md).
+
 ## Gaps
 
 - No controlled comparison of planning first against starting directly was found.
