@@ -1,0 +1,59 @@
+# Agentic programming knowledge base
+
+State of the field as of 2026-12-26. Every statement below points to a claim with its sources, dates and recheck date.
+
+## Where things stand
+
+Agents now handle long tasks well when the result can be checked automatically (ST2). They are weaker on judgement, and very large projects still mostly fail (ST3). They clearly produce more code, but far less of that gain reaches releases (EV1). How much time they save one developer is still unknown (EV2).
+
+## Practices that hold up best
+
+1. **Give the agent a check it can run**, and ask to see the output (VF1, VF2).
+2. **Say what it cannot see:** the goal, limits and team decisions (WF1).
+3. **Keep standing instructions short**, and load the rest when needed (C1, C2, C4).
+4. **Use one conversation per task**, and restart after repeated failed corrections (C5, FL2).
+5. **Put unbreakable rules in hooks or permissions**, not in text (TL3).
+6. **Assume prompt injection can succeed**, and limit access (SF1, SF2).
+7. **Use several agents only when work splits cleanly** (AG1, AG3).
+8. **Give every loop a measurable end and a limit** (LP2).
+9. **Keep changes small and review them yourself** (WF4).
+
+Items 1, 6 and 7 have measured support. The others rest mainly on vendor or practitioner guidance.
+
+## Still disputed
+
+- Whether instruction files help (C3)
+- Whether agents should write tests first (WF5)
+- Whether agents lower code quality (EV4)
+- How much Ponytail saves (SP3)
+
+## Advice to stop following
+
+- Managing the context window aggressively (C7), and forcing full context resets (C10)
+- Writing rules in capitals (TL6)
+- Following MCP guides built on sessions (TL7)
+- Choosing tools by SWE-bench Pro scores (ST6)
+- Quoting "AI makes developers 19% slower" as current (EV6)
+
+## Pages
+
+| Page | Covers | Claim IDs |
+| --- | --- | --- |
+| [Current state](topics/current-state.md) | Tools, models and limits | ST |
+| [Workflows](topics/workflows.md) | Explore, plan, implement, review | WF |
+| [Agent loops](topics/agent-loops.md) | Goals, timed loops, Ralph loop | LP |
+| [Context](topics/context.md) | Instruction files, memory, long sessions | C |
+| [Tools and extensions](topics/tools-and-extensions.md) | MCP, skills, hooks | TL |
+| [Skill packs](topics/skill-packs.md) | Superpowers, Ponytail and others | SP |
+| [Several agents](topics/several-agents.md) | Subagents and parallel work | AG |
+| [Verification](topics/verification.md) | Tests, review, evaluation | VF |
+| [Safety](topics/safety.md) | Permissions, sandboxing, prompt injection | SF |
+| [Evidence](topics/evidence.md) | Productivity, quality, cost | EV |
+| [Failure patterns](topics/failure-patterns.md) | How agents go wrong | FL |
+| [Source log](sources.md) | All sources with dates | S |
+
+## Limits
+
+- Tool-specific guidance leans towards Claude Code, whose documentation was the most detailed source. This knowledge base was also written by Claude, an Anthropic model.
+- Many studies tested models that have since been replaced. Check "Applies to" before relying on a number.
+- Most sources were read through extracted summaries. The source log marks partial reads and older copies.
