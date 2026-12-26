@@ -9,6 +9,7 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). The examples
 - Test any index on your own questions. Results vary by task and model (IX3).
 - For mycelium: Graphify suits everyday questions across repositories, and jQAssistant suits refactors and occasional checks (IX7).
 - Graphify does not read Spring XML, so "nothing affected" is not proof (IX5, IX7).
+- With many repositories, combine small local indexes with one shared index. See the [proposed design](code-index-design.md).
 
 ## Main approaches
 
@@ -86,10 +87,12 @@ Source: S131 (2026-12-26)
 
 **Our recommendation:** use Graphify as the everyday index for agents, and jQAssistant before refactors and for occasional checks. Two conditions apply:
 
-1. **Index all repositories from one parent folder** with `graphify extract . --code-only`. Do not merge separate graphs.
+1. **Build the shared index from one parent folder** with `graphify extract . --code-only`. Do not merge separate graphs.
 2. **Cover Spring XML another way.** Tell agents to search the XML files too, or use jQAssistant before a refactor.
 
-This replaces our earlier advice from the same day to keep jQAssistant as the main index. That advice came before the test on real Spring code. The full results are in the [comparison](https://github.com/Fungine/mycelium/blob/1bfe2d4f8ea3a377966056ecdcc5fb1b2a117969/features/graphify-index/docs/comparison-2026-12-26.md).
+This replaces our earlier advice from the same day to keep jQAssistant as the main index. That advice came before the test on real Spring code. The full results are in the [comparison](https://github.com/Fungine/mycelium/blob/d8b5b614868e91ddaae30fb6c3616ce2d2aebd95/features/graphify-index/docs/comparison-2026-12-26.md).
+
+With many repositories, use a small local index for each one and a shared one rebuilt nightly. See the [code index design](code-index-design.md).
 
 ## How this fits mycelium
 

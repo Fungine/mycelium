@@ -59,6 +59,7 @@ Items 1, 6 and 7 have measured support. The others rest mainly on vendor or prac
 | [Architecture and DDD](topics/architecture-and-ddd.md) | Validating domain-driven design and boundaries in Java | AR |
 | [Code formatting](topics/code-formatting.md) | Applying an existing formatter configuration | FM |
 | [Code indexing](topics/code-indexing.md) | Search, language servers and code graphs | IX |
+| [Code index design](topics/code-index-design.md) | Proposed local and shared index for many repositories | IX |
 | [Tools and licences](topics/tools-and-licences.md) | Free and open source tools, and what to use instead of paid ones | OS |
 | [Safety](topics/safety.md) | Permissions, sandboxing, prompt injection | SF |
 | [Unattended runs](topics/unattended-runs.md) | CI, schedules, cloud agents | UR |
