@@ -43,8 +43,8 @@ Sources: S69 to S71
 - **Recheck by:** 2027-06-26
 
 ### FM4. Run it after every edit, and check it in CI
-- **Claim:** A Claude Code hook can format each file after an edit, whether or not the agent remembers. IntelliJ's formatter also has a dry-run mode that fails when a file would change.
-- **Sources:** S7 (undated), S70 (undated)
+- **Claim:** A hook in Claude Code or Droid can format each file after an edit, whether or not the agent remembers. IntelliJ's formatter also has a dry-run mode that fails when a file would change.
+- **Sources:** S7 (undated), S106 (undated), S70 (undated)
 - **Evidence:** vendor documentation. The CI check is our recommendation, because hooks do not cover people or other tools.
 - **Recheck by:** 2027-01-26
 
@@ -63,6 +63,7 @@ This is our recommendation for a team in this position:
 3. **Set up IntelliJ to come close.** Import the Eclipse profile, or try the adapter plugin. IntelliJ uses its own formatter after an import, so expect small differences.
 4. **Do not use IntelliJ's reformat_file tool** for agents here. It could undo what Spotless produces.
 5. **Start with changed files only** (FM3).
+6. **Fix line endings in .gitattributes** if people work on both Windows and Linux (PL5).
 
 ## Suggested Maven setup
 

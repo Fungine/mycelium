@@ -25,9 +25,9 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 
 ### TL3. Put unbreakable rules in hooks or permissions
 - **Claim:** The model may decide that a written instruction does not apply. A command hook or deny rule is enforced by the tool. Preferences with exceptions should stay as written guidance.
-- **Source:** S7 (undated)
+- **Sources:** S7 (undated), S106 (undated)
 - **Evidence:** vendor documentation
-- **Applies to:** Claude Code
+- **Applies to:** Claude Code and Droid. The shells differ on Windows (PL1).
 - **Recheck by:** 2027-01-26
 
 ### TL4. The current MCP specification is 2026-07-28

@@ -9,6 +9,8 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - Treat MCP servers and skills as untrusted software (SF4, SF5).
 - Scan generated code for security problems, especially in Java (SF6).
 
+For sandbox differences between Windows and Linux, see [Windows and Linux](windows-and-linux.md).
+
 ## Current claims
 
 ### SF1. Assume prompt injection can succeed

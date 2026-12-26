@@ -2,7 +2,9 @@
 
 State of the field as of 2026-12-26. Every statement below points to a claim with its sources, dates and recheck date.
 
-**Tool policy:** free and open source tools are recommended first, with their licences. Paid options are marked.
+**Agents covered:** Claude Code and Factory's Droid, on Windows and Linux. See [the two side by side](topics/claude-code-and-droid.md).
+
+**Tool policy:** free and open source tools are recommended first, with their licences. Paid options are marked. The policy covers the tools around the agent, not the agent or model.
 
 ## Where things stand
 
@@ -44,6 +46,8 @@ Items 1, 6 and 7 have measured support. The others rest mainly on vendor or prac
 | Page | Covers | Claim IDs |
 | --- | --- | --- |
 | [Current state](topics/current-state.md) | Tools, models and limits | ST |
+| [Claude Code and Droid](topics/claude-code-and-droid.md) | Where each feature lives, and what differs | CD |
+| [Windows and Linux](topics/windows-and-linux.md) | Hooks, shells, sandboxes and line endings, including Bazzite | PL |
 | [Workflows](topics/workflows.md) | Explore, plan, implement, review | WF |
 | [Agent loops](topics/agent-loops.md) | Goals, timed loops, Ralph loop | LP |
 | [Design checks in the loop](topics/design-checks.md) | Stopping only when the agreed design is met | DC |
@@ -69,6 +73,6 @@ Items 1, 6 and 7 have measured support. The others rest mainly on vendor or prac
 ## Limits
 
 - Not covered yet: licensing of generated code, comparisons of cloud agents and prices, user interface work, and building your own agents with an SDK.
-- Tool-specific guidance leans towards Claude Code, whose documentation was the most detailed source. This knowledge base was also written by Claude, an Anthropic model.
+- Some older pages still take their examples from Claude Code. The [comparison page](topics/claude-code-and-droid.md) gives Droid's equivalents. This knowledge base was also written by Claude, an Anthropic model.
 - Many studies tested models that have since been replaced. Check "Applies to" before relying on a number.
 - Most sources were read through extracted summaries. The source log marks partial reads and older copies.

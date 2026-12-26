@@ -8,6 +8,8 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - Instruction files in a pull request are an attack route (UR2).
 - Schedule a task only after it works reliably by hand (UR3).
 
+For running Droid in scripts, see [Claude Code and Droid](claude-code-and-droid.md#using-droid-in-scripts-and-ci).
+
 ## Current claims
 
 ### UR1. Keep untrusted input, secrets and outside access apart

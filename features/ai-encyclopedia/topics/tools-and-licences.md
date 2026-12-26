@@ -4,6 +4,8 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). Licences wer
 
 ## Rule for this knowledge base
 
+This rule covers the tools around the agent. The chosen agents, Claude Code and Factory's Droid, are commercial products.
+
 Recommend free and open source tools first. Show the licence of every recommended tool. Keep paid or source-available options only when they add something, and mark them.
 
 ## Summary
@@ -45,7 +47,7 @@ PIT, SpotBugs, Find Security Bugs, Opengrep and Gitleaks are proposals to try. W
 | OpenRewrite recipes for newer Spring Boot versions | Moderne customers only | Your own recipes, or an agent with tests |
 | Semgrep's published rules | Separate rules licence; the engine is LGPL 2.1 | Opengrep with rules you wrote or whose licence you checked |
 | IntelliJ IDEA | Core is free to use, and open source builds are separate (S102) | The build tools above work without any IDE |
-| Claude Code | Commercial terms | See the agents below |
+| Claude Code and Droid | Commercial products; Droid's licence text was not checked | None needed, as these are the chosen agents. OS4 lists open source ones. |
 
 ## Current claims
 

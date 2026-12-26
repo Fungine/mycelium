@@ -14,12 +14,12 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 | Kind | Next round starts when | Stops when | Example |
 | --- | --- | --- | --- |
 | Turn by turn | You write a prompt | The agent judges it is done | Ordinary use |
-| Goal | The previous turn ends | A second model confirms the condition, or a limit is reached | Claude Code /goal |
-| Enforced check | The agent tries to stop | Your script passes | Claude Code Stop hook |
-| Timed | An interval passes | You cancel it, or the work is finished | Claude Code /loop and /schedule |
+| Goal | The previous turn ends | A second model confirms the condition, or a limit is reached | Claude Code /goal; no documented match in Droid (CD4) |
+| Enforced check | The agent tries to stop | Your script passes | Stop hook in Claude Code or Droid |
+| Timed | An interval passes | You cancel it, or the work is finished | /loop in Claude Code or Droid |
 | Ralph loop | The previous run ends | The spec or plan is complete | Same prompt each time, with an empty context |
 
-Sources: S48 (undated), S49 (2026-06-30), S50 (2026-04-15)
+Sources: S48 (undated), S49 (2026-06-30), S50 (2026-04-15), S106 (undated), S108 (undated)
 
 ## Current claims
 

@@ -44,6 +44,8 @@ Or stop after 20 turns and report what is still open.
 
 The goal checker reads only the conversation (LP2). To enforce item 1, also run it in a Stop hook or in CI.
 
+Droid has no documented match for /goal (CD4). There, let a Stop hook run item 1 and count the rounds, and ask a read-only custom droid for the review in item 2. See [the design loop on both](claude-code-and-droid.md#the-design-loop-on-both).
+
 ## Current claims
 
 ### DC1. Passing tests are not proof that the design was followed

@@ -10,7 +10,7 @@
 | S4 | [Harness engineering, OpenAI](https://www.openai.com/index/harness-engineering) | Vendor engineering | 2026-02-11 | 2026-12-26 | C1, C4 |
 | S5 | [Agent best practices, Cursor](https://cursor.com/blog/agent-best-practices) | Vendor guidance | 2026-01-09 | 2026-10-27 | FM1, C2, C4, C5, AG5, WF2 |
 | S6 | [Effective context engineering, Anthropic](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Vendor engineering | 2025-09-29 | 2026-12-26 | C4, C8, TL1 |
-| S7 | [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices.md) | Vendor docs | Undated | 2026-12-26 | FM4, C1, C2, C4, C5, C9, C7, CM4, DC6, FL2, AG2, AG5, TL1, TL3, TL6, UR4, VF1, VF2, VF3, VF4, WF1, WF2 |
+| S7 | [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices.md) | Vendor docs | Undated | 2026-12-26 | claude-code-and-droid, FM4, C1, C2, C4, C5, C9, C7, CM4, DC6, FL2, AG2, AG5, TL1, TL3, TL6, UR4, VF1, VF2, VF3, VF4, WF1, WF2 |
 | S8 | [Codex best practices, OpenAI](https://learn.chatgpt.com/guides/best-practices) | Vendor docs | Undated | 2026-12-25 | C1, C5, C9, AG2, TL1, TL5, UR3, VF1, WF1, WF2 |
 | S9 | [Evaluating AGENTS.md, Gloaguen et al.](https://arxiv.org/abs/2602.11988) | Study | 2026-02-12, revised 2026-09-29 | 2026-11-28 (abstract), 2026-11-21 (text) | C2, C3, ME1 |
 | S10 | [Impact of AGENTS.md on efficiency, Lulla et al.](https://arxiv.org/abs/2601.20404) | Study | 2026-01-28, revised 2026-03-30 | 2026-10-07 (abstract), 2026-11-18 (text) | C3 |
@@ -51,12 +51,12 @@
 | S45 | [Better code, Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/better-code) | Practitioner guide | Updated 2026-03-10 (page metadata) | 2026-12-25 | Logged, not used: overlaps with S42 |
 | S46 | [Cursor changelog](https://cursor.com/changelog) | Vendor changelog | Latest entry seen 2026-10-20 | 2026-10-27 | current-state |
 | S47 | [Coding agent releases, December 2026, Tesseract](https://tesseract.dev/reports/coding-agents/month/2026-12/) | Secondary roundup | Data to 2026-12-26 | 2026-12-26 | ST1 |
-| S48 | [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) | Vendor docs | Undated | 2026-12-26 | agent-loops, LP2, LP3 |
+| S48 | [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) | Vendor docs | Undated | 2026-12-26 | agent-loops, LP2, LP3, claude-code-and-droid |
 | S49 | [Getting started with loops, Anthropic](https://www.claude.com/blog/getting-started-with-loops) | Vendor guidance | 2026-06-30 | 2026-12-16 | agent-loops, LP2, LP5, CM4, UR3 |
 | S50 | [Ralph loop, Thoughtworks Radar](https://www.thoughtworks.com/en-us/radar/techniques/ralph-loop) | Expert assessment | 2026-04-15 | 2026-12-25 | agent-loops, LP4 |
 | S51 | [Practical loop engineering, Addy Osmani](https://addyosmani.com/blog/practical-loop-engineering/) | Practitioner guide | 2026-08-14 | 2026-12-26 | LP1, LP2, LP3, LP5 |
 | S52 | [Engineering the loops, Sandeco Macedo](https://arxiv.org/abs/2607.00038) | Study | 2026-06-28 | 2026-10-07, abstract only | LP1 |
-| S53 | [Superpowers repository](https://github.com/obra/superpowers) | Project docs | Version 7.1.0, 2026-12-11 | 2026-12-26 | skill-packs, SP1 |
+| S53 | [Superpowers repository](https://github.com/obra/superpowers) | Project docs | Version 7.1.0, 2026-12-11 | 2026-12-26 | claude-code-and-droid, skill-packs, SP1 |
 | S54 | [Superpowers review, Marc Nuri](https://blog.marcnuri.com/superpowers-claude-code-skills-framework) | Practitioner review | 2026-05-01, updated 2026-10-09 | 2026-12-26 | skill-packs, SP1, SP4 |
 | S55 | [Ponytail repository](https://github.com/dietrichgebert/ponytail) | Project docs | Undated; benchmark file 2026-10-07 | 2026-12-09 | skill-packs, SP2, SP3 |
 | S56 | [Ponytail tested, JetBrains](https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested/) | Outside test | 2026-07-28 | 2026-12-26 | ME1, ME3, skill-packs, SP5, SP3 |
@@ -72,7 +72,7 @@
 | S66 | [ArchUnitTS agent study](https://github.com/LukasNiessen/ArchUnitTS-Agent-Study/blob/main/paper/paper.md) | Study by the tool's maintainers | Draft, 2026-12-06 | 2026-12-18 | AR2 |
 | S67 | [Constraint decay](https://arxiv.org/abs/2605.06445) | Study | 2026-05-07, revised 2026-09-18 | 2026-12-24 (abstract), 2026-12-02 (text, first part only) | AR5 |
 | S68 | [Context Mapper MCP server](https://glama.ai/mcp/servers/thijs-hakkenberg/contextmapper_mcp) | Directory listing | Undated | 2026-12-08 | AR7 |
-| S69 | [Spotless Maven plugin](https://github.com/diffplug/spotless/blob/main/plugin-maven/README.md) | Project docs | Undated | 2026-12-26 | code-formatting, FM1, FM2, FM3 |
+| S69 | [Spotless Maven plugin](https://github.com/diffplug/spotless/blob/main/plugin-maven/README.md) | Project docs | Undated | 2026-12-26 | code-formatting, FM1, FM2, FM3, PL5 |
 | S70 | [IntelliJ command-line formatter](https://www.jetbrains.com/help/idea/command-line-formatter.html.md) | Vendor docs | Undated | 2026-12-23 | code-formatting, FM4 |
 | S71 | [IntelliJ MCP server](https://jetbrains.com/help/idea/mcp-server.html) | Vendor docs | Undated | Date not reported | code-formatting, IX2 |
 | S72 | [Grep vs graph vs LSP, Nikita Rybalchenko](https://dev.to/neko1313_4/how-much-does-context-cost-an-ai-coding-agent-grep-vs-graph-vs-lsp-measured-across-936-runs-33m8) | Test by a tool author | 24 June, year inferred as 2026 | 2026-12-25 | IX1 |
@@ -106,3 +106,29 @@
 | S100 | [OpenRewrite licensing](https://docs.openrewrite.org/licensing/openrewrite-licensing) | Vendor docs | Undated | 2026-12-26 | OS3 |
 | S101 | [Local open-weight models in coding harnesses, Sebastian Raschka](https://sebastianraschka.com/blog/2026/local-open-weight-llms-coding-harnesses.html) | Practitioner test | 2026-06-26 | 2026-12-26 | OS4 |
 | S102 | [IntelliJ IDEA as a unified product](https://www.jetbrains.com/help/idea/intellij-idea-single-distribution.html.md) | Vendor docs | Undated | Date not reported | tools-and-licences |
+| S103 | [Droid AGENTS.md](https://docs.factory.com/harness/agents-md.md) | Vendor docs | Undated | Date not reported | claude-code-and-droid, CD1 |
+| S104 | [Droid skills](https://docs.factory.com/harness/skills.md) | Vendor docs | Undated | 2026-12-26 | claude-code-and-droid, CD2 |
+| S105 | [Droid plugins](https://docs.factory.com/harness/plugins.md) | Vendor docs | Undated | 2026-12-24 | CD2 |
+| S106 | [Droid hooks](https://docs.factory.com/harness/hooks.md) | Vendor docs | Undated | 2026-12-26 | agent-loops, claude-code-and-droid, CD3, CD5, FM4, TL3, windows-and-linux, PL1, PL2 |
+| S107 | [Factory release notes](https://docs.factory.com/changelog/release-notes) | Vendor changelog | Entries to 2026-12-25 | 2026-12-26 | claude-code-and-droid, CD4, CD8, windows-and-linux, PL3 |
+| S108 | [Droid CLI reference](https://docs.factory.com/droid-cli/cli-reference.md) | Vendor docs | Undated | 2026-12-26 | agent-loops, claude-code-and-droid, CD4 |
+| S109 | [Factory Missions](https://docs.factory.com/missions/overview.md) | Vendor docs | Undated | 2026-12-26 | CD6 |
+| S110 | [Factory workstreams](https://docs.factory.com/workstreams/overview.md) | Vendor docs | Undated | 2026-12-26 | claude-code-and-droid, CD6 |
+| S111 | [Droid 1.0, Factory](https://factory.com/news/frontier-harness) | Vendor benchmark | 2026-10-29 | 2026-12-24 | CD7 |
+| S112 | [Factory and Claude Code, Continuum](https://continuumcode.ai/guides/factory-ai-vs-claude-code/) | Vendor comparison | Updated 2026-11-30 | 2026-12-25 | CD7 |
+| S113 | [Droid Exec](https://docs.factory.com/droid-exec/overview.md) | Vendor docs | Undated | Date not reported | claude-code-and-droid |
+| S114 | [How Claude remembers your project](https://code.claude.com/docs/en/memory.md) | Vendor docs | Undated | 2026-12-26 | claude-code-and-droid, CD1 |
+| S115 | [Claude Code hooks guide](https://code.claude.com/docs/en/hooks-guide.md) | Vendor docs | Undated | 2026-12-26 | CD3 |
+| S116 | [Factory automated code review](https://docs.factory.com/automations/code-review-ci.md) | Vendor docs | Undated | Date not reported | claude-code-and-droid |
+| S117 | [Skill pack install documents, such as OpenSpec](https://github.com/Fission-AI/OpenSpec/blob/main/docs/supported-tools.md) | Project docs | Undated | 2026-12-26, searched for Droid only | claude-code-and-droid |
+| S118 | [Claude Code hooks reference](https://code.claude.com/docs/en/hooks.md) | Vendor docs | Undated | 2026-12-26, in part | claude-code-and-droid, windows-and-linux, PL1, PL2 |
+| S119 | [Claude Code sandboxing](https://code.claude.com/docs/en/sandboxing.md) | Vendor docs | Undated | 2026-12-26 | windows-and-linux, PL3 |
+| S120 | [Droid sandbox](https://docs.factory.com/autonomy-and-safety/sandbox.md) | Vendor docs | Undated | 2026-12-25 | windows-and-linux, PL3 |
+| S121 | [Claude Code tools reference](https://code.claude.com/docs/en/tools-reference.md) | Vendor docs | Undated | 2026-12-26, PowerShell section | windows-and-linux, PL4 |
+| S122 | [Bazzite: rpm-ostree](https://docs.bazzite.gg/Installing_and_Managing_Software/rpm-ostree/) | Project docs | Undated | 2026-12-25 | PL6 |
+| S123 | [Bazzite: Homebrew](https://docs.bazzite.gg/Installing_and_Managing_Software/Homebrew/) | Project docs | Undated | 2026-12-25 | PL6 |
+| S124 | [Claude Code browser automation on Bazzite, Bryan Schwab](https://www.schwab.sh/blog/claude-code-browser-bazzite/) | Practitioner guide | 2026-01-20 | Date not reported | PL7 |
+| S125 | [Claude Code setup](https://code.claude.com/docs/en/setup.md) | Vendor docs | Undated | 2026-12-26 | windows-and-linux, PL6 |
+| S126 | [Droid custom droids](https://docs.factory.com/harness/subagents.md) | Vendor docs | Undated | 2026-12-26 | claude-code-and-droid |
+| S127 | [Droid MCP](https://docs.factory.com/harness/mcp.md) | Vendor docs | Undated | 2026-12-24 | claude-code-and-droid |
+| S128 | [Droid interaction modes](https://docs.factory.com/autonomy-and-safety/specification-mode.md) | Vendor docs | Undated | Date not reported | claude-code-and-droid |
