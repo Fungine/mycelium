@@ -17,6 +17,7 @@ Agents now handle long tasks well when the result can be checked automatically (
 7. **Use several agents only when work splits cleanly** (AG1, AG3).
 8. **Give every loop a measurable end and a limit** (LP2).
 9. **Keep changes small and review them yourself** (WF4).
+10. **Let tools enforce formatting and architecture**, and block only new violations in old code (FM1, FM3, AR2, AR3).
 
 Items 1, 6 and 7 have measured support. The others rest mainly on vendor or practitioner guidance.
 
@@ -47,6 +48,9 @@ Items 1, 6 and 7 have measured support. The others rest mainly on vendor or prac
 | [Skill packs](topics/skill-packs.md) | Superpowers, Ponytail and others | SP |
 | [Several agents](topics/several-agents.md) | Subagents and parallel work | AG |
 | [Verification](topics/verification.md) | Tests, review, evaluation | VF |
+| [Architecture and DDD](topics/architecture-and-ddd.md) | Validating domain-driven design and boundaries in Java | AR |
+| [Code formatting](topics/code-formatting.md) | Applying an existing formatter configuration | FM |
+| [Code indexing](topics/code-indexing.md) | Search, language servers and code graphs | IX |
 | [Safety](topics/safety.md) | Permissions, sandboxing, prompt injection | SF |
 | [Evidence](topics/evidence.md) | Productivity, quality, cost | EV |
 | [Failure patterns](topics/failure-patterns.md) | How agents go wrong | FL |

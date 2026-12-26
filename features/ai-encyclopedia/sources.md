@@ -8,9 +8,9 @@
 | S2 | [Uplift update, METR](https://metr.org/blog/2026-02-24-uplift-update/) | Independent study | 2026-02-24 | 2026-12-25 | EV2, EV6 |
 | S3 | [Agentic Engineering Patterns, Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/) | Practitioner guide | Undated | 2026-12-26, contents page only | Logged, not used: contents page; its chapters are S42 to S45 |
 | S4 | [Harness engineering, OpenAI](https://www.openai.com/index/harness-engineering) | Vendor engineering | 2026-02-11 | 2026-12-26 | C1, C4 |
-| S5 | [Agent best practices, Cursor](https://cursor.com/blog/agent-best-practices) | Vendor guidance | 2026-01-09 | 2026-10-27 | C2, C4, C5, AG5, WF2 |
+| S5 | [Agent best practices, Cursor](https://cursor.com/blog/agent-best-practices) | Vendor guidance | 2026-01-09 | 2026-10-27 | FM1, C2, C4, C5, AG5, WF2 |
 | S6 | [Effective context engineering, Anthropic](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Vendor engineering | 2025-09-29 | 2026-12-26 | C4, C8, TL1 |
-| S7 | [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices.md) | Vendor docs | Undated | 2026-12-26 | C1, C2, C4, C5, C9, C7, FL2, AG2, AG5, TL1, TL3, TL6, VF1, VF2, VF3, VF4, WF1, WF2 |
+| S7 | [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices.md) | Vendor docs | Undated | 2026-12-26 | FM4, C1, C2, C4, C5, C9, C7, FL2, AG2, AG5, TL1, TL3, TL6, VF1, VF2, VF3, VF4, WF1, WF2 |
 | S8 | [Codex best practices, OpenAI](https://learn.chatgpt.com/guides/best-practices) | Vendor docs | Undated | 2026-12-25 | C1, C5, C9, AG2, TL1, TL5, VF1, WF1, WF2 |
 | S9 | [Evaluating AGENTS.md, Gloaguen et al.](https://arxiv.org/abs/2602.11988) | Study | 2026-02-12, revised 2026-09-29 | 2026-11-28 (abstract), 2026-11-21 (text) | C2, C3 |
 | S10 | [Impact of AGENTS.md on efficiency, Lulla et al.](https://arxiv.org/abs/2601.20404) | Study | 2026-01-28, revised 2026-03-30 | 2026-10-07 (abstract), 2026-11-18 (text) | C3 |
@@ -61,3 +61,22 @@
 | S55 | [Ponytail repository](https://github.com/dietrichgebert/ponytail) | Project docs | Undated; benchmark file 2026-10-07 | 2026-12-09 | skill-packs, SP2, SP3 |
 | S56 | [Ponytail tested, JetBrains](https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested/) | Outside test | 2026-07-28 | 2026-12-26 | skill-packs, SP5, SP3 |
 | S57 | [Agentic skills frameworks, Ry Walker](https://rywalker.com/research/agentic-skills-frameworks) | Secondary comparison | 2026-02-22, updated 2026-09-16 | Date not reported | skill-packs |
+| S58 | [jMolecules](https://github.com/xmolecules/jmolecules) | Project docs | Undated; newest jmolecules-ddd on Maven Central 2.1.0, 2026-11-27 | 2026-11-20 | architecture-and-ddd, AR1, AR4 |
+| S59 | [ArchUnit user guide](https://www.archunit.org/userguide/html/000_Index.html) | Project docs | Version 1.5.1, 2026-09-25 | 2026-12-26 | architecture-and-ddd, AR3 |
+| S60 | [Validating code against a Context Mapper model](https://contextmapper.org/docs/architecture-validation-with-archunit/) | Project docs | 2026-10-23 | Date not reported | architecture-and-ddd, AR7 |
+| S61 | [Spring Modulith verification](https://docs.spring.io/spring-modulith/reference/2.1/verification.html) | Project docs | Version 2.1 | 2026-12-25 | architecture-and-ddd, AR4 |
+| S62 | [jQAssistant jMolecules plugin](https://github.com/jqassistant-plugin/jqassistant-jmolecules-plugin) | Project docs | Undated; newest on Maven Central 2.1.0-M4, 2024-04-16 | 2026-12-26 | architecture-and-ddd, AR1 |
+| S63 | [jQAssistant Context Mapper plugin](https://github.com/jqassistant-plugin/jqassistant-context-mapper-plugin) | Project docs | Undated; newest on Maven Central 2.1.0-M2, 2024-05-31 | 2026-12-26 | architecture-and-ddd, AR7 |
+| S64 | [SonarQube architecture management for agents](https://www.sonarsource.com/blog/sonarqube-architecture-management-keeps-agent-generated-code-sound/) | Vendor guidance | 2026-05-07 | Date not reported | architecture-and-ddd, AR6 |
+| S65 | [Define your architecture with your coding agent, Sonar](https://community.sonarsource.com/t/define-your-architecture-with-your-coding-agent-in-sonarqube/190754) | Vendor announcement | 2026-10-30 | Date not reported | architecture-and-ddd, AR6 |
+| S66 | [ArchUnitTS agent study](https://github.com/LukasNiessen/ArchUnitTS-Agent-Study/blob/main/paper/paper.md) | Study by the tool's maintainers | Draft, 2026-12-06 | 2026-12-18 | AR2 |
+| S67 | [Constraint decay](https://arxiv.org/abs/2605.06445) | Study | 2026-05-07, revised 2026-09-18 | 2026-12-24 (abstract), 2026-12-02 (text, first part only) | AR5 |
+| S68 | [Context Mapper MCP server](https://glama.ai/mcp/servers/thijs-hakkenberg/contextmapper_mcp) | Directory listing | Undated | 2026-12-08 | AR7 |
+| S69 | [Spotless Maven plugin](https://github.com/diffplug/spotless/blob/main/plugin-maven/README.md) | Project docs | Undated | 2026-12-26 | code-formatting, FM1, FM2, FM3 |
+| S70 | [IntelliJ command-line formatter](https://www.jetbrains.com/help/idea/command-line-formatter.html.md) | Vendor docs | Undated | 2026-12-23 | code-formatting, FM4 |
+| S71 | [IntelliJ MCP server](https://jetbrains.com/help/idea/mcp-server.html) | Vendor docs | Undated | Date not reported | code-formatting, IX2 |
+| S72 | [Grep vs graph vs LSP, Nikita Rybalchenko](https://dev.to/neko1313_4/how-much-does-context-cost-an-ai-coding-agent-grep-vs-graph-vs-lsp-measured-across-936-runs-33m8) | Test by a tool author | 24 June, year inferred as 2026 | 2026-12-25 | IX1 |
+| S73 | [Java language server plugin for Claude Code](https://claude.com/plugins/jdtls-lsp) | Vendor listing | Undated | 2026-11-10 | IX2 |
+| S74 | [JioHotstar retrieval tests, InfoQ](https://infoq.com/news/2026/11/jiohotstar-codingagent-retrieval) | News report | 2026-11-11 | Date not reported | IX3 |
+| S75 | [Architecture as capability equalizer](https://arxiv.org/pdf/2608.21747) | Study | 2026-08-22 | 2026-10-22 | Logged, not used: three runs per condition, no Java |
+| S76 | [Round-trip engineering for tactical DDD](https://arxiv.org/html/2603.26987v1) | Vision paper | 2026-03-27 | 2026-12-14 | Logged, not used: proposal without results |
