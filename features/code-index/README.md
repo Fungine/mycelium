@@ -40,3 +40,4 @@ A failed load never touches the previous `neo4j.dump` (written to a temp dir, th
 Features: [docs/features.md](docs/features.md). Architecture and key decisions: [docs/architecture.md](docs/architecture.md).
 MCP read-only access for agents: [docs/mcp.md](docs/mcp.md).
 Rollout (CI workflows, Quadlet units): [docs/rollout.md](docs/rollout.md).
+Review of 2026-12-26 (known issues, what to keep, requirements for a new version): [docs/review-2026-12-26.md](docs/review-2026-12-26.md).
