@@ -61,6 +61,12 @@ Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sour
 - **What to do:** check that each new test can fail, that it does not only test its own mocks, and that no existing test was weakened (VF5, DC6). This advice is ours.
 - **Recheck by:** 2027-06-26
 
+### VF9. Choose affected tests by tool, and never hide unstable ones
+- **Claim:** Run the affected tests first for speed, and the full build before finishing. The agent should not pick the tests that confirm its own change. Move a test that fails at random to a separate suite with a deadline, and do not weaken it.
+- **Sources:** S206 (test impact analysis and flaky test pages), S190 (2026-03-18)
+- **Evidence:** established practice. S190 measured fewer broken tests when an agent had a map of affected tests (RG1).
+- **Recheck by:** 2027-06-26
+
 ## Gaps
 
 - PIT is a free mutation testing tool for Java (see [tools and licences](tools-and-licences.md)).

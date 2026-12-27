@@ -30,6 +30,7 @@ Agents now handle long tasks well when the result can be checked automatically (
 | Let the agent ask when details are missing | Measured | [WF8](topics/workflows.md#wf8-missing-details-cost-success-so-let-the-agent-ask) |
 | Have the agent gather context before it edits | Measured | [WF3](topics/workflows.md#wf3-gather-context-before-editing-and-validate-after), [FL1](topics/failure-patterns.md#fl1-failures-start-early-usually-from-misused-information) |
 | Keep changes small, and review them yourself before sharing | Advice | [WF4](topics/workflows.md#wf4-keep-pull-requests-small-and-review-them-before-sharing), [TP2](topics/team-practice.md#tp2-a-person-stays-responsible-for-every-change) |
+| Set review depth by risk, not by size | Advice | [TP5](topics/team-practice.md#tp5-set-review-depth-by-risk-not-by-size) |
 
 ### Instructions and context
 
@@ -47,6 +48,8 @@ Agents now handle long tasks well when the result can be checked automatically (
 | Do this | Support | Details |
 | --- | --- | --- |
 | Give the agent a check it can run | Measured | [VF1](topics/verification.md#vf1-give-the-agent-a-check-it-can-run) |
+| For bug fixes and new rules, follow the [red/green flow](topics/red-green.md): one failing test, then the code | Measured in part, order disputed | [RG2](topics/red-green.md#rg2-a-test-that-never-failed-proves-nothing), [RG5](topics/red-green.md#rg5-getting-the-test-right-is-the-hard-part) |
+| Freeze tests while the agent makes them pass | Measured | [RG3](topics/red-green.md#rg3-freeze-the-tests-and-offer-an-honest-way-out) |
 | Ask for the command and its output, not a statement | Measured | [VF2](topics/verification.md#vf2-ask-for-evidence-not-a-statement), [FL3](topics/failure-patterns.md#fl3-reported-success-may-be-false) |
 | Run the feature as well as the tests | Advice | [VF3](topics/verification.md#vf3-run-the-feature-not-only-the-tests) |
 | Protect tests and rules, because agents sometimes weaken them | Measured | [VF5](topics/verification.md#vf5-assume-the-check-can-be-gamed), [DC6](topics/design-checks.md#dc6-protect-the-rules-from-the-agent) |
@@ -62,6 +65,7 @@ Agents now handle long tasks well when the result can be checked automatically (
 | In old code, freeze existing violations and block new ones | Advice | [AR3](topics/architecture-and-ddd.md#ar3-in-legacy-code-freeze-old-violations-and-block-new-ones) |
 | Leave formatting to a tool, and format only changed files | Advice | [FM1](topics/code-formatting.md#fm1-leave-formatting-to-a-tool), [FM3](topics/code-formatting.md#fm3-format-only-what-changed) |
 | Record current behaviour in tests before changing legacy code | Advice | [LC3](topics/legacy-code.md#lc3-record-current-behaviour-before-changing-it) |
+| Compare old and new code on the same inputs when replacing legacy parts | Advice | [LC6](topics/legacy-code.md#lc6-compare-old-and-new-code-on-the-same-real-inputs) |
 
 ### Loops and unattended runs
 
@@ -81,6 +85,7 @@ Agents now handle long tasks well when the result can be checked automatically (
 | Assume prompt injection can succeed, and limit access | Measured | [SF1](topics/safety.md#sf1-assume-prompt-injection-can-succeed), [SF2](topics/safety.md#sf2-limit-access-first) |
 | Use a sandbox, and know its gaps on Windows | Advice | [OB6](topics/dead-or-current.md#ob6-a-sandbox-cuts-prompts-but-is-not-a-licence-for-full-freedom), [PL3](topics/windows-and-linux.md#pl3-sandboxing-depends-on-the-platform-and-the-tool) |
 | Read skills and MCP servers before installing them | Measured for skills | [SF5](topics/safety.md#sf5-read-a-skill-before-installing-it), [SF4](topics/safety.md#sf4-vet-mcp-servers-and-check-them-again-when-they-change) |
+| Check every new dependency, and wait before taking new versions | Measured in part | [SF7](topics/safety.md#sf7-check-every-new-dependency) |
 | Keep untrusted input, secrets and outside access apart | Advice | [UR1](topics/unattended-runs.md#ur1-keep-untrusted-input-secrets-and-outside-access-apart) |
 
 ### Tools, agents and cost
@@ -143,6 +148,7 @@ The full check of 14 such claims is in [Dead or current?](topics/dead-or-current
 | [Loop patterns](topics/loop-patterns.md) | Six building blocks, a corrected script and common faults | PT |
 | [Dead or current?](topics/dead-or-current.md) | 14 common claims about obsolete and current practice, checked | OB |
 | [Articles checked](topics/article-reviews.md) | Suggested articles, compared point by point | None |
+| [AI Pattern Book](topics/ai-pattern-book.md) | How it compares, and how far to trust it | None |
 | [Design checks in the loop](topics/design-checks.md) | Stopping only when the agreed design is met | DC |
 | [Karpathy's practices](topics/karpathy.md) | What Andrej Karpathy recommends, and what is wrongly credited | KP |
 | [Context](topics/context.md) | Instruction files, memory, long sessions | C |
@@ -150,6 +156,7 @@ The full check of 14 such claims is in [Dead or current?](topics/dead-or-current
 | [Skill packs](topics/skill-packs.md) | Superpowers, Ponytail and others | SP |
 | [Several agents](topics/several-agents.md) | Subagents and parallel work | AG |
 | [Verification](topics/verification.md) | Tests, review, evaluation | VF |
+| [Red/green flow](topics/red-green.md) | Step-by-step flow with a check script for Maven | RG |
 | [Architecture and DDD](topics/architecture-and-ddd.md) | Validating domain-driven design and boundaries in Java | AR |
 | [Code formatting](topics/code-formatting.md) | Applying an existing formatter configuration | FM |
 | [Code indexing](topics/code-indexing.md) | Search, language servers and code graphs | IX |

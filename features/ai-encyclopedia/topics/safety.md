@@ -1,6 +1,6 @@
 # Safety: permissions, sandboxing and prompt injection
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md).
+Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sources.md).
 
 ## Summary
 
@@ -50,6 +50,13 @@ For sandbox differences between Windows and Linux, see [Windows and Linux](windo
 - **Evidence:** one academic study on Python with older models, and one test by a vendor of scanning tools using 80 short tasks
 - **What to do:** run a security scanner in the build, such as SpotBugs with Find Security Bugs (free, not yet evaluated here), and review login, input handling and logging by hand.
 - **Recheck by:** 2027-01-26
+
+### SF7. Check every new dependency
+- **Claim:** Models invent package names, in at least 5.2% of samples from commercial models and 21.7% from open ones. Attackers can register such names. Newly published versions are a second risk: of ten attacks studied, eight were active for less than a week.
+- **Sources:** S200 (revised 2025-03-02), S201 (2026-03-04), S202 (2026-07-14)
+- **Evidence:** the first study covers Python and JavaScript with older models, not Maven. The second is a small review.
+- **What to do:** let a person approve each new entry in pom.xml, and wait a few days before taking new versions. Dependabot waits three days by default. We found no such setting in Maven itself.
+- **Recheck by:** 2027-03-26
 
 ## Gaps
 

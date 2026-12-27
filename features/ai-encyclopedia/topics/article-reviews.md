@@ -22,7 +22,7 @@ Source: S189, by Agustín Sánchez, published 2026-07-23. It is a practitioner's
 | 7. Use command-line tools and APIs for routine work | Covered | TL1 |
 | 8. Use linters, type checkers and formatters | Covered | DC2, FM1, AR2. The article names TypeScript tools, and our pages name Java ones |
 | 9. Let the agent run tests that are fast and clear | Covered | VF1, PT3, OB8 |
-| 9. Write tests before the code when possible | Covered, disputed | WF5 |
+| 9. Write tests before the code when possible | Covered, disputed | WF5, and since then a [red/green flow](red-green.md) |
 | 9. Review tests written by the agent | Partly | VF8, added |
 | 10. Update documentation continuously | Partly | TP4, added |
 | 11. State the result, the limits and the constraints | Covered | WF1 |

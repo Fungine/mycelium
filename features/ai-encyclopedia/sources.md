@@ -42,12 +42,12 @@
 | S36 | [Failure is a process, Zhao et al.](https://arxiv.org/pdf/2607.09510) | Study | No date on the page; arXiv number indicates July 2026 | 2026-12-15, first part only | FL1, FL2, FL3, VF2 |
 | S37 | [Beyond resolution rates, Mehtiyev and Assunção](https://arxiv.org/abs/2604.02547) | Study | 2026-04-02 | 2026-10-07, abstract only | ST5, FL6, WF3 |
 | S38 | [SWE-Marathon](https://arxiv.org/pdf/2606.07682) | Study | 2026-06-05 | 2026-12-20 | ST3, DC6, EV5, FL4, VF5 |
-| S39 | [TDD inside the agent loop, Birgitta Böckeler](https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html) | Practitioner experiment | Modified 2026-08-10 | 2026-12-25 | SP4, verification, WF5 |
+| S39 | [TDD inside the agent loop, Birgitta Böckeler](https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html) | Practitioner experiment | Modified 2026-08-10 | 2026-12-25 | RG2, red-green, SP4, verification, WF5 |
 | S40 | [Spec-driven development as practiced, Agarwal et al.](https://arxiv.org/pdf/2608.25202) | Study | No date on the page; arXiv number indicates August 2026 | 2026-12-01, first part only | skill-packs, WF2, WF6 |
 | S41 | [TDD for full-stack web generation](https://arxiv.org/html/2605.17242v1) | Study | 2026-05-17 | 2026-11-04 | VF1, WF5 |
 | S42 | [Anti-patterns, Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/) | Practitioner guide | Updated 2026-03-04 (page metadata) | 2026-12-26 | TP2, WF4 |
 | S43 | [Agentic manual testing, Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/) | Practitioner guide | Updated 2026-03-06 (page metadata) | 2026-12-26 | VF3 |
-| S44 | [Red/green TDD, Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/) | Practitioner guide | Updated 2026-02-23 (page metadata) | 2026-12-26 | WF5 |
+| S44 | [Red/green TDD, Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/) | Practitioner guide | Updated 2026-02-23 (page metadata) | 2026-12-26 | RG2, WF5 |
 | S45 | [Better code, Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/better-code) | Practitioner guide | Updated 2026-03-10 (page metadata) | 2026-12-25 | Logged, not used: overlaps with S42 |
 | S46 | [Cursor changelog](https://cursor.com/changelog) | Vendor changelog | Latest entry seen 2026-10-20 | 2026-10-27 | current-state |
 | S47 | [Coding agent releases, December 2026, Tesseract](https://tesseract.dev/reports/coding-agents/month/2026-12/) | Secondary roundup | Data to 2026-12-26 | 2026-12-26 | ST1 |
@@ -193,3 +193,20 @@
 | S187 | [Same stale fact, different carrier](https://arxiv.org/abs/2612.33355) | Study | 2026-12-20 | 2026-12-22, abstract page only | TP4 |
 | S188 | [Worktrees in the Factory app](https://docs.factory.com/factory-app/worktrees) | Vendor docs | Undated | Date not reported | PT4 |
 | S189 | [Agentic coding best practices, eagerworks](https://eagerworks.com/blog/agentic-coding-best-practices) | Practitioner article | 2026-07-23 | 2026-12-27 | article-reviews, TP4, WF7, WF10 |
+| S190 | [TDAD, test-driven agentic development](https://arxiv.org/html/2603.17973v1) | Study | 2026-03-18 | 2026-11-14 | ai-pattern-book, RG1, VF9 |
+| S191 | [TDFlow](https://arxiv.org/pdf/2510.23761) | Study | October 2025, revised 2026-01-22 | 2026-11-03 | RG5 |
+| S192 | [ImpossibleBench](https://arxiv.org/html/2510.20270v1) | Study | 2025-10-23 | 2026-12-12 | ai-pattern-book, RG3 |
+| S193 | [Test-first hook for Claude Code, Ken Imoto](https://dev.to/kenimo49/i-told-claude-code-to-do-tdd-it-wrote-the-test-after-the-code-6-out-of-10-times-31kd) | Practitioner report | May 25, year not shown | 2026-12-26 | RG4 |
+| S194 | [Augmented coding: beyond the vibes, Kent Beck](https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes) | Practitioner article | 2025-06-25 | 2026-12-27 | RG7 |
+| S195 | [Red/green TDD, AI Pattern Book](https://aipatternbook.com/red-green-tdd) | Secondary source written by AI | Undated | Date not reported | RG2 |
+| S196 | [AI Pattern Book, colophon](https://aipatternbook.com/colophon) and [methodology](https://aipatternbook.com/methodology) | Publisher's own description | Undated | 2026-10-18 for the methodology | ai-pattern-book |
+| S197 | [Agentless](https://arxiv.org/html/2407.01489v2) | Study | 2024 | 2026-11-02, first part only | ai-pattern-book, RG5 |
+| S198 | [Our test of the red/green script](topics/red-green.md) | Our own test | 2026-12-27 | 2026-12-27 | RG6, red-green |
+| S199 | [TDD Guard](https://github.com/nizos/tdd-guard) and [Probity](https://github.com/nizos/probity) | Project docs | Undated | 2026-10-29 and 2026-12-27 | red-green |
+| S200 | [Package hallucinations, Spracklen et al.](https://arxiv.org/abs/2406.10279) | Study | 2024-06-12, revised 2025-03-02 | 2026-12-22, abstract only | ai-pattern-book, SF7 |
+| S201 | [Package managers need to cool down, Andrew Nesbitt](https://nesbitt.io/2026/03/04/package-managers-need-to-cool-down.html) | Practitioner article | 2026-03-04 | 2026-12-26 | ai-pattern-book, SF7 |
+| S202 | [Dependabot default cooldown](https://github.blog/changelog/2026-07-14-dependabot-version-updates-introduce-default-package-cooldown/) | Vendor changelog | 2026-07-14 | 2026-11-30 | SF7 |
+| S203 | [AI approval of pull requests, Rewind](https://rewind.com/blog/ai-approve-pull-requests-safely/) | Company report | 2026-06-01, modified 2026-10-01 | Date not reported | ai-pattern-book, TP5 |
+| S204 | [Feedback flywheel, Rahul Garg](https://www.martinfowler.com/articles/reduce-friction-ai/feedback-flywheel.html) | Practitioner article | 2026-04-08 | 2026-12-27 | TP6 |
+| S205 | [Anthropic's API move to Rust, InfoWorld](https://infoworld.com/article/4253460/anthropic-says-it-moved-its-claude-api-from-python-to-rust-with-no-downtime.html) | News | 2026-11-25 | Date not reported | LC6 |
+| S206 | [AI Pattern Book, topic pages](https://aipatternbook.com/toc.html) | Secondary source written by AI | Undated | Between 2026-10-24 and 2026-12-27 | LC5, LC6, LC7, LC8, ME4, TP5, VF9 |

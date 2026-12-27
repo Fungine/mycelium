@@ -1,6 +1,6 @@
 # Legacy code and migrations
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md).
+Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sources.md).
 
 ## Summary
 
@@ -35,6 +35,32 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - **Claim:** Codebases differ in how well they support automatic checks, and older ones are harder. Add checks step by step, starting with frozen rules (AR3).
 - **Source:** S77 (2026-04-02)
 - **Evidence:** practitioner analysis
+- **Recheck by:** 2027-06-26
+
+### LC5. Use approval tests for large or unclear output
+- **Claim:** An approval test stores today's output in a file that a person has checked, and fails when the output changes. Replace dates and random values with fixed text, and keep each file small enough to read. The agent may propose a new approved file, but only a person accepts it.
+- **Source:** S206 (approval testing page)
+- **Tool:** [ApprovalTests.Java](https://github.com/approvals/ApprovalTests.Java), Apache 2.0, not yet tried here
+- **Evidence:** long-standing practice, described in a secondary source. It shows that output has not changed, not that it is right.
+- **Recheck by:** 2027-06-26
+
+### LC6. Compare old and new code on the same real inputs
+- **Claim:** When Anthropic moved an API from Python to Rust, about 700 existing tests were not enough. The team ran requests through both versions, compared the results, and let agents work on the differences.
+- **Sources:** S205 (2026-11-25), S206 (differential testing page)
+- **Evidence:** one company's report, read in a news article
+- **Careful:** do not let the comparison send real mail, payments or messages. Keep the comparison rules away from the agent.
+- **Recheck by:** 2027-06-26
+
+### LC7. Change shared interfaces in three steps
+- **Claim:** Add the new form, move the callers, then remove the old form. Give the agent each step as a separate task. The code index can show which callers are left (IX7).
+- **Source:** S206 (parallel change page)
+- **Evidence:** established practice. The use of the index is our suggestion.
+- **Recheck by:** 2027-06-26
+
+### LC8. Start where the code is complex and changes often
+- **Claim:** Rank files by number of recent commits and by size or complexity, and read the top few before planning a refactoring. Leave out bots, mass formatting and generated files.
+- **Source:** S206 (hotspot analysis page)
+- **Evidence:** established practice, described in a secondary source. A plain Git log is enough to start.
 - **Recheck by:** 2027-06-26
 
 ## Gaps

@@ -1,6 +1,6 @@
 # Design checks in the loop
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md). The example is for Java and Spring.
+Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sources.md). The example is for Java and Spring.
 
 ## Summary
 
@@ -14,6 +14,7 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). The example 
 1. **Agree on the design.** Write down the boundaries, dependencies and decisions that matter. A person approves it.
 2. **Build one small step** towards it.
 3. **Run the exact checks:** tests, architecture rules and formatting. On failure, return to step 2.
+   For new behaviour and bug fixes, the [red/green flow](red-green.md) covers steps 2 and 3 in detail.
 4. **Review against the design.** A fresh agent that has not seen the work compares the change with each written decision. On a confirmed violation, return to step 2.
 5. **Stop** when both pass, or when the limit is reached.
 6. **A person decides** if the design itself has to change. The agent proposes and does not edit it.

@@ -1,6 +1,6 @@
 # Measuring your own setup
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md).
+Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sources.md).
 
 ## Summary
 
@@ -26,6 +26,12 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - **Claim:** JetBrains found that a trial of 10 tasks pointed the wrong way, which the full run of 80 corrected. Costs for the same task also vary about twofold (CM3).
 - **Sources:** S56 (2026-07-28), S85 (2026)
 - **Evidence:** measured
+- **Recheck by:** 2027-06-26
+
+### ME4. Measure whether it works every time
+- **Claim:** An agent that succeeds in 90% of runs succeeds ten times in a row only about 35% of the time. For unattended work, repeat each task and count how often all runs succeed.
+- **Source:** S206 (Pass^k page)
+- **Evidence:** arithmetic, which assumes that runs are independent
 - **Recheck by:** 2027-06-26
 
 ## What to record

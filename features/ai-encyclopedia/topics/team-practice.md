@@ -34,6 +34,19 @@ Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sour
 - **What to do:** change documents together with the code, record decisions and commands, and leave out what the code already shows (C2). Test the commands in AGENTS.md from time to time.
 - **Recheck by:** 2027-06-26
 
+### TP5. Set review depth by risk, not by size
+- **Claim:** Decide by path which changes always need a person, such as login, payments, database changes and design rules. An agent may raise the risk level but never lower it. One company let a bot approve about 40% of pull requests, and people agreed with it about 99% of the time.
+- **Sources:** S203 (2026-06-01), S206 (risk-based review page)
+- **Evidence:** a company's report on its own system, based on about two weeks of data
+- **Applies to:** teams with fast rollback. For legacy systems, start with a person on every change.
+- **Recheck by:** 2027-03-26
+
+### TP6. Turn repeated corrections into shared rules
+- **Claim:** At the end of a session, ask what should change for the next one, and record it in a shared file or a check. Prefer a check over a sentence (TL3), and remove rules that no longer help.
+- **Source:** S204 (2026-04-08)
+- **Evidence:** practitioner opinion, without data
+- **Recheck by:** 2027-06-26
+
 ## A starting list of team rules
 
 Our suggestion, based on the pages linked by claim ID:

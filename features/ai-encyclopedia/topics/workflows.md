@@ -79,7 +79,8 @@ Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sour
 | Finding | Failing tests first catch broken and unneeded code. In S41, acceptance tests with feedback raised scores by 34 to 48 points on one web app benchmark. | No clear quality gain, and about 3 to 8.5 times the tokens |
 | Weakness | S44 is opinion. S41 tests a full feedback system, not only test order. | Exploratory: five batches, mostly two runs per condition, judged by a model |
 
-- **Our reading:** the evidence supports giving the agent tests to run. It does not settle whether the agent must write them first.
+- **Our reading:** the evidence supports giving the agent tests to run. It does not settle whether the agent must write them first. The [red/green flow](red-green.md) therefore checks proof at each step, not only the order.
+- **More evidence:** a TDD instruction alone did not raise success (RG1), and tests written by people worked much better than generated ones (RG5).
 - **Recheck by:** 2027-03-26
 
 For Andrej Karpathy's view of specs, small steps and review, see [Karpathy's practices](karpathy.md).
