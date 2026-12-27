@@ -6,7 +6,7 @@ Written 2026-12-27 from the sources in [sources.md](../sources.md). It covers th
 
 - **Use it to find ideas and names, not as proof.** AI agents research, write and publish it, and it describes no fact check for each article (S196).
 - Its articles usually list their sources. Go to those sources before you rely on a number.
-- Much of it is general software knowledge. We compared the full list of titles and read 18 of the 378 articles, through extracted summaries.
+- Much of it is general software knowledge. We compared the full list of titles and read 19 of the 378 articles, through extracted summaries.
 - It is not openly licensed ("All rights reserved"). Link to it and write in your own words. Do not copy its text into our repository.
 
 ## How reliable it is
@@ -36,7 +36,7 @@ Many articles also contain worked examples with invented numbers, such as "accep
 | Security and Trust (29) | Agent topics covered: SF, UR. Added: SF7 |
 | Data, State and Truth (30) | Domain-driven design covered as checks: AR. The definitions are general knowledge |
 | Design Heuristics and Smells (21) | Partly: SP2, KP3, ST4. Added: LC8 |
-| Intent and Scope (14) | Covered: WF1, WF2, WF6 |
+| Intent and Scope (14) | Covered: WF1, WF2, WF6. Added: AD1 to AD5 |
 | Structure and Decomposition (22) | Covered as checks: AR, DC |
 | Operations (28) | Only what touches agents: UR, OB7. The rest is general delivery practice |
 | Socio-Technical Systems (13) | Partly: TP |

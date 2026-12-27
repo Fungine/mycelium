@@ -9,6 +9,7 @@ Written 2026-12-27 from the sources in [sources.md](../sources.md). It is writte
 - Telling an agent to "use TDD" is not enough. Give it one named test and a command that checks each step (RG1, RG4).
 - A person should confirm the expected behaviour. That is the part agents get wrong most often (RG5).
 - Green includes the design: architecture rules and formatting must pass too.
+- Important decisions are tracked as records (ADRs) through the whole flow. The agent proposes, and a person accepts. See [decision records](decision-records.md).
 - Whether test-first improves the result is still disputed (WF5). Use this flow where proof matters, not for every change.
 
 ## When to use it
@@ -25,17 +26,32 @@ Written 2026-12-27 from the sources in [sources.md](../sources.md). It is writte
 
 | Step | Who | What happens | Move on when |
 | --- | --- | --- | --- |
-| 0. Start clean | Agent | Run the full build before any change | It passes, or known failures are written down |
-| 1. Agree | Person | Confirm the behaviours as short examples, and the design rules that apply | The list is approved |
-| 2. Red | Agent | Write one test. Add an empty method if needed, so that it compiles | The check says RED, and the message matches the missing behaviour |
-| 3. Freeze | Tool | Tests, build file and design documents may not change | The check has stored their fingerprints |
-| 4. Green | Agent | Write the smallest change that passes | The check says GREEN: the test, all other tests, architecture rules and formatting |
-| 5. Commit | Agent | Commit the test and the code by file name | The working copy is clean |
-| 6. Refactor | Agent | Improve the structure without new behaviour, in a separate commit | The full build is still green |
+| 0. Start clean | Agent | Run the full build, and read the [decision records](decision-records.md) that apply | It passes, or known failures are written down |
+| 1. Agree | Person | Confirm the behaviours as short examples. Accept or reject each proposed decision record | The list is approved, and no needed decision is open |
+| 2. Red | Agent | Write one test for one small behaviour. Add an empty method if needed, so that it compiles | The check says RED, and the message matches the missing behaviour |
+| 3. Freeze | Tool | Tests, build file, design documents and existing decision records may not change | The check has stored their fingerprints |
+| 4. Green | Agent | Write the simplest code that passes, without preparing for later tests. If a new decision comes up, propose a record | The check says GREEN: the test, all other tests, architecture rules and formatting |
+| 5. Commit | Agent | Commit the test and code by file name, and name the record, such as `ADR: 0007` | The working copy is clean |
+| 6. Refactor | Agent | Improve names, structure and duplication. Run the tests after each change, and commit separately | The full build is still green |
 | 7. Repeat | Agent | Take the next behaviour from the list | The list is empty, or a limit is reached |
-| 8. Review | Fresh reviewer, then a person | Compare the change with the design, and read the tests | See [design checks](design-checks.md) |
+| 8. Review | Fresh reviewer, then a person | Compare the change with each record that applies, and read the tests | Every record is followed, or the difference is reported |
+| 9. Decide | Person | Accept or reject every record that is still proposed, then merge | `adrcheck.py` finds no problem |
+| 10. Revisit | Person, with a list from the agent | Look again at records whose date or condition has been reached | Each is confirmed or replaced |
+
+**Never skip the red step.** Without it, nobody knows whether the test checks anything.
+
+**Keep the cycle small and fast.** One cycle covers one behaviour, so drift shows early. The selected test should run in seconds. If it needs the whole Spring application, move the rule into a plain class and test that.
 
 **Limits:** after three failed attempts at green, stop and report. If the test itself looks wrong, stop and say so. Do not edit it.
+
+### When a decision comes up during green
+
+| Situation | What the agent does |
+| --- | --- |
+| It is easy to undo and the test stays valid | Write a new record with the status "proposed", continue, and point it out at the end |
+| It is hard to undo, or affects other modules or repositories | Write the proposed record, stop, and ask |
+| It contradicts an accepted record | Stop. Propose a new record that would replace the old one |
+| It changes the expected behaviour | Go back to step 1. The test must be agreed again |
 
 ## What counts as red
 
@@ -66,7 +82,8 @@ Usage: python redgreen.py red OrderTest#rejectsNegative
 import glob, hashlib, json, os, shutil, subprocess, sys
 import xml.etree.ElementTree as ET
 
-FROZEN = ["src/test", "pom.xml", "docs/design"]  # may not change between red and green
+FROZEN = ["src/test", "pom.xml", "docs/design", "docs/adr"]  # may not change until green
+DECISIONS = "docs/adr"      # here, new records are allowed if their status is "proposed"
 FULL_BUILD = ["verify"]     # all tests, architecture rules, spotless:check
 LIMIT = 1800                # seconds for each Maven run
 
@@ -96,7 +113,14 @@ def fingerprints():
     files = [f for f in FROZEN if os.path.isfile(f)]
     for folder in FROZEN:
         files += [os.path.join(d, f) for d, _, names in os.walk(folder) for f in names]
+    files = [f.replace(os.sep, "/") for f in files]
     return {f: hashlib.sha256(open(f, "rb").read()).hexdigest() for f in files}
+
+def new_proposal(name, before):
+    if name in before or not name.startswith(DECISIONS + "/") or not os.path.exists(name):
+        return False
+    with open(name, encoding="utf-8") as record:
+        return "status: proposed" in [line.strip() for line in record]
 
 def run_one(test):
     for old in glob.glob("**/surefire-reports/TEST-*.xml", recursive=True):
@@ -131,8 +155,10 @@ def green():
     now = fingerprints()
     changed = sorted(f for f in before["files"].keys() | now.keys()
                      if before["files"].get(f) != now.get(f))
-    if changed:
-        stop("these files changed after the red step: " + ", ".join(changed))
+    proposals = [f for f in changed if new_proposal(f, before["files"])]
+    blocked = [f for f in changed if f not in proposals]
+    if blocked:
+        stop("these files changed after the red step: " + ", ".join(blocked))
     code, ran = run_one(before["test"])
     if code or any(c.find(k) is not None for c in ran for k in ("failure", "error")):
         stop(before["test"] + " does not pass yet")
@@ -141,6 +167,8 @@ def green():
         stop("the test passes, but the full build does not:\n" + output)
     os.remove(note_file())
     print("GREEN. " + before["test"] + " and the full build pass.")
+    if proposals:
+        print("A person must decide before the merge: " + ", ".join(proposals))
 
 if len(sys.argv) == 3 and sys.argv[1] == "red":
     red(sys.argv[2])
@@ -162,6 +190,7 @@ python redgreen.py green
 - Architecture rules and `spotless:check` run only if the build includes them in `verify`.
 - It refuses tests that crash. A test for an unexpected exception should use `assertDoesNotThrow` or `assertThrows`.
 - It cannot judge whether the failure has the right reason. The agent must explain it, and a person or reviewer checks it.
+- Existing decision records are frozen too. A new record is allowed only with the status "proposed", and the script names it at the end.
 - It is not a security barrier. An agent that wants to cheat could change the script, so run the same checks in CI.
 
 ## Text for AGENTS.md
@@ -170,9 +199,13 @@ python redgreen.py green
 For bug fixes and new business rules, work red/green:
 1. Take one behaviour from the approved list. Write one test for it.
 2. Run: python redgreen.py red <TestClass>#<method>. Explain why this failure is the expected one.
-3. Change production code only. Do not touch tests, pom.xml or docs/design.
+3. Change production code only. Do not touch tests, pom.xml, docs/design or existing files in docs/adr.
 4. Run: python redgreen.py green. After three failed attempts, stop and report.
-5. Commit the test and code by file name. Refactor in a separate commit.
+5. Commit the test and code by file name. If a decision record applies, add the line "ADR: <number>".
+6. Refactor in a separate commit, and run the tests after each change.
+Before you start, read the accepted records in docs/adr that apply. Follow them.
+If you must choose something that is hard to undo or affects other modules, write a new record
+with "status: proposed" and stop. Never set a record to accepted yourself.
 If a test looks wrong, stop and say so. Do not change it to make it pass.
 ```
 
@@ -226,7 +259,7 @@ On Windows, hooks run in different shells, so start the Python script directly (
 - **Recheck by:** 2027-06-26
 
 ### RG6. Do not trust Maven's exit code for red or green
-- **Claim:** With a mistyped method name, Maven ran 0 tests and reported success. A compile error and a real failure both gave exit code 1. Our script told these apart in all 12 cases we tried, including a weakened test, a changed build file and a broken architecture rule.
+- **Claim:** With a mistyped method name, Maven ran 0 tests and reported success. A compile error and a real failure both gave exit code 1. Our script told these apart in all 12 cases we tried, including a weakened test, a changed build file and a broken architecture rule. Four more cases with decision records also gave the right answer.
 - **Source:** S198 (2026-12-27)
 - **Evidence:** our own test on Linux with Maven 3.9.11, Surefire 3.5.2, JUnit 5 and ArchUnit, on a very small project
 - **Recheck by:** 2027-06-26

@@ -11,7 +11,7 @@ Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sour
 
 ## The loop
 
-1. **Agree on the design.** Write down the boundaries, dependencies and decisions that matter. A person approves it.
+1. **Agree on the design.** Write down the boundaries, dependencies and decisions that matter. A person approves it. Keep the reasons in [decision records](decision-records.md).
 2. **Build one small step** towards it.
 3. **Run the exact checks:** tests, architecture rules and formatting. On failure, return to step 2.
    For new behaviour and bug fixes, the [red/green flow](red-green.md) covers steps 2 and 3 in detail.

@@ -209,4 +209,9 @@
 | S203 | [AI approval of pull requests, Rewind](https://rewind.com/blog/ai-approve-pull-requests-safely/) | Company report | 2026-06-01, modified 2026-10-01 | Date not reported | ai-pattern-book, TP5 |
 | S204 | [Feedback flywheel, Rahul Garg](https://www.martinfowler.com/articles/reduce-friction-ai/feedback-flywheel.html) | Practitioner article | 2026-04-08 | 2026-12-27 | TP6 |
 | S205 | [Anthropic's API move to Rust, InfoWorld](https://infoworld.com/article/4253460/anthropic-says-it-moved-its-claude-api-from-python-to-rust-with-no-downtime.html) | News | 2026-11-25 | Date not reported | LC6 |
-| S206 | [AI Pattern Book, topic pages](https://aipatternbook.com/toc.html) | Secondary source written by AI | Undated | Between 2026-10-24 and 2026-12-27 | LC5, LC6, LC7, LC8, ME4, TP5, VF9 |
+| S206 | [AI Pattern Book, topic pages](https://aipatternbook.com/toc.html) | Secondary source written by AI | Undated | Between 2026-10-24 and 2026-12-27 | AD5, LC5, LC6, LC7, LC8, ME4, TP5, VF9 |
+| S207 | [ADR-Control](https://aclanthology.org/2026.inlg-long.15/) | Study | October 2026 | 2026-12-26 for the abstract | AD3 |
+| S208 | [Context strategies for automated ADR generation](https://arxiv.org/pdf/2604.03826v2) | Study | No date on the page; arXiv number indicates April 2026 | Date not reported | AD4 |
+| S209 | [Documenting architecture decisions, Michael Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) | Practitioner article | 2011-11-15 | 2026-12-26 | AD1 |
+| S210 | [Architecture decision record, Martin Fowler](https://www.martinfowler.com/bliki/ArchitectureDecisionRecord.html) | Practitioner article | 2026-03-24 | 2026-12-26 | AD1, AD2 |
+| S211 | [MADR template](https://adr.github.io/madr) | Project docs | Version 4.0.0, 2024-09-17 | Date not reported | decision-records |

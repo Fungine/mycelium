@@ -61,6 +61,7 @@ Agents now handle long tasks well when the result can be checked automatically (
 | Do this | Support | Details |
 | --- | --- | --- |
 | Check the agreed design as well as the tests | Advice | [DC1](topics/design-checks.md#dc1-passing-tests-are-not-proof-that-the-design-was-followed), [DC2](topics/design-checks.md#dc2-run-exact-checks-first-and-model-reviews-second) |
+| Record important decisions, let only a person accept them, and look at them again | Advice | [Decision records](topics/decision-records.md), [AD1](topics/decision-records.md#ad1-keep-old-records-and-replace-instead-of-rewriting), [AD2](topics/decision-records.md#ad2-write-down-when-to-look-at-it-again) |
 | Run architecture rules as tests | Measured, few cases | [AR2](topics/architecture-and-ddd.md#ar2-make-architecture-rules-run-as-tests) |
 | In old code, freeze existing violations and block new ones | Advice | [AR3](topics/architecture-and-ddd.md#ar3-in-legacy-code-freeze-old-violations-and-block-new-ones) |
 | Leave formatting to a tool, and format only changed files | Advice | [FM1](topics/code-formatting.md#fm1-leave-formatting-to-a-tool), [FM3](topics/code-formatting.md#fm3-format-only-what-changed) |
@@ -157,6 +158,7 @@ The full check of 14 such claims is in [Dead or current?](topics/dead-or-current
 | [Several agents](topics/several-agents.md) | Subagents and parallel work | AG |
 | [Verification](topics/verification.md) | Tests, review, evaluation | VF |
 | [Red/green flow](topics/red-green.md) | Step-by-step flow with a check script for Maven | RG |
+| [Decision records](topics/decision-records.md) | When to write an ADR, who accepts it, how to check and revisit it | AD |
 | [Architecture and DDD](topics/architecture-and-ddd.md) | Validating domain-driven design and boundaries in Java | AR |
 | [Code formatting](topics/code-formatting.md) | Applying an existing formatter configuration | FM |
 | [Code indexing](topics/code-indexing.md) | Search, language servers and code graphs | IX |
