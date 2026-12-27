@@ -1,6 +1,6 @@
 # Verification: tests, code review and evaluation
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md).
+Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sources.md).
 
 ## Summary
 
@@ -53,6 +53,13 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - **Sources:** S95 (2026-07-03, revised 2026-07-23), S96 (2026-04-03)
 - **Evidence:** two measured studies. The second does not show that agent review caused the difference.
 - **Recheck by:** 2027-03-26
+
+### VF8. Read the tests the agent writes
+- **Claim:** More tests do not mean better work. One model wrote tests in 0.6% of tasks and solved 71.8%, while another wrote them in 83.0% and solved 74.4%. In public repositories, 36% of agent commits that touched tests added mocks, against 26% of other commits. In a third study, agents produced more tests that run, but not tests that find more faults.
+- **Sources:** S184 (about February 2026), S183 (2026), S185 (about October 2026)
+- **Evidence:** three measured studies. S184 covers Python bug fixes and S183 covers Python, JavaScript and TypeScript. S185 includes Java with Mockito, but only 59 Java test classes.
+- **What to do:** check that each new test can fail, that it does not only test its own mocks, and that no existing test was weakened (VF5, DC6). This advice is ours.
+- **Recheck by:** 2027-06-26
 
 ## Gaps
 

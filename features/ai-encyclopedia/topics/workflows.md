@@ -1,6 +1,6 @@
 # Workflows: explore, plan, implement, review
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md).
+Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sources.md).
 
 ## Summary
 
@@ -8,6 +8,7 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - Let the agent read before it edits (WF3).
 - Keep changes small and review them yourself before asking anyone else to (WF4).
 - Writing tests first is disputed. Having tests to run is not (WF5).
+- Read plans before approving them, and let the agent ask about gaps (WF7, WF8).
 
 ## Current claims
 
@@ -41,6 +42,33 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - **Evidence:** measured in a 266-repository sample, plus 21 interviews
 - **Recheck by:** 2027-06-26
 
+### WF7. Read the plan before you approve it
+- **Claim:** Check assumptions, files to change, boundaries and missing steps. In interviews, five of ten practitioners had accepted plans they did not fully understand. In a small trial, a tool for commenting on parts of the plan led to 31 of 33 agreed points being followed, against 11 of 18 in normal plan mode. Review took 18.0 minutes instead of 8.2.
+- **Sources:** S179 (about November 2026), S180 (2026-08-07), S189 (2026-07-23)
+- **Evidence:** one trial with 16 people and two tasks, using Claude Code and Codex. S180 measured four models on bug fixes: having no plan lowered success, but a poor plan was worse than none.
+- **What to do:** ask for a plan short enough to read in full, and reject vague steps. Say which tests will prove each point.
+- **Recheck by:** 2027-06-26
+
+### WF8. Missing details cost success, so let the agent ask
+- **Claim:** An agent solved 70.8% of tasks with the full description, 54.8% when details were removed, and 69.4% when it could ask about the gaps.
+- **Source:** S181 (2026-03-27)
+- **Evidence:** measured on 500 Python tasks with Claude Sonnet 4.5. A model played the user and answered every question, which real people may not do.
+- **What to do:** state the expected result and the limits, split large requests, and tell the agent to ask when something is unclear.
+- **Recheck by:** 2027-03-26
+
+### WF9. Retest prompt tricks when the model changes
+- **Claim:** Adding examples to the prompt helped some newer models and hurt others. The change between versions ranged from 7.9 points better to 7.4 points worse.
+- **Source:** S182 (2026-08-25)
+- **Evidence:** measured on 195 small Python tasks with single prompts and older models, not with coding agents
+- **What to do:** pointing to a good example in your own code is still reasonable advice. Do not assume that a general prompt template keeps working.
+- **Recheck by:** 2027-03-26
+
+### WF10. When results are poor, check the task before changing the model
+- **Claim:** Ask whether the agent had the facts, whether the goal was clear, whether the task was small enough, and whether a tool could have caught the error.
+- **Source:** S189 (2026-07-23)
+- **Evidence:** practitioner opinion, supported in part by WF8. The article adds that a better workflow usually beats a better model. We found no test of that, and ST5 shows that the model matters a lot.
+- **Recheck by:** 2027-06-26
+
 ## Disputed
 
 ### WF5. Should the agent write tests first?
@@ -58,4 +86,4 @@ For Andrej Karpathy's view of specs, small steps and review, see [Karpathy's pra
 
 ## Gaps
 
-- No controlled comparison of planning first against starting directly was found.
+- S180 compared runs with and without a plan on bug fixes only. No such comparison was found for new features or Java.

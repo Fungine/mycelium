@@ -1,6 +1,6 @@
 # Loop patterns: six building blocks, checked
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md). It checks a list of patterns and scripts that came from another AI assistant against the original sources.
+Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sources.md). It checks a list of patterns and scripts that came from another AI assistant against the original sources.
 
 ## Summary
 
@@ -86,7 +86,8 @@ Before real use:
 
 ### PT4. Worktrees separate files, not everything
 - **Claim:** Claude Code and Droid can both create a worktree with `--worktree`. Files that Git ignores, such as local settings, are not copied by default. Claude Code can copy them if you list them in `.worktreeinclude`.
-- **Sources:** S153 (undated), S108 (undated)
+- **Setup and cleanup:** a new worktree has no installed dependencies or running services. Factory's app can run a setup script after creating one and a cleanup script before removing it. In Claude Code, run the setup yourself or ask the agent to. We found no such scripts documented for the Droid command line.
+- **Sources:** S153 (undated), S108 (undated), S188 (undated)
 - **Evidence:** vendor documentation
 - **Correction:** the list cites Simon Willison for worktrees. In that article, Willison had not adopted them and used fresh checkouts instead (S154, 2025-10-05).
 - **Watch out for:** ports, databases and the local Maven repository are still shared. This point is our advice.

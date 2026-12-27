@@ -1,6 +1,6 @@
 # Team practice: ownership, understanding and rules
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md).
+Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sources.md).
 
 ## Summary
 
@@ -25,6 +25,13 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - **Claim:** 97% of teams used AI coding tools, but only 30% described their oversight as complete. Teams with full oversight reported large efficiency gains more often, at 90% against 44%.
 - **Source:** S90 (survey from March 2026)
 - **Evidence:** survey of 831 people for a security vendor. Self-reported, and it does not show cause.
+- **Recheck by:** 2027-06-26
+
+### TP4. Update documentation in the same change, and remove what is wrong
+- **Claim:** Agents make documentation cheap to write, but old statements mislead them. With an outdated test command in the instruction file, agents used it in 78 of 80 runs. In 64 of those 80 runs, at least one call ran no tests and raised no error. No agent corrected the file.
+- **Sources:** S186 (2026-11-06), S187 (2026-12-20), S189 (2026-07-23)
+- **Evidence:** two measured studies with Claude models on small Python tasks. In S186 nearly all bugs were still fixed. In S187, 25 of the 39 patches that copied an outdated fact failed the project's tests. The advice to document continuously is practitioner opinion.
+- **What to do:** change documents together with the code, record decisions and commands, and leave out what the code already shows (C2). Test the commands in AGENTS.md from time to time.
 - **Recheck by:** 2027-06-26
 
 ## A starting list of team rules

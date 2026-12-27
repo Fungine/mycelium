@@ -182,3 +182,14 @@
 | S176 | [Study of agent frameworks on GitHub](https://arxiv.org/pdf/2512.01939v1) | Study | No date on the page; arXiv number indicates December 2025 | Date not reported, first part only | OB5 |
 | S177 | [Empirical study of harness design](https://arxiv.org/pdf/2609.20804) | Study | 2026-09-17 | 2026-12-23, first part only | OB9 |
 | S178 | [Our test of Maven output and git staging](topics/dead-or-current.md) | Our own test | 2026-12-26 | 2026-12-26 | OB7, OB8 |
+| S179 | [Waypoint, plan review with coding agents](https://arxiv.org/html/2611.36197v1) | Study | No date on the page; arXiv number indicates November 2026 | Date not reported, first part only | WF7 |
+| S180 | [Evaluating plan compliance](https://arxiv.org/html/2604.12147v3) | Study | April 2026, revised 2026-08-07 | 2026-12-23, first part only | WF7, workflows |
+| S181 | [Ask or assume?](https://arxiv.org/html/2603.26233v1) | Study | 2026-03-27 | 2026-11-30 | WF8 |
+| S182 | [Aging of prompt engineering techniques](https://arxiv.org/html/2608.24641) | Study | 2026-08-25 | 2026-12-13, first part only | WF9 |
+| S183 | [Are coding agents generating over-mocked tests?](https://andrehora.github.io/pub/2026-msr-agents-over-mocked-tests.pdf) | Study | 2026, for a conference in April 2026 | Date not reported | VF8 |
+| S184 | [Rethinking the value of agent-generated tests](https://arxiv.org/html/2602.07900v1) | Study | No date on the page; arXiv number indicates February 2026 | Date not reported | VF8 |
+| S185 | [Executable but unfaithful](https://arxiv.org/html/2610.14629) | Study | No date on the page; arXiv number indicates October 2026 | Date not reported, first part only | VF8 |
+| S186 | [When instruction files go stale](https://arxiv.org/html/2611.09802v1) | Study | 2026-11-06 | 2026-11-10 | TP4 |
+| S187 | [Same stale fact, different carrier](https://arxiv.org/abs/2612.33355) | Study | 2026-12-20 | 2026-12-22, abstract page only | TP4 |
+| S188 | [Worktrees in the Factory app](https://docs.factory.com/factory-app/worktrees) | Vendor docs | Undated | Date not reported | PT4 |
+| S189 | [Agentic coding best practices, eagerworks](https://eagerworks.com/blog/agentic-coding-best-practices) | Practitioner article | 2026-07-23 | 2026-12-27 | article-reviews, TP4, WF7, WF10 |

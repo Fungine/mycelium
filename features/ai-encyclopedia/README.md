@@ -1,6 +1,6 @@
 # Agentic programming knowledge base
 
-**Start here.** This page lists the best practices and the obsolete ones. Each line links to the topic with the details, sources and dates. State of the field as of 2026-12-26.
+**Start here.** This page lists the best practices and the obsolete ones. Each line links to the topic with the details, sources and dates. State of the field as of 2026-12-27.
 
 [Best practices](#best-practices) · [Obsolete practices](#obsolete-practices) · [Called obsolete, but not proven](#called-obsolete-but-not-proven) · [Still disputed](#still-disputed) · [All topics](#all-topics)
 
@@ -26,6 +26,8 @@ Agents now handle long tasks well when the result can be checked automatically (
 | --- | --- | --- |
 | Say what the agent cannot see: the goal, limits and what "done" means | Advice | [WF1](topics/workflows.md#wf1-say-what-the-agent-cannot-see), [KP1](topics/karpathy.md#kp1-give-success-criteria-instead-of-instructions) |
 | Write a plan for larger work, and skip it for small fixes | Advice | [WF2](topics/workflows.md#wf2-plan-larger-work-in-writing-and-skip-the-plan-for-small-fixes) |
+| Read the plan before you approve it | Measured, small trial | [WF7](topics/workflows.md#wf7-read-the-plan-before-you-approve-it) |
+| Let the agent ask when details are missing | Measured | [WF8](topics/workflows.md#wf8-missing-details-cost-success-so-let-the-agent-ask) |
 | Have the agent gather context before it edits | Measured | [WF3](topics/workflows.md#wf3-gather-context-before-editing-and-validate-after), [FL1](topics/failure-patterns.md#fl1-failures-start-early-usually-from-misused-information) |
 | Keep changes small, and review them yourself before sharing | Advice | [WF4](topics/workflows.md#wf4-keep-pull-requests-small-and-review-them-before-sharing), [TP2](topics/team-practice.md#tp2-a-person-stays-responsible-for-every-change) |
 
@@ -35,6 +37,7 @@ Agents now handle long tasks well when the result can be checked automatically (
 | --- | --- | --- |
 | Keep the instruction file short, and link to details | Advice | [C1](topics/context.md#c1-keep-the-always-loaded-instruction-file-short), [C4](topics/context.md#c4-load-detail-only-when-it-is-needed) |
 | Write down only what the agent cannot find by itself | Advice | [C2](topics/context.md#c2-write-down-only-what-the-agent-cannot-find-itself) |
+| Update documentation in the same change, and remove what is wrong | Measured in part | [TP4](topics/team-practice.md#tp4-update-documentation-in-the-same-change-and-remove-what-is-wrong) |
 | Share one AGENTS.md between Claude Code and Droid | Advice | [CD1](topics/claude-code-and-droid.md#cd1-one-agentsmd-can-serve-both) |
 | Use one conversation per task, and restart after repeated failures | Advice | [C5](topics/context.md#c5-use-one-conversation-per-unit-of-work), [FL2](topics/failure-patterns.md#fl2-agents-rarely-recover-by-themselves) |
 | Keep progress notes in files for long work | Advice | [C8](topics/context.md#c8-keep-notes-outside-the-conversation-for-long-work), [PT2](topics/loop-patterns.md#pt2-keep-the-task-list-in-json-and-let-the-agent-change-only-one-field) |
@@ -47,6 +50,7 @@ Agents now handle long tasks well when the result can be checked automatically (
 | Ask for the command and its output, not a statement | Measured | [VF2](topics/verification.md#vf2-ask-for-evidence-not-a-statement), [FL3](topics/failure-patterns.md#fl3-reported-success-may-be-false) |
 | Run the feature as well as the tests | Advice | [VF3](topics/verification.md#vf3-run-the-feature-not-only-the-tests) |
 | Protect tests and rules, because agents sometimes weaken them | Measured | [VF5](topics/verification.md#vf5-assume-the-check-can-be-gamed), [DC6](topics/design-checks.md#dc6-protect-the-rules-from-the-agent) |
+| Read the tests the agent writes, especially mocks | Measured in part | [VF8](topics/verification.md#vf8-read-the-tests-the-agent-writes) |
 | Use a fresh reviewer, and treat its comments as suggestions | Advice | [VF4](topics/verification.md#vf4-use-a-reviewer-that-has-not-seen-the-work-being-done), [VF7](topics/verification.md#vf7-treat-ai-review-comments-as-suggestions) |
 
 ### Design and formatting
@@ -138,6 +142,7 @@ The full check of 14 such claims is in [Dead or current?](topics/dead-or-current
 | [Agent loops](topics/agent-loops.md) | Goals, timed loops, Ralph loop | LP |
 | [Loop patterns](topics/loop-patterns.md) | Six building blocks, a corrected script and common faults | PT |
 | [Dead or current?](topics/dead-or-current.md) | 14 common claims about obsolete and current practice, checked | OB |
+| [Articles checked](topics/article-reviews.md) | Suggested articles, compared point by point | None |
 | [Design checks in the loop](topics/design-checks.md) | Stopping only when the agreed design is met | DC |
 | [Karpathy's practices](topics/karpathy.md) | What Andrej Karpathy recommends, and what is wrongly credited | KP |
 | [Context](topics/context.md) | Instruction files, memory, long sessions | C |
