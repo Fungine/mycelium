@@ -90,6 +90,7 @@ def check(branch):
     return 1 if problems else 0
 
 def main():
+    os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"   # or Windows would start a git.exe from the current folder
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     try:

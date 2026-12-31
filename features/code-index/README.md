@@ -70,7 +70,7 @@ To update it, do the same again. To remove it, delete the folder. If your compan
 The script:
 
 - `impact.py` uses only Python's standard library. There is nothing to install with it.
-- It starts one program, Git, with two commands that only read: `git rev-parse` and `git ls-files`. It tells Git not to start its file monitor, and not to download missing files in a partial clone. The second one needs Git 2.45 or newer.
+- It starts one program, Git, with two commands that only read: `git rev-parse` and `git ls-files`. It tells Git not to start its file monitor, and not to download missing files in a partial clone. The second one needs Git 2.45 or newer. It never starts a `git.exe` from the current folder, as Windows would, unless your PATH names that folder.
 - It writes no file and opens no network connection. Tests check this and the Git commands.
 - It reads the repositories in `company.toml`, with their `target` folders. In the other folders beside them, it only looks for a `pom.xml`.
 - It prints names of repositories, files and classes, and line numbers, but no code. If something fails, it prints the reason, which can be a message from Git with a full path.

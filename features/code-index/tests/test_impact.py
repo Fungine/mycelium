@@ -229,6 +229,14 @@ class ImpactTest(unittest.TestCase):
         self.assertIn("Used by", self.run_impact("com.acme.base.TextUtils", self.root)[1])
         self.assertFalse(started.exists())
 
+    @unittest.skipUnless(os.name == "nt", "only Windows also looks in the current folder")
+    def test_a_git_in_the_current_folder_is_not_started(self):
+        foreign = Path(shutil.copy(shutil.which("where"), self.root / "git.exe"))   # any other program
+        self.addCleanup(foreign.unlink)
+        with mock.patch.dict(os.environ):
+            os.environ.pop("NoDefaultCurrentDirectoryInExePath", None)   # some agents set it for their commands
+            self.assertNotIn("Git", self.run_impact("com.acme.base.TextUtils", self.root)[1])   # no "Git failed", no "not a Git repository"
+
     def test_git_downloads_nothing_in_a_partial_clone(self):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
             origin, clone = Path(temp, "origin"), Path(temp, "clone")

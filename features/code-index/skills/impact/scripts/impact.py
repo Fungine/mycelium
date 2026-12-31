@@ -452,6 +452,7 @@ def impact(class_name: str, root: Path) -> Answer:
     return answer
 
 def main() -> int:
+    os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"   # or Windows would start a git.exe from the current folder
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     if len(sys.argv) != 2:

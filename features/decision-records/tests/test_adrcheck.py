@@ -1,5 +1,6 @@
-import os, subprocess, sys, tempfile, unittest
+import os, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
+from unittest import mock
 
 SCRIPT = Path(__file__).parents[1] / "scripts" / "adrcheck.py"
 RECORD = """---
@@ -115,6 +116,13 @@ class AdrCheckTest(unittest.TestCase):
 
     def test_git_variables_of_the_caller_do_not_count(self):
         self.check(0, "1 records, 0 problems", env={"GIT_DIR": str(self.repo / "elsewhere")})
+
+    @unittest.skipUnless(os.name == "nt", "only Windows also looks in the current folder")
+    def test_a_git_in_the_current_folder_is_not_started(self):
+        shutil.copy(shutil.which("where"), self.repo / "git.exe")   # any other program
+        with mock.patch.dict(ENV):
+            ENV.pop("NODEFAULTCURRENTDIRECTORYINEXEPATH", None)   # some agents set it for their commands
+            self.check(0, "1 records, 0 problems")
 
     def test_a_cyrillic_name_is_printed(self):
         self.write("0002-обзор.md", RECORD.replace("status: accepted", "status: proposed"))
