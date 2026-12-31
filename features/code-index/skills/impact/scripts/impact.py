@@ -14,7 +14,7 @@ DAMAGED = 'damaged, or compiled with errors: {}. Run "mvn clean test-compile" th
 LIMITS = ("Not looked for: files other than Java, XML, properties and YAML, beans used only by their name, "
           "short class names in Hibernate mapping files, classes found only by a component scan, names built at run time.\n"
           "If a listed class extends or implements this one, ask for it too: calls through it aren't listed. "
-          "Each repository is seen as it was last compiled, with the library versions of that time.")
+          "Only the repositories in company.toml are searched, each as it was last compiled, with the library versions of that time.")
 # the size of each kind of entry in the constant pool of a class file, without the texts
 SIZE = {3: 5, 4: 5, 5: 9, 6: 9, 7: 3, 8: 3, 9: 5, 10: 5, 11: 5, 12: 5, 15: 4, 16: 3, 17: 5, 18: 5, 19: 3, 20: 3}
 # in a descriptor or signature, a class stands between L and ; or <. A primitive type can be before the L, as in (ILa/B;)V
@@ -68,9 +68,9 @@ def unsearched_checkout(root: Path, repos: list[str]) -> dict[str, str]:
 
 def unlisted(folder: Path, root: Path, repos: list[str]) -> str | None:
     """Why a folder beside the repositories may hold users, if it isn't in company.toml."""
-    if not (folder / ".git").exists():
-        return "has a pom.xml, but isn't in company.toml" if (folder / "pom.xml").is_file() else None
-    if (folder / ".git").is_file():   # a worktree of a listed repository is only another branch of it
+    if not os.path.exists(folder / ".git"):   # up to Python 3.13, Path.exists fails in a folder that may not be read
+        return "has a pom.xml, but isn't in company.toml" if os.path.isfile(folder / "pom.xml") else None
+    if os.path.isfile(folder / ".git"):   # a worktree of a listed repository is only another branch of it
         link = (folder / read(folder / ".git").removeprefix("gitdir:").strip()).resolve()
         if any(link.is_relative_to((root / repo / ".git").resolve()) for repo in repos):
             return None
@@ -368,7 +368,7 @@ def users(names: set[str], root: Path, texts: dict, links: dict, defined: dict, 
     return set(own), uses
 
 def is_test(file: str) -> bool:
-    return "/src/test/" in file
+    return any(part in file for part in ("/src/test/", "/target/test-classes/", "/target/generated-test-"))
 
 def xml_loaders(texts: dict) -> tuple[dict, dict]:
     """For each XML file name: the tests that name it, and the XML files that import it."""
@@ -405,7 +405,7 @@ def impact(class_name: str, root: Path) -> Answer:
         return answer
     answer.repos = repos
     if not repos:
-        answer.cannot_tell["company.toml"] = "lists no repository"
+        answer.cannot_tell["company.toml"] = 'lists no repository. It needs [[repo]] and name = "<folder>" for each repository'
     texts, links, defined = {}, {}, {}
     for repo in repos:
         reasons = search_repository(root, repo, texts, links, defined)
@@ -458,10 +458,13 @@ def main() -> int:
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     name, root = sys.argv[1], find_root()
-    answer = impact(name, root) if root else Answer(cannot_tell={"company.toml": "there is none here or above"})
+    answer = impact(name, root) if root else Answer(cannot_tell={
+        "company.toml": 'there is none here or above. It needs [[repo]] and name = "<folder>" for each repository'})
     if root:
         answer.cannot_tell |= unsearched_checkout(root, answer.repos)
-    print(f"{name}\n")
+    counts = [f"Files that use it: {len(answer.uses)}."] if answer.searched else []
+    counts += [f'Entries under "Can\'t tell": {len(answer.cannot_tell)}.'] if answer.cannot_tell else []
+    print(f"{name}\n{' '.join(counts)}\n")   # at the top, because an agent's tool may cut off the end of a long answer
     if answer.uses:
         print("Used by")
         for use in answer.uses:

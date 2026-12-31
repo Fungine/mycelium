@@ -21,12 +21,12 @@ name = "util-base"
 name = "trading-app"
 ```
 
-`name` is the folder of a repository. Compile each repository once, with `mvn test-compile`. Then ask from the folder of the repositories or any folder below it. Give the full name of the class.
+`name` is the folder of a repository. Only the listed repositories are searched. If another one may use your code but isn't on this PC, list it too: the answer then names it under "Can't tell". Compile each repository once, with `mvn test-compile`. Then ask from the folder of the repositories or any folder below it. Give the full name of the class.
 
 Windows:
 
 ```
-py -3.13 <path to this folder>\skills\impact\scripts\impact.py com.acme.base.TextUtils
+py <path to this folder>\skills\impact\scripts\impact.py com.acme.base.TextUtils
 ```
 
 Linux:
@@ -72,7 +72,7 @@ The script:
 - `impact.py` uses only Python's standard library. There is nothing to install with it.
 - It starts one program, Git, with two commands that only read: `git rev-parse` and `git ls-files`. It tells Git not to start its file monitor, and not to download missing files in a partial clone. The second one needs Git 2.45 or newer. It never starts a `git.exe` from the current folder, as Windows would, unless your PATH names that folder.
 - It writes no file and opens no network connection. Tests check this and the Git commands.
-- It reads the repositories in `company.toml`, with their `target` folders. In the other folders beside them, it only looks for a `pom.xml`.
+- It reads the repositories in `company.toml`, with their `target` folders. In the other folders beside them, it only looks for `.git` and for a `pom.xml`. If such a folder is a Git repository, it asks Git there, unless it is a worktree of a listed one. To see that, it reads the `.git` file.
 - It prints names of repositories, files and classes, and line numbers, but no code. If something fails, it prints the reason, which can be a message from Git with a full path.
 
 The agent:
@@ -100,7 +100,7 @@ The agent:
 - Only two steps are followed. If a listed test is an abstract base class, ask for that class too.
 - Reflection and names built at run time can't be seen.
 - A test that loads XML files only through a pattern, such as `*-context.xml`, or through a component scan isn't listed.
-- Tests are the files under `src/test`.
+- Tests are the files under `src/test`, and what is compiled or generated for tests in `target`.
 
 ## Background
 

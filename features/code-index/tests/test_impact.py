@@ -1,4 +1,4 @@
-import os, shutil, subprocess, sys, tempfile, time, unittest
+import os, re, shutil, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
 from unittest import mock
 
@@ -13,7 +13,7 @@ DAMAGED = 'damaged, or compiled with errors: {}. Run "mvn clean test-compile" th
 END = ("Not looked for: files other than Java, XML, properties and YAML, beans used only by their name, "
        "short class names in Hibernate mapping files, classes found only by a component scan, names built at run time.\n"
        "If a listed class extends or implements this one, ask for it too: calls through it aren't listed. "
-       "Each repository is seen as it was last compiled, with the library versions of that time.\n")
+       "Only the repositories in company.toml are searched, each as it was last compiled, with the library versions of that time.\n")
 BROKEN = {"broken-lib": STALE.format("src/main/java/com/acme/broken/Broken.java")}   # this sample never compiles
 
 def javac(out, sources, *classpath):
@@ -152,7 +152,7 @@ class ImpactTest(unittest.TestCase):
             (Path(empty) / "company.toml").write_text("")
             code, output = self.run_impact("com.acme.base.TextUtils", empty)
             self.assertEqual(code, 3, output)
-            self.assertIn("lists no repository", output)
+            self.assertIn('lists no repository. It needs [[repo]] and name = "<folder>" for each repository', output)
             self.assertNotIn("No use found", output)
 
     def test_changed_new_and_renamed_files_are_named(self):
@@ -207,10 +207,16 @@ class ImpactTest(unittest.TestCase):
                               capture_output=True, text=True, encoding="utf-8")
         return done.returncode, done.stdout + done.stderr
 
+    def test_without_company_toml_the_answer_says_what_it_needs(self):
+        with tempfile.TemporaryDirectory() as empty:
+            code, output = self.run_impact("com.acme.base.TextUtils", empty)
+        self.assertEqual(code, 3, output)
+        self.assertIn('there is none here or above. It needs [[repo]] and name = "<folder>" for each repository', output)
+
     def test_the_script_prints_the_answer_from_any_folder_below(self):
         code, output = self.run_impact("com.acme.base.MaskingFormatter", self.root / "util-base" / "src")
         self.assertEqual(code, 3, output)   # broken-lib
-        self.assertIn("com.acme.base.MaskingFormatter\n\nUsed by\n"
+        self.assertIn("com.acme.base.MaskingFormatter\nFiles that use it: 4. Entries under \"Can't tell\": 1.\n\nUsed by\n"
                       "  xml       util-notify   src/main/resources/notify-context.xml:", output)
         self.assertIn("  test      trading-app   src/test/java/com/acme/trading/NotifyFlowXmlIT.java, through notify-context.xml\n", output)
         self.assertTrue(output.endswith(END), output)
@@ -238,6 +244,9 @@ class ImpactTest(unittest.TestCase):
             self.assertNotIn("Git", self.run_impact("com.acme.base.TextUtils", self.root)[1])   # no "Git failed", no "not a Git repository"
 
     def test_git_downloads_nothing_in_a_partial_clone(self):
+        found = subprocess.run(["git", "--version"], capture_output=True, text=True, check=True).stdout
+        if tuple(map(int, re.findall(r"\d+", found)[:2])) < (2, 45):
+            self.skipTest(f"needs Git 2.45 or newer, and has {found.split()[2]}")
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
             origin, clone = Path(temp, "origin"), Path(temp, "clone")
             for file in ("a/A.java", "b/.gitignore"):
@@ -266,8 +275,29 @@ class ImpactTest(unittest.TestCase):
         self.assertIn("\nNo use found.\n", output)
         self.assertTrue(output.endswith(END), output)
         self.assertIn("  com.acme.base.NoSuchClass no class of this name in these repositories\n", output)
+        self.assertEqual(output.splitlines()[1], "Files that use it: 0. Entries under \"Can't tell\": 2.")
         with tempfile.TemporaryDirectory() as empty:
-            self.assertEqual(self.run_impact("com.acme.base.TextUtils", empty)[0], 3)
+            code, output = self.run_impact("com.acme.base.TextUtils", empty)
+            self.assertEqual(code, 3, output)
+            self.assertEqual(output.splitlines()[1], "Entries under \"Can't tell\": 1.")   # nothing was searched
+
+    def test_the_second_line_counts_the_files_that_use_the_class(self):
+        lines = self.run_impact("com.acme.base.TextUtils", self.root)[1].splitlines()
+        used = lines[lines.index("Used by") + 1:lines.index("Can't tell")]
+        self.assertEqual(lines[1], f"Files that use it: {len(used)}. Entries under \"Can't tell\": 1.")
+
+    def test_tests_are_also_what_is_compiled_or_generated_for_tests(self):
+        for file in ("app/src/test/kotlin/A.kt", "app/target/test-classes/A.class",
+                     "app/target/generated-test-sources/annotations/A.java", "app/target/generated-test-resources/a.xml"):
+            self.assertTrue(impact.is_test(file), file)
+        for file in ("app/src/main/java/A.java", "app/target/classes/A.class", "app/target/generated-sources/A.java"):
+            self.assertFalse(impact.is_test(file), file)
+
+    def test_a_folder_that_may_not_be_read_does_not_stop_the_answer(self):
+        # up to Python 3.13, these methods of Path raise in a folder such as lost+found
+        with mock.patch.object(Path, "exists", side_effect=PermissionError), \
+                mock.patch.object(Path, "is_file", side_effect=PermissionError):
+            self.assertIsNone(impact.unlisted(self.root / "lost+found", self.root, []))
 
 class SmallRepositoriesTest(unittest.TestCase):
     """Two tiny repositories, compiled once, and one with faults that never is. Each case has a class of its own."""

@@ -17,6 +17,7 @@ Give the full name of the class, with the package. On Linux, use `python3`. If t
 
 ## Read the answer
 
+- The second line counts the files that use the class, and the entries under "Can't tell". If your tool cut the answer off, write it to a file and read the rest, above all "Can't tell".
 - Each line under "Used by" is a file that uses the class, or a test of one of its users. For such a test, the line can show the use of that user. Look at the files before you change the class. Run the tests that are listed.
 - `through compiled code` means that the source never names the class, as in `a.getB().run()`. Look in that file for calls whose result has that type.
 - A path that ends in `.class` has no Java source: it is generated code, code in another language such as Kotlin, or what is left of a deleted class until the next compile. Look at it, don't skip it.
@@ -36,4 +37,4 @@ The script reads the compiled classes in `target`. Run the command that the reas
 
 If you changed a shared library or module, install it first (`mvn install -DskipTests`), then run `mvn clean test-compile` in the repositories that use it, and in its own if other modules there use it. Otherwise they are still seen with the old version.
 
-The script needs a `company.toml` in the folder that holds the repositories, with one `[[repo]]` and its `name` for each repository. If there is none, ask the user which repositories belong to it.
+The script needs a `company.toml` in the folder that holds the repositories, with one `[[repo]]` and its `name` for each repository. If there is none, ask the user which repositories belong to it. Only the listed repositories are searched. List one that isn't on this PC too: the answer then names it under "Can't tell".
