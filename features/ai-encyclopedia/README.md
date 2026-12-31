@@ -97,7 +97,8 @@ Agents now handle long tasks well when the result can be checked automatically (
 | Use small, curated skills | Measured | [TL2](topics/tools-and-extensions.md#tl2-small-curated-skills-improve-results) |
 | Use several agents only when the work splits cleanly | Measured | [AG1](topics/several-agents.md#ag1-match-the-number-of-agents-to-the-shape-of-the-task), [AG3](topics/several-agents.md#ag3-do-not-split-connected-features-between-agents) |
 | Give parallel agents separate working copies | Advice | [AG5](topics/several-agents.md#ag5-give-parallel-agents-separate-working-copies), [PT4](topics/loop-patterns.md#pt4-worktrees-separate-files-not-everything) |
-| Use Graphify for everyday search, and index related repositories together | Our test | [IX7](topics/code-indexing.md#ix7-graphify-finds-most-links-across-repositories-if-they-are-indexed-together), [design](topics/code-index-design.md) |
+| In Java, find callers through the compiled classes and a text search | Our test | [IX12](topics/code-indexing.md#ix12-in-java-the-compiled-classes-know-every-caller) |
+| In web and mobile code, use Graphify, and index related repositories together, with a workspace file | Our test | [IX13](topics/code-indexing.md#ix13-in-typescript-graphify-is-almost-never-wrong-but-misses-users), [IX14](topics/code-indexing.md#ix14-how-much-graphify-sees-of-a-web-or-mobile-app-depends-on-the-framework) |
 | Cut wasted steps first when you want to lower cost | Measured link, not a proven cause | [OB3](topics/dead-or-current.md#ob3-steps-drive-cost-more-than-output-size) |
 | Test a new rule, skill or tool on your own tasks before keeping it | Advice | [ME1](topics/measuring-your-setup.md#me1-test-before-adding-a-rule-skill-or-tool), [ME3](topics/measuring-your-setup.md#me3-compare-with-and-without-more-than-once) |
 
@@ -161,8 +162,8 @@ The full check of 14 such claims is in [Dead or current?](topics/dead-or-current
 | [Decision records](topics/decision-records.md) | When to write an ADR, who accepts it, how to check and revisit it | AD |
 | [Architecture and DDD](topics/architecture-and-ddd.md) | Validating domain-driven design and boundaries in Java | AR |
 | [Code formatting](topics/code-formatting.md) | Applying an existing formatter configuration | FM |
-| [Code indexing](topics/code-indexing.md) | Search, language servers and code graphs | IX |
-| [Code index design](topics/code-index-design.md) | Proposed local and shared index for many repositories | IX |
+| [Code indexing](topics/code-indexing.md) | Search, language servers, compiled classes and code graphs | IX |
+| [Code index design](topics/code-index-design.md) | An index for many repositories, replaced for Java | IX |
 | [Tools and licences](topics/tools-and-licences.md) | Free and open source tools, and what to use instead of paid ones | OS |
 | [Safety](topics/safety.md) | Permissions, sandboxing, prompt injection | SF |
 | [Unattended runs](topics/unattended-runs.md) | CI, schedules, cloud agents | UR |

@@ -1,4 +1,0 @@
-applications:
-  - name: trading-app
-    artifacts: ["com.acme.fixture:trading-app"]
-    packaging: war

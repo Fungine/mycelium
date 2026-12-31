@@ -134,7 +134,7 @@
 | S128 | [Droid interaction modes](https://docs.factory.com/autonomy-and-safety/specification-mode.md) | Vendor docs | Undated | Date not reported | claude-code-and-droid |
 | S129 | [Graphify repository](https://github.com/Graphify-Labs/graphify) | Project docs and our own trial | Version 0.9.133, 2026-12-23 | 2026-12-26 | IX4, IX5 |
 | S130 | [Code graph benchmark, PipesHub](https://pipeshub.com/blog/code-graph-benchmark) | Vendor benchmark | 2026-10-22 | 2026-12-26 | IX6, code-indexing |
-| S131 | [Graphify and jQAssistant compared, mycelium](https://github.com/Fungine/mycelium/blob/d8b5b614868e91ddaae30fb6c3616ce2d2aebd95/features/graphify-index/docs/comparison-2026-12-26.md) | Our own test | 2026-12-26 | 2026-12-26 | IX8, IX9, IX10, IX11, IX4, IX7, code-indexing |
+| S131 | [Graphify and jQAssistant compared, mycelium](../code-index/docs/measurements.md) | Our own test | 2026-12-26, extended 2026-12-31 | 2026-12-31 | IX8, IX9, IX10, IX11, IX4, IX7, IX12, IX13, IX14, code-indexing |
 | S132 | [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) | Vendor docs | Undated | 2026-12-26, read for the comparison in S131 | IX9 |
 | S133 | [Notes from Claude coding, Andrej Karpathy](https://x.com/karpathy/status/2015883857489522876) | Practitioner post | 2026-01-26 | 2026-12-26, through a search copy and a mirror | karpathy, KP1, KP3, KP9 |
 | S134 | [Software Is Changing (Again), Andrej Karpathy, transcript](https://cdn.billmill.org/static/yt-transcribe/karpathy/httpswwwyoutubecomwatchvLCEmiRjPEtQ.html) | Talk transcript | 2025-06-17 | 2026-12-26 | karpathy, KP2, KP8 |

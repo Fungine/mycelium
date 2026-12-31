@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:property-placeholder location="classpath:notify.properties" ignore-unresolvable="true"/>
+    <context:component-scan base-package="com.acme.notify.scan"/>
+
+    <bean class="com.acme.notify.NotifyDefaults"/>
+    <bean id="mailSender" class="com.acme.notify.MailSender">
+        <constructor-arg value="${mail.host}"/>
+        <constructor-arg value="${mail.password}"/>
+    </bean>
+    <bean id="rateLimiter" class="com.acme.notify.RateLimiter">
+        <constructor-arg value="100"/>
+    </bean>
+    <bean id="tradingNotificationService" class="com.acme.notify.TradingNotificationService">
+        <property name="auditClient" ref="auditClient"/>
+        <property name="mailSender" ref="mailSender"/>
+        <property name="rateLimiter" ref="rateLimiter"/>
+    </bean>
+    <bean id="auditClient" class="com.acme.notify.AuditClient">
+        <property name="notificationService" ref="tradingNotificationService"/>
+    </bean>
+    <bean id="messageMask" class="com.acme.base.MaskingFormatter"/>
+
+    <import resource="classpath:common-context.xml"/>
+</beans>

@@ -1,0 +1,8 @@
+{
+  "name": "mycelium",
+  "owner": { "name": "mycelium" },
+  "plugins": [
+    { "name": "decision-records", "source": "./features/decision-records" },
+    { "name": "code-index", "source": "./features/code-index" }
+  ]
+}

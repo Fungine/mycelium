@@ -1,0 +1,31 @@
+openapi: 3.0.3
+info:
+  title: Public quotes
+  version: 1.0.0
+paths:
+  /quotes/{symbol}:
+    get:
+      operationId: getPublicQuote
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The current quote
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicQuote"
+components:
+  schemas:
+    PublicQuote:
+      type: object
+      required: [symbol, price]
+      properties:
+        symbol:
+          type: string
+        price:
+          type: string

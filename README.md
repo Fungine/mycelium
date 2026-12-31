@@ -1,17 +1,32 @@
 # mycelium
 
-Tooling for understanding and safely changing a large legacy Java/Maven/Spring estate (many util/API repos, Spring XML test contexts, an Angular UI).
+A toolkit for coding agents that work on large Java, Maven and Spring code: how to understand it and change it safely.
 
 ## Features
 
-| Feature | Status | What it does |
-|---|---|---|
-| [`features/code-index`](features/code-index/README.md) | Pilot, built and tested on fixture repos | One shared, read-only Neo4j graph of every repo (jQAssistant scans). Answers: who depends on this type, which tests (in any repo) may break, which apps ship this artifact, which UI calls hit this endpoint. Values are stripped before publishing; agents query it through MCP. |
-| [`features/graphify-index`](features/graphify-index/README.md) | Design only, deferred | Alternative LLM-free Graphify index, kept for a later bake-off. |
-| [`features/ai-encyclopedia`](features/ai-encyclopedia/README.md) | First version, 2026-12-26 | Dated, sourced knowledge base on agentic programming: workflows, agent loops with design checks, skills, architecture and DDD validation, formatting, safety, cost and evidence. |
+| Feature | What it does |
+|---|---|
+| [`features/sample-repos`](features/sample-repos/README.md) | Made-up Maven repositories with planted problems, to test the tools on. |
+| [`features/decision-records`](features/decision-records/README.md) | A plugin: agents propose decision records, and a script checks them before a merge. |
+| [`features/code-index`](features/code-index/README.md) | A plugin: asks who uses a class, across repositories, before an agent changes it. |
+| [`features/ai-encyclopedia`](features/ai-encyclopedia/README.md) | Dated, sourced notes on programming with agents: workflows, checks, tools, safety and cost. |
 
-Start with [features/code-index/docs/features.md](features/code-index/docs/features.md) and [architecture.md](features/code-index/docs/architecture.md).
+## Install
 
-## Licences
+**One skill, after a review:** copy its folder. [`features/code-index`](features/code-index/README.md#install-it) shows how, and says what a security review should know.
 
-The pilot uses jQAssistant and Neo4j Community Edition (GPL) as **internal tools only**; nothing GPL is shipped in a product. The MCP server it recommends, `mcp-neo4j-cypher`, is MIT.
+**A whole plugin:** clone this repository, and name its folder. In Claude Code:
+
+```
+claude plugin marketplace add <path to this folder>
+claude plugin install code-index@mycelium
+```
+
+In Factory's Droid. These commands come from its documentation, they aren't tried yet:
+
+```
+droid plugin marketplace add <path to this folder>
+droid plugin install code-index@mycelium
+```
+
+The README of a plugin says what it needs, and how to use it.

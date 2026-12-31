@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns:tns="http://acme.com/quotes"
+             targetNamespace="http://acme.com/quotes">
+    <types>
+        <xsd:schema targetNamespace="http://acme.com/quotes" elementFormDefault="qualified">
+            <xsd:element name="getQuote">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="symbol" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="getQuoteResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="price" type="xsd:decimal"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+    </types>
+
+    <message name="getQuote">
+        <part name="parameters" element="tns:getQuote"/>
+    </message>
+    <message name="getQuoteResponse">
+        <part name="parameters" element="tns:getQuoteResponse"/>
+    </message>
+
+    <portType name="QuotePort">
+        <operation name="getQuote">
+            <input message="tns:getQuote"/>
+            <output message="tns:getQuoteResponse"/>
+        </operation>
+    </portType>
+
+    <binding name="QuotesSoapBinding" type="tns:QuotePort">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="getQuote">
+            <soap:operation soapAction=""/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+    </binding>
+
+    <service name="QuotesSoapService">
+        <port name="QuotesSoapPort" binding="tns:QuotesSoapBinding">
+            <soap:address location="http://localhost:8080/quotes"/>
+        </port>
+    </service>
+</definitions>

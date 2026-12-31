@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <import resource="classpath:notify-context.xml"/>
+    <context:property-placeholder location="classpath:app.properties"/>
+
+    <bean class="com.acme.trading.config.AppConfig"/>
+    <bean id="tradeService" class="com.acme.trading.service.TradeService">
+        <constructor-arg ref="tradingNotificationService"/>
+        <constructor-arg value="${trade.title}"/>
+    </bean>
+    <bean id="tradeDao" class="com.acme.trading.dao.TradeDao"/>
+    <bean id="tradeReport" class="com.acme.trading.service.TradeReport">
+        <constructor-arg value="${trade.title}"/>
+    </bean>
+
+    <import resource="classpath:trade-routes.xml"/>
+</beans>

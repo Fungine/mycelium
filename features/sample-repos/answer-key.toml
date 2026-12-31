@@ -1,0 +1,155 @@
+# What is planted in the sample repositories. The tests of the tools read this.
+
+# in build order
+repo = [
+    { name = "bom-legacy", builds = true },
+    { name = "bom-platform", builds = true },
+    { name = "util-base", builds = true },
+    { name = "util-spring", builds = true },
+    { name = "util-notify", builds = true },
+    { name = "trading-api", builds = true },
+    { name = "trading-app", builds = true },
+    { name = "orders-app", builds = true },
+    { name = "broken-lib", builds = false },
+]
+
+# The planted problems. at: the file, under repos. text: found in exactly one line of that file.
+problem = [
+  { id = "boms-disagree", at = "bom-platform/pom.xml", text = "<version>2.22.0</version>" },   # commons-io, 2.20.0 in the other list
+  { id = "library-held-back", at = "bom-legacy/pom.xml", text = "7.1.36.Final" },
+  { id = "plugin-settings-in-bom", at = "bom-legacy/pom.xml", text = "<pluginManagement>" },
+  { id = "unrelated-topics", at = "util-base/src/main/java/com/acme/base/MailUtils.java", text = "class MailUtils" },
+  { id = "dead-class", at = "util-base/src/main/java/com/acme/base/LegacyCsvWriter.java", text = "class LegacyCsvWriter" },   # nothing uses ContextHolder, QuoteClient, QuoteSource, Broken or PublicQuote (the outside contract) either
+  { id = "named-only-in-xml", at = "util-notify/src/main/resources/notify-context.xml", text = "com.acme.base.MaskingFormatter" },
+  { id = "second-text-helper", at = "util-spring/src/main/java/com/acme/spring/TextUtils.java", text = "StringUtils.hasLength" },
+  { id = "import-replaces-bean", at = "util-notify/src/main/resources/common-context.xml", text = 'id="rateLimiter"' },
+  { id = "circle", at = "util-notify/src/main/resources/notify-context.xml", text = 'name="notificationService"' },
+  { id = "fake-secret", at = "util-notify/src/main/resources/notify.properties", text = "SuperSecret123!" },
+  { id = "property-not-seen", at = "util-notify/src/main/resources/notify.properties", text = "old.flag" },
+  { id = "generated-code", at = "trading-api/trading-api-soap/src/main/wsdl/quotes.wsdl", text = '<portType name="QuotePort">' },
+  { id = "outside-contract", at = "trading-api/trading-api-public/src/main/resources/openapi/quotes.yaml", text = "/quotes/{symbol}" },
+  { id = "java-replaces-java", at = "trading-app/src/main/java/com/acme/trading/config/AppConfig.java", text = "messageFormatter()" },
+  { id = "xml-beats-java", at = "trading-app/src/main/java/com/acme/trading/config/AppConfig.java", text = "mailSender()" },
+  { id = "property-in-three-places", at = "trading-app/src/main/webapp/WEB-INF/web.xml", text = "mail.host" },
+  { id = "property-without-spring", at = "trading-app/src/main/java/com/acme/trading/service/BatchSettings.java", text = "batch.size" },
+  { id = "sql-in-domain", at = "trading-app/src/main/java/com/acme/trading/domain/Trade.java", text = "static Trade from(" },
+  { id = "test-through-xml", at = "trading-app/src/test/java/com/acme/trading/NotifyFlowXmlIT.java", text = "notify-context.xml" },
+  { id = "bean-by-name-in-route", at = "trading-app/src/main/resources/trade-routes.xml", text = "bean:tradeService" },
+  { id = "bean-by-name-in-java", at = "trading-app/src/main/java/com/acme/trading/web/ReportStarter.java", text = 'getBean("tradeReport")' },
+  { id = "class-without-package-in-mapping", at = "trading-app/src/main/resources/trading.hbm.xml", text = 'name="Account"' },
+  { id = "old-xml-in-boot", at = "orders-app/src/main/java/com/acme/orders/OrdersApplication.java", text = "@ImportResource" },
+  { id = "xml-replaces-java-in-boot", at = "orders-app/src/main/resources/legacy-orders.xml", text = 'id="priceFormatter"' },
+  { id = "property-clash-in-boot", at = "orders-app/src/main/resources/legacy-orders.properties", text = "orders.currency" },
+  { id = "reaches-into-other-area", at = "orders-app/src/main/java/com/acme/orders/billing/InvoiceService.java", text = "import com.acme.orders.order.internal.OrderStore;" },
+  { id = "relies-on-other-behaviour", at = "orders-app/src/main/java/com/acme/orders/delivery/DeliveryNote.java", text = "TextUtils.isBlank(" },
+  { id = "bean-by-name-in-expression", at = "orders-app/src/main/java/com/acme/orders/order/OrderService.java", text = "#{priceFormatter." },
+  { id = "needs-database", at = "orders-app/src/test/java/com/acme/orders/OrderStoreIT.java", text = "ORDERS_DB_URL" },
+  { id = "tests-behind-a-profile", at = "orders-app/pom.xml", text = "<id>integration-tests</id>" },
+  { id = "old-junit4-tests", at = "util-spring/src/test/java/com/acme/spring/TextUtilsTest.java", text = "import org.junit.Test;" },
+  { id = "does-not-build", at = "broken-lib/src/main/java/com/acme/broken/Broken.java", text = "not an int" },
+]
+
+# The answers that other features must give.
+# java, xml: main code and XML files that name the class. generated: the same for generated code, which is there only after
+# a build. by_name: main code and XML files that use its bean by name, without naming the class.
+# related: tests within two steps of a change. A step is a Java use, a use by bean name, or an XML file that names the class.
+# An import between XML files is no step, and neither is a test that loads an XML file. by_scan: tests that load it only
+# through a component scan.
+[uses."com.acme.base.TextUtils"]
+java = ["broken-lib/Broken.java", "trading-app/TradeService.java", "util-base/MailUtils.java", "util-notify/TradingNotificationService.java"]
+xml = []
+generated = []
+by_name = []
+related = ["trading-app/AppContextTest.java", "trading-app/NotifyFlowXmlIT.java", "trading-app/TradeControllerTest.java", "trading-app/TradeServiceTest.java", "util-base/MailUtilsTest.java", "util-base/TextUtilsTest.java", "util-notify/NotifyContextTest.java"]
+by_scan = []
+
+[uses."com.acme.spring.TextUtils"]
+java = ["orders-app/DeliveryNote.java", "orders-app/OrderService.java", "trading-app/TradeDao.java"]
+xml = []
+generated = []
+by_name = []
+related = ["orders-app/DeliveryNoteTest.java", "orders-app/OrderServiceTest.java", "trading-app/AppContextTest.java", "util-spring/TextUtilsTest.java"]
+by_scan = ["orders-app/OrdersApplicationTest.java"]
+
+[uses."com.acme.base.MaskingFormatter"]
+java = []
+xml = ["util-notify/notify-context.xml"]
+generated = []
+by_name = []
+related = ["trading-app/AppContextTest.java", "trading-app/NotifyFlowXmlIT.java", "util-notify/NotifyContextTest.java"]
+by_scan = []
+
+[uses."com.acme.notify.TradingNotificationService"]
+java = ["trading-app/TradeService.java", "util-notify/AuditClient.java"]
+xml = ["util-notify/notify-context.xml"]
+generated = []
+by_name = ["trading-app/app-context.xml"]
+related = ["trading-app/AppContextTest.java", "trading-app/NotifyFlowXmlIT.java", "trading-app/TradeControllerTest.java", "trading-app/TradeServiceTest.java", "util-notify/NotifyContextTest.java"]
+by_scan = []
+
+[uses."com.acme.trading.service.TradeService"]   # a Camel route uses its bean
+java = ["trading-app/TradeController.java"]
+xml = ["trading-app/app-context.xml"]
+generated = []
+by_name = ["trading-app/trade-routes.xml"]
+related = ["trading-app/AppContextTest.java", "trading-app/TradeControllerTest.java", "trading-app/TradeServiceTest.java"]
+by_scan = []
+
+[uses."com.acme.trading.service.TradeReport"]   # fetched with getBean
+java = []
+xml = ["trading-app/app-context.xml"]
+generated = []
+by_name = ["trading-app/ReportStarter.java"]
+related = ["trading-app/AppContextTest.java"]
+by_scan = []
+
+[uses."com.acme.orders.billing.PriceFormatter"]   # used in an expression
+java = ["orders-app/OrdersApplication.java"]
+xml = ["orders-app/legacy-orders.xml"]
+generated = []
+by_name = ["orders-app/OrderService.java"]
+related = ["orders-app/OrderServiceTest.java", "orders-app/OrdersApplicationTest.java"]
+by_scan = []
+
+[uses."com.acme.trading.domain.Account"]   # the mapping file leaves out the package
+java = []
+xml = ["trading-app/trading.hbm.xml"]
+generated = []
+by_name = []
+related = ["trading-app/AccountMappingTest.java"]
+by_scan = []
+
+[uses."com.acme.base.LegacyCsvWriter"]
+java = []
+xml = []
+generated = []
+by_name = []
+related = []
+by_scan = []
+
+[uses."com.acme.api.soap.QuotePort"]   # a generated class: without the generated code in the index, the answer is "can't tell"
+java = ["trading-app/QuoteClient.java"]
+xml = []
+generated = ["trading-api/QuotesSoapService.java"]
+by_name = []
+related = ["trading-api/GeneratedCodeTest.java"]
+by_scan = []
+
+# replaced: the bean definition that loses and the one that wins. circles: beans that need each other.
+[spring]
+replaced = [
+  { app = "trading-app", bean = "rateLimiter", loser = "notify-context.xml", winner = "common-context.xml" },
+  { app = "trading-app", bean = "messageFormatter", loser = "NotifyDefaults", winner = "AppConfig" },
+  { app = "trading-app", bean = "mailSender", loser = "AppConfig", winner = "notify-context.xml" },
+  { app = "orders-app", bean = "priceFormatter", loser = "OrdersApplication", winner = "legacy-orders.xml" },
+]
+circles = [{ app = "trading-app", beans = ["auditClient", "tradingNotificationService"] }]
+# clashes: one property set in several places. The first place that the running application has wins: trading-app's own
+# tests have no web.xml, so there it is notify.properties. Not listed: contextConfigLocation, which web.xml sets once for
+# each of its two contexts.
+clashes = [
+  { app = "trading-app", key = "mail.host", places = ["web.xml", "notify.properties", "app.properties"] },
+  { app = "orders-app", key = "orders.currency", places = ["application.properties", "legacy-orders.properties"] },
+]
+only_in_java = ["batch.size"]   # read by Java without Spring
+not_seen = ["old.flag"]   # set in a file, but never read

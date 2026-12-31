@@ -43,35 +43,9 @@ Written 2026-12-27 from the sources in [sources.md](../sources.md). An architect
 
 ## Template
 
-It follows MADR (S211), a free template (MIT or CC0), with two fields of our own: `revisit-when` and `review-by`. Save it as `docs/adr/0007-short-title.md`. The values are examples.
+It follows MADR (S211), a free template (MIT or CC0), with two fields of our own: `revisit-when` and `review-by`. A record is a file like `docs/adr/0007-short-title.md`.
 
-```text
----
-status: proposed
-date: 2026-12-27
-decision-makers:
-revisit-when: totals need more than one currency
-review-by: 2027-06-30
----
-# Keep SQL out of the shop domain
-
-## Context
-What forces this decision? Two to four sentences.
-
-## Options
-- Repositories only: clear boundary, more classes.
-- SQL in the domain: less code, hard to test.
-
-## Decision
-We will reach the database only through repositories.
-
-## Consequences
-What becomes easier, what becomes harder.
-How sure we are: high, medium or low.
-
-## Confirmation
-How we check it: DesignRulesTest.noSql
-```
+[The template](../../decision-records/skills/decision-record/template.md) is part of the `decision-records` plugin. Its values are examples.
 
 **Status values:** proposed, accepted, rejected, deprecated, or `superseded by ADR-0012`. Keep rejected records, so the same idea is not discussed twice.
 
@@ -89,84 +63,9 @@ In our test, the failure message ended with "because of ADR-0001". The agent can
 
 ## The check script
 
-Run it before each merge, and on a schedule to find records to revisit. Save it as `adrcheck.py`.
+Run it before each merge, and on a schedule to find records to revisit. It is [adrcheck.py](../../decision-records/scripts/adrcheck.py) in the `decision-records` plugin, and [its README](../../decision-records/README.md) says how to run it and where its limits are.
 
-```python
-"""Check the decision records before a merge, and list the ones to revisit.
-Usage: python adrcheck.py [branch to compare with, default origin/main]
-"""
-import datetime, glob, os, re, subprocess, sys
-
-FOLDER = "docs/adr"
-STATUS = re.compile(r"proposed|accepted|rejected|deprecated|superseded by ADR-(\d{4})")
-MAY_CHANGE = {"status", "review-by"}   # everything else in an accepted record is fixed
-
-def git(*args):
-    run = subprocess.run(["git", *args], capture_output=True, text=True, encoding="utf-8")
-    if run.returncode:
-        sys.exit("git failed: " + run.stderr.strip())
-    return run.stdout
-
-def parse(text):
-    """Return the fields at the top and the text below them."""
-    parts = text.replace("\r\n", "\n").split("---\n", 2)
-    if len(parts) < 3 or parts[0].strip():
-        return {}, text
-    pairs = (line.split(":", 1) for line in parts[1].splitlines() if ":" in line)
-    return {key.strip(): value.strip() for key, value in pairs}, parts[2].strip()
-
-def fixed(record):
-    fields, body = record
-    return {k: v for k, v in fields.items() if k not in MAY_CHANGE}, body
-
-base = git("merge-base", sys.argv[1] if len(sys.argv) > 1 else "origin/main", "HEAD").strip()
-old = {name: parse(git("show", base + ":" + name))
-       for name in git("ls-tree", "-r", "--name-only", base, "--", FOLDER).splitlines()
-       if re.search(r"/\d{4}-[^/]+\.md$", name)}
-now = {}
-for path in sorted(glob.glob(FOLDER + "/[0-9][0-9][0-9][0-9]-*.md")):
-    with open(path, encoding="utf-8") as record:
-        now[path.replace(os.sep, "/")] = parse(record.read())
-
-problems, revisit, numbers = [], [], {}
-today = datetime.date.today().isoformat()
-for name, (fields, _) in now.items():
-    number = os.path.basename(name)[:4]
-    if number in numbers:
-        problems.append(name + ": number already used by " + numbers[number])
-    numbers.setdefault(number, name)
-for name, (fields, _) in now.items():
-    status = fields.get("status", "")
-    match = STATUS.fullmatch(status)
-    if not match:
-        problems.append(name + ": unknown status '" + status + "'")
-    elif match[1] and match[1] not in numbers:
-        problems.append(name + ": replaced by ADR-" + match[1] + ", which does not exist")
-    if status == "proposed":
-        problems.append(name + ": still waits for a person's decision")
-    if status == "accepted":
-        for field in ("decision-makers", "revisit-when", "review-by"):
-            if not fields.get(field):
-                problems.append(name + ": '" + field + "' is empty")
-        if fields.get("review-by", "9999") <= today:
-            revisit.append(name + ": review was due on " + fields["review-by"])
-for name, record in old.items():
-    if record[0].get("status") == "proposed":
-        continue
-    if name not in now:
-        problems.append(name + ": was deleted. Mark it as superseded or deprecated")
-    elif fixed(now[name]) != fixed(record):
-        problems.append(name + ": a decided record was rewritten. Write a new one")
-
-for line in revisit:
-    print("REVISIT", line)
-for line in problems:
-    print("PROBLEM", line)
-print(len(now), "records,", len(problems), "problems,", len(revisit), "to revisit")
-sys.exit(1 if problems else 0)
-```
-
-- It reports open proposals, rewritten or deleted records, duplicate numbers, missing fields and links to missing records.
+- It reports open proposals, rewritten or deleted records, duplicate numbers, missing fields, a `review-by` that is not a date, and links to missing records.
 - It lists overdue reviews but does not fail because of them.
 - It reads `review-by` only. A person or a reviewer must judge `revisit-when`.
 - It cannot tell who accepted a record. Protect `docs/adr` with a required review, for example with a CODEOWNERS file on GitHub.
@@ -214,6 +113,6 @@ Run the script on a schedule, for example every three months. For each listed re
 
 ## Gaps
 
-- We tested the script in nine cases on Linux. It has not run on Windows, with a real agent, or in a pull request.
+- The script that stood on this page was tested in nine cases on Linux. The script in the plugin has tests that ran on Windows. It has not run on Linux, with a real agent, or in a pull request.
 - No study was found that shows whether records improve the code that agents write.
 - Decisions that affect several repositories need one shared place. That is not settled here.

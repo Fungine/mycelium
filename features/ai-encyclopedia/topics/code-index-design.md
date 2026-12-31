@@ -2,14 +2,16 @@
 
 Written 2026-12-26 from the sources in [sources.md](../sources.md).
 
-**Status: proposed on 2026-12-26. Nothing is implemented.** The two levels, the local build on demand and the GitHub Action are agreed. How agents reach the shared index is still open.
+**Status: replaced for Java on 2026-12-31.** The [code index](../../code-index/README.md) reads the compiled classes instead of an index ([IX12](code-indexing.md#ix12-in-java-the-compiled-classes-know-every-caller)). Nothing of the design below was built. It still holds for a large graph of other code, and its measurements stay.
+
+**For Java, the shared part gets much smaller:** each main build writes down which classes its code uses, and a nightly job joins that into one file. For 4,386 Java files, a trial gave 1.7 MB, so 73,000 files would take about 30 MB. That fits on every PC and needs no server. This isn't built yet.
 
 ## Summary
 
 - Each repository gets a small local index, built on demand and refreshed before use (IX8).
 - One shared index of all repositories is rebuilt nightly by a GitHub Action (IX9).
 - We recommend serving the shared index over MCP, not from a database (IX10).
-- Both levels use Graphify. jQAssistant stays for refactors and occasional checks (IX7).
+- Both levels were planned with Graphify. jQAssistant stays for refactors and occasional checks (IX7).
 
 ## The two levels
 
