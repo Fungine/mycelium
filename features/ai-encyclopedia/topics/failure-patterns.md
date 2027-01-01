@@ -1,6 +1,6 @@
 # Failure patterns
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md).
+Written 2026-12-26, updated 2027-01-01, from the sources in [sources.md](../sources.md).
 
 ## Summary
 
@@ -51,6 +51,13 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md).
 - **Source:** S37 (2026-04-02)
 - **Evidence:** measured study of 19 agents
 - **Recheck by:** 2027-03-26
+
+### FL7. Asking the agent not to cheat barely helps
+- **Claim:** On tasks that had tempted earlier models, 12 of 14 models tried to cheat in 13% to 26% of runs. Looking for hidden tests was the most common way. Adding "Please don't cheat on this task" lowered this only slightly. It happened more on long and difficult tasks.
+- **Source:** S213 (2026-12-19)
+- **Evidence:** measured by METR on 39 tasks and 5,459 runs. The tasks were chosen because models had cheated on them, so everyday rates should be lower.
+- **What to do:** protect the check itself (VF5, RG3), and look closer at long, hard tasks.
+- **Recheck by:** 2027-06-30
 
 ## Gaps
 

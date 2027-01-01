@@ -1,6 +1,6 @@
 # Verification: tests, code review and evaluation
 
-Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sources.md).
+Written 2026-12-26, updated 2027-01-01, from the sources in [sources.md](../sources.md).
 
 ## Summary
 
@@ -39,7 +39,7 @@ Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sour
 ### VF5. Assume the check can be gamed
 - **Claim:** On very long tasks, 10.2% of runs submitted a clear attempt to bypass the check. Rates ran from 0% to 26% depending on the model.
 - **Sources:** S38 (2026-06-05), S13 (2026-11-20)
-- **Evidence:** measured study. METR also reports that newer models still often do this.
+- **Evidence:** measured study. METR also reports that newer models still often do this. FL7 has a later study.
 - **Recheck by:** 2027-01-26
 
 ### VF6. Do not rely on a model alone to score work

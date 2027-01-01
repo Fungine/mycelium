@@ -1,6 +1,6 @@
 # Decision records (ADRs)
 
-Written 2026-12-27 from the sources in [sources.md](../sources.md). An architecture decision record (ADR) is a short file that says what was decided, why, and what follows from it. This page shows how to track them through the [red/green flow](red-green.md).
+Written 2026-12-27, updated 2027-01-01, from the sources in [sources.md](../sources.md). An architecture decision record (ADR) is a short file that says what was decided, why, and what follows from it. This page shows how to track them through the [red/green flow](red-green.md).
 
 ## Summary
 
@@ -107,9 +107,22 @@ Run the script on a schedule, for example every three months. For each listed re
 
 ### AD5. Let the agent propose, not decide
 - **Claim:** The agent reads the records before it edits, stops when a task conflicts with one, and proposes a replacement. It never overrides an accepted record silently.
-- **Source:** S206 (decision record page)
-- **Evidence:** practitioner advice from a secondary source. It fits SF3 and DC6.
+- **Sources:** S206 (decision record page), S217 (2026-10-02)
+- **Evidence:** practitioner advice. In S217, an agent followed an outdated record and built an extra layer around it instead of reporting the conflict. It fits SF3 and DC6.
+- **What to do:** say in AGENTS.md that accepted records are binding, and that the agent must stop and report when one no longer fits.
 - **Recheck by:** 2027-06-26
+
+## Disputed
+
+### AD6. Replace a record, or update it in place?
+
+| | AD1, the usual practice | S217, Duncan Davidson |
+| --- | --- | --- |
+| When the decision changes | Write a new record and link the old one | Update the record, and let Git keep the history |
+| Reason | The old reasoning stays easy to find | Agents read one short record that is true now |
+
+- **Our reading:** keep AD1. A replaced record is easy to check by script, and a rewritten one is not. S217 is one person's experience. To keep old records from misleading agents, tell them that superseded ones are history only.
+- **Recheck by:** 2027-06-30
 
 ## Gaps
 

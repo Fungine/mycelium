@@ -1,6 +1,6 @@
 # Code indexing: helping agents find their way
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md). Changed 2026-12-31 after our own tests on real Java and TypeScript code.
+Written 2026-12-26 from the sources in [sources.md](../sources.md). Changed 2026-12-31 after our own tests on real Java and TypeScript code, and checked again 2027-01-01.
 
 ## Summary
 
@@ -47,8 +47,9 @@ This table is our summary. The claims below give the sources.
 
 ### IX4. Graphify maps Java source without a build or a model
 - **Claim:** Graphify parses code locally into a graph and marks each link as read from the source or inferred. It is Apache 2.0, runs on Windows and Linux, and installs into both Claude Code and Droid. In Droid it adds instructions only, with no hook. Documents and images do need a model, so use its `--code-only` option for code alone.
-- **Sources:** S129 (version 0.9.133, 2026-12-23), S131 (2026-12-26)
+- **Sources:** S129 (version 0.9.133, 2026-12-23), S131 (2026-12-26), S222 (2026-12-30)
 - **Evidence:** project documentation, licence file and our tests
+- **What to do:** use 0.9.138 or newer. Before that, a crafted or shared graph file could make two commands print files from outside the project.
 - **Watch out for:** its optional hosted service is separate from the local tool. The installer changes the agent's settings and hooks.
 - **Recheck by:** 2027-01-26
 

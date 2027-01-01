@@ -1,6 +1,6 @@
 # Current state: tools, models and what they handle reliably
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md). This page dates fastest.
+Written 2026-12-26, updated 2027-01-01, from the sources in [sources.md](../sources.md). This page dates fastest.
 
 ## Summary
 
@@ -12,9 +12,9 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). This page da
 ## Current claims
 
 ### ST1. Default models changed in December 2026
-- **Claim:** GPT-6.3 Astra became the default in Codex CLI 0.177.3 on 2026-12-11. Claude Opus 5.6 and Sonnet 5.6 were released on 2026-12-21 and are reported as the Claude Code defaults from version 2.1.354.
-- **Sources:** S18 (2026-12-21), S19 (2026-12-11), S20 (2026-12-25), S47 (data to 2026-12-26)
-- **Evidence:** vendor announcements; the Claude Code default comes from S20, a secondary source
+- **Claim:** GPT-6.3 Astra became the default in Codex CLI 0.177.3 on 2026-12-11. Claude Opus 5.6 and Sonnet 5.6 were released on 2026-12-21 and are the Claude Code defaults on most plans from version 2.1.354. On Enterprise plans they are off until an admin turns them on.
+- **Sources:** S18 (2026-12-21), S19 (2026-12-11), S20 (2026-12-25), S47 (data to 2026-12-26), S221 (2026-12-21)
+- **Evidence:** vendor announcements and changelogs
 - **Recheck by:** 2027-01-26
 
 ### ST2. Agents do best where results can be checked automatically

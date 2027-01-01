@@ -1,6 +1,6 @@
 # Code index design: local and shared
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md).
+Written 2026-12-26, updated 2027-01-01, from the sources in [sources.md](../sources.md).
 
 **Status: replaced for Java on 2026-12-31.** The [code index](../../code-index/README.md) reads the compiled classes instead of an index ([IX12](code-indexing.md#ix12-in-java-the-compiled-classes-know-every-caller)). Nothing of the design below was built. It still holds for a large graph of other code, and its measurements stay.
 

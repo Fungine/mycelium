@@ -1,6 +1,6 @@
 # Windows and Linux: what differs for agents
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md). It covers Windows as the main platform and Bazzite, a Linux system with a read-only base.
+Written 2026-12-26, updated 2027-01-01, from the sources in [sources.md](../sources.md). It covers Windows as the main platform and Bazzite, a Linux system with a read-only base.
 
 ## Summary
 
@@ -47,6 +47,7 @@ Sources: S106, S107, S118, S119, S120, S121, S125. The Maven row is general know
 ### PL4. Block commands in both shells on Windows
 - **Claim:** Claude Code has separate Bash and PowerShell tools. A hook that inspects commands must match both. A deny rule for Bash turns PowerShell off without a warning, unless PowerShell has its own rule or is switched on explicitly.
 - **Source:** S121 (undated)
+- **Watch out for:** from version 2.1.358, auto mode checks an unclear `rm` in Git Bash itself, where it used to ask or refuse (S221). Add a deny rule if you never want such deletions.
 - **Evidence:** vendor documentation
 - **Recheck by:** 2027-01-26
 

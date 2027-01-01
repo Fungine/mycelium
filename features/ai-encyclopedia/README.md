@@ -1,6 +1,6 @@
 # Agentic programming knowledge base
 
-**Start here.** This page lists the best practices and the obsolete ones. Each line links to the topic with the details, sources and dates. State of the field as of 2026-12-27.
+**Start here.** This page lists the best practices and the obsolete ones. Each line links to the topic with the details, sources and dates. State of the field as of 2027-01-01.
 
 [Best practices](#best-practices) · [Obsolete practices](#obsolete-practices) · [Called obsolete, but not proven](#called-obsolete-but-not-proven) · [Still disputed](#still-disputed) · [All topics](#all-topics)
 
@@ -52,7 +52,7 @@ Agents now handle long tasks well when the result can be checked automatically (
 | Freeze tests while the agent makes them pass | Measured | [RG3](topics/red-green.md#rg3-freeze-the-tests-and-offer-an-honest-way-out) |
 | Ask for the command and its output, not a statement | Measured | [VF2](topics/verification.md#vf2-ask-for-evidence-not-a-statement), [FL3](topics/failure-patterns.md#fl3-reported-success-may-be-false) |
 | Run the feature as well as the tests | Advice | [VF3](topics/verification.md#vf3-run-the-feature-not-only-the-tests) |
-| Protect tests and rules, because agents sometimes weaken them | Measured | [VF5](topics/verification.md#vf5-assume-the-check-can-be-gamed), [DC6](topics/design-checks.md#dc6-protect-the-rules-from-the-agent) |
+| Protect tests and rules, because agents sometimes weaken them | Measured | [VF5](topics/verification.md#vf5-assume-the-check-can-be-gamed), [DC6](topics/design-checks.md#dc6-protect-the-rules-from-the-agent), [FL7](topics/failure-patterns.md#fl7-asking-the-agent-not-to-cheat-barely-helps) |
 | Read the tests the agent writes, especially mocks | Measured in part | [VF8](topics/verification.md#vf8-read-the-tests-the-agent-writes) |
 | Use a fresh reviewer, and treat its comments as suggestions | Advice | [VF4](topics/verification.md#vf4-use-a-reviewer-that-has-not-seen-the-work-being-done), [VF7](topics/verification.md#vf7-treat-ai-review-comments-as-suggestions) |
 
@@ -137,6 +137,7 @@ The full check of 14 such claims is in [Dead or current?](topics/dead-or-current
 | Should the agent write tests first? | [WF5](topics/workflows.md#wf5-should-the-agent-write-tests-first) |
 | Do agents lower code quality? | [EV4](topics/evidence.md#ev4-do-agents-lower-code-quality) |
 | How much does Ponytail save? | [SP3](topics/skill-packs.md#sp3-how-much-does-ponytail-save) |
+| When a decision changes, replace its record or update it? | [AD6](topics/decision-records.md#ad6-replace-a-record-or-update-it-in-place) |
 
 ## All topics
 
