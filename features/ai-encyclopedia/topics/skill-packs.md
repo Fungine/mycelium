@@ -1,18 +1,18 @@
 # Skill packs: Superpowers, Ponytail and others
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md). General advice on skills is in [tools-and-extensions.md](tools-and-extensions.md).
+Written 2026-12-26, updated 2027-01-01, from the sources in [sources.md](../sources.md). General advice on skills is in [tools-and-extensions.md](tools-and-extensions.md).
 
 ## Summary
 
 - Superpowers adds a full working method. Ponytail pushes the agent to write less code. They solve different problems (SP1, SP2).
 - Ponytail has one outside test, which found smaller gains than its author advertised (SP3).
-- We found no independent measurement of Superpowers (SP4).
+- In the first outside test of Superpowers, it solved no more issues and nearly doubled time and cost (SP6).
 
 ## Comparison
 
 | Pack | What it adds | Evidence found | Source |
 | --- | --- | --- | --- |
-| Superpowers | Brainstorm, plan, build with subagents and tests first, review | The project's own tests only | S53, S54 |
+| Superpowers | Brainstorm, plan, build with subagents and tests first, review | The project's own tests, and one outside test | S53, S54, S212 |
 | Ponytail | Rules to write only what the task needs, plus review and audit commands | One outside test, and the author's benchmark | S55, S56 |
 | GitHub Spec Kit | Specs, plans and tasks before code | Studied as part of S40 | S57 |
 | OpenSpec | A proposal, spec and task list for each change | Studied as part of S40 | S57 |
@@ -45,6 +45,15 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). General advi
 - **Sources:** S25 (2026-02-13, revised 2026-06-14), S56 (2026-07-28)
 - **Evidence:** our recommendation. S25 found that smaller skill sets did better, and S56 shows results depend on the task.
 - **Recheck by:** 2027-03-26
+
+### SP6. Superpowers did not solve more issues in an outside test
+- **Claim:** The average solve rate was 53.8% without it and 52.3% with it, which is no clear difference. Time for each attempt rose 92%, and estimated cost rose 87%. One of the models clearly did worse.
+- **Source:** S212 (2026-12-12)
+- **Evidence:** measured on 42 issues with five attempts each way. The author works at OpenAI.
+- **Watch out for:** articles that retell this test give other figures. Ours are from the author's own page.
+- **Applies to:** Codex only. Claude Code and Droid were not tested. It measured solved issues, not whether plans and reviews help people.
+- **What to do:** use it where you want its plans and reviews, not to get more issues solved (SP5).
+- **Recheck by:** 2027-03-31
 
 ## Disputed
 

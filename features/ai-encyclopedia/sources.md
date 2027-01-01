@@ -1,6 +1,6 @@
 # Source log
 
-"Copy read" is the date of the page copy we read. Many were stored copies older than 2026-12-26, so a later edit could be missing. Most pages were read through extracted summaries rather than in full.
+"Copy read" is the date of the page copy we read. Many were stored copies from before the page was written, so a later edit could be missing. Most pages were read through extracted summaries rather than in full.
 
 | ID | Source | Type | Published | Copy read | Used in |
 | --- | --- | --- | --- | --- | --- |
@@ -110,7 +110,7 @@
 | S104 | [Droid skills](https://docs.factory.com/harness/skills.md) | Vendor docs | Undated | 2026-12-26 | claude-code-and-droid, CD2 |
 | S105 | [Droid plugins](https://docs.factory.com/harness/plugins.md) | Vendor docs | Undated | 2026-12-24 | CD2 |
 | S106 | [Droid hooks](https://docs.factory.com/harness/hooks.md) | Vendor docs | Undated | 2026-12-26 | agent-loops, claude-code-and-droid, CD3, CD5, FM4, TL3, windows-and-linux, PL1, PL2 |
-| S107 | [Factory release notes](https://docs.factory.com/changelog/release-notes) | Vendor changelog | Entries to 2026-12-25 | 2026-12-26 | claude-code-and-droid, CD4, CD8, windows-and-linux, PL3 |
+| S107 | [Factory release notes](https://docs.factory.com/changelog/release-notes) | Vendor changelog | Entries to 2026-12-25 | 2027-01-01 | claude-code-and-droid, CD4, CD8, windows-and-linux, PL3 |
 | S108 | [Droid CLI reference](https://docs.factory.com/droid-cli/cli-reference.md) | Vendor docs | Undated | 2026-12-26 | agent-loops, claude-code-and-droid, CD4, PT4 |
 | S109 | [Factory Missions](https://docs.factory.com/missions/overview.md) | Vendor docs | Undated | 2026-12-26 | CD6 |
 | S110 | [Factory workstreams](https://docs.factory.com/workstreams/overview.md) | Vendor docs | Undated | 2026-12-26 | claude-code-and-droid, CD6 |
@@ -134,7 +134,7 @@
 | S128 | [Droid interaction modes](https://docs.factory.com/autonomy-and-safety/specification-mode.md) | Vendor docs | Undated | Date not reported | claude-code-and-droid |
 | S129 | [Graphify repository](https://github.com/Graphify-Labs/graphify) | Project docs and our own trial | Version 0.9.133, 2026-12-23 | 2026-12-26 | IX4, IX5 |
 | S130 | [Code graph benchmark, PipesHub](https://pipeshub.com/blog/code-graph-benchmark) | Vendor benchmark | 2026-10-22 | 2026-12-26 | IX6, code-indexing |
-| S131 | [Graphify and jQAssistant compared, mycelium](https://github.com/Fungine/mycelium/blob/d8b5b614868e91ddaae30fb6c3616ce2d2aebd95/features/graphify-index/docs/comparison-2026-12-26.md) | Our own test | 2026-12-26 | 2026-12-26 | IX8, IX9, IX10, IX11, IX4, IX7, code-indexing |
+| S131 | [Graphify and jQAssistant compared, mycelium](https://github.com/Fungine/mycelium/blob/6a9ebd087c9c9db001029e480872c1cebe520914/features/code-index/docs/measurements.md) | Our own test | 2026-12-26, extended 2026-12-31 | 2027-01-01 | IX8, IX9, IX10, IX11, IX4, IX7, IX12, IX13, IX14, code-indexing |
 | S132 | [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) | Vendor docs | Undated | 2026-12-26, read for the comparison in S131 | IX9 |
 | S133 | [Notes from Claude coding, Andrej Karpathy](https://x.com/karpathy/status/2015883857489522876) | Practitioner post | 2026-01-26 | 2026-12-26, through a search copy and a mirror | karpathy, KP1, KP3, KP9 |
 | S134 | [Software Is Changing (Again), Andrej Karpathy, transcript](https://cdn.billmill.org/static/yt-transcribe/karpathy/httpswwwyoutubecomwatchvLCEmiRjPEtQ.html) | Talk transcript | 2025-06-17 | 2026-12-26 | karpathy, KP2, KP8 |
@@ -215,3 +215,14 @@
 | S209 | [Documenting architecture decisions, Michael Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) | Practitioner article | 2011-11-15 | 2026-12-26 | AD1 |
 | S210 | [Architecture decision record, Martin Fowler](https://www.martinfowler.com/bliki/ArchitectureDecisionRecord.html) | Practitioner article | 2026-03-24 | 2026-12-26 | AD1, AD2 |
 | S211 | [MADR template](https://adr.github.io/madr) | Project docs | Version 4.0.0, 2024-09-17 | Date not reported | decision-records |
+| S212 | [Superpowers tested in Codex, Randal Olson](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/) | Practitioner test | 2026-12-12 | 2026-12-31 | skill-packs, SP6 |
+| S213 | [Five basic questions about reward hacking, METR](https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/) | Independent study | 2026-12-19 | 2026-12-31, most of the page | FL7 |
+| S214 | [CompactionBench, Microsoft Research](https://microsoft.com/en-us/research/publication/benchmarking-long-horizon-agent-context-compaction-with-compactionbench) | Study, not peer reviewed | 2026-11-01 | 2027-01-01, summary only | CM5 |
+| S215 | [Instruction file poisoning, Cloud Security Alliance](https://labs.cloudsecurityalliance.org/research/csa-research-note-agent-instruction-file-poisoning-20261027/) | Security guidance | 2026-10-27 | 2026-12-31 | SF8 |
+| S216 | [GhostApproval, Infosecurity Magazine](https://www.infosecurity-magazine.com/news/ghostapproval-flaw-ai-coding) | News report | July 2026 | Date not reported | SF9 |
+| S217 | [Coding agents love decision records, Duncan Davidson](https://oreilly.com/radar/coding-agents-love-decision-records/) | Practitioner article | 2026-10-02 | 2027-01-01 | AD5, AD6 |
+| S218 | [Detecting reward hacking in coding agent evaluations](https://www.alphaxiv.org/abs/2612.reward-hacking-coding-agent-evaluations) | Study, origin not confirmed | 2026-12-27 | 2027-01-01, not used |  |
+| S219 | [Agentic problems, agentic cures, Rootly](https://rootly.com/blog/agentic-problems-agentic-cures-2026-recap.md) | Vendor article | 2026-12-04 | 2026-12-31, not used |  |
+| S220 | [CI in 2027, Chainguard](https://www.chainguard.dev/unchained/ci-in-2027-why-the-future-of-coding-needs-instant-back-pressure) | Vendor article | 2026-11-09 | 2027-01-01, not used |  |
+| S221 | [Claude Code changelog](https://code.claude.com/docs/en/changelog.md) | Vendor changelog | Entries to 2.1.358, 2026-12-24 | 2027-01-01 | CM4, ST1, PL4 |
+| S222 | [Graphify changelog](https://raw.githubusercontent.com/Graphify-Labs/graphify/HEAD/CHANGELOG.md) | Project changelog | Version 0.9.139, 2026-12-30 | 2027-01-01, newest entries | IX4 |

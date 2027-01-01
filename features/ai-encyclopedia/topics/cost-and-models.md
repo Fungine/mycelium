@@ -1,6 +1,6 @@
 # Cost and model choice
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md). Prices are left out because they change quickly.
+Written 2026-12-26, updated 2027-01-01, from the sources in [sources.md](../sources.md). Prices are left out because they change quickly.
 
 ## Summary
 
@@ -32,10 +32,18 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). Prices are l
 
 ### CM4. Match the model and effort to the task
 - **Claim:** Use a smaller model for simple jobs such as collecting files, and raise the effort setting for hard ones. Writing "think hard" in the prompt is not the main control.
-- **Sources:** S7 (undated), S49 (2026-06-30)
+- **Sources:** S7 (undated), S49 (2026-06-30), S221 (2026-12-21)
 - **Evidence:** vendor guidance
 - **Applies to:** Claude Code
+- **Watch out for:** on Opus 5.6 and Sonnet 5.6, effort starts at medium. A level saved for the 5.5 models does not carry over, so set it again with `/effort`.
 - **Recheck by:** 2027-01-26
+
+### CM5. The few sessions that get compacted use much of the tokens
+- **Claim:** Only 7.8% of sessions were long enough to be compacted, but they used 44.2% of all tokens. Compaction also made people wait and sharply reduced reuse of the cache.
+- **Source:** S214 (2026-11-01)
+- **Evidence:** measured on 13.5 million GitHub Copilot sessions. We read the summary only, and the authors propose their own method.
+- **What to do:** end long sessions at a natural break, as C5 advises. This advice is ours.
+- **Recheck by:** 2027-06-30
 
 ## Gaps
 

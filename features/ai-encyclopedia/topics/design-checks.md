@@ -25,7 +25,7 @@ Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sour
 | Module and layer boundaries | Spring Modulith, ArchUnit | Exact |
 | Domain-driven design roles | jMolecules rules | Exact, once the code is annotated |
 | Formatting and imports | Spotless | Exact |
-| Impact on other repositories | Graphify for everyday checks, jQAssistant before a refactor (IX7) | High but not complete, and Graphify misses Spring XML |
+| Impact on other repositories | Compiled classes and a text search for Java, Graphify for web and mobile code (IX12, IX13) | High for Java that is compiled. Reflection stays invisible |
 | Decisions in prose, naming, fit with the domain | Fresh reviewer agent | Judgement |
 | Whether the design is right | A person | Judgement |
 

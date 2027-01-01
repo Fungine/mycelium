@@ -52,7 +52,7 @@ Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sour
 - **Recheck by:** 2027-06-26
 
 ### LC7. Change shared interfaces in three steps
-- **Claim:** Add the new form, move the callers, then remove the old form. Give the agent each step as a separate task. The code index can show which callers are left (IX7).
+- **Claim:** Add the new form, move the callers, then remove the old form. Give the agent each step as a separate task. The code index can show which callers are left (IX12).
 - **Source:** S206 (parallel change page)
 - **Evidence:** established practice. The use of the index is our suggestion.
 - **Recheck by:** 2027-06-26

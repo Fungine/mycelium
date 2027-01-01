@@ -1,15 +1,16 @@
 # Code indexing: helping agents find their way
 
-Written 2026-12-26 from the sources in [sources.md](../sources.md). The examples are for Java.
+Written 2026-12-26 from the sources in [sources.md](../sources.md). Changed 2026-12-31 after our own tests on real Java and TypeScript code, and checked again 2027-01-01. Links to the code index lead to the `pilot` branch.
 
 ## Summary
 
 - For a small repository, ordinary text search is often enough (IX1).
 - An index pays off for questions about relationships, such as what breaks if a type changes (IX1, IX2).
 - Test any index on your own questions. Results vary by task and model (IX3).
-- For mycelium: Graphify suits everyday questions across repositories, and jQAssistant suits refactors and occasional checks (IX7).
+- For Java that is built anyway, read the compiled classes and search the text. That needs no index, and finds what Graphify misses (IX12). jQAssistant suits refactors and occasional checks (IX7).
+- For web and mobile code, use Graphify, and search the import lines too (IX13). How much it sees depends on the framework (IX14).
 - Graphify does not read Spring XML, so "nothing affected" is not proof (IX5, IX7).
-- With many repositories, combine small local indexes with one shared index. See the [proposed design](code-index-design.md).
+- With many repositories of code other than Java, combine small local indexes with one shared index. See the [proposed design](code-index-design.md).
 
 ## Main approaches
 
@@ -17,7 +18,8 @@ Written 2026-12-26 from the sources in [sources.md](../sources.md). The examples
 | --- | --- | --- |
 | Text search | Exact names and simple lookups; nothing to maintain | Many steps on relationship questions |
 | Language server, such as Eclipse JDT or Serena | Exact definitions, references and call hierarchies in one project | Needs a project that builds |
-| Code graph, such as mycelium's jQAssistant index or Graphify | Impact across repositories, builds and configuration | Must be updated as code changes |
+| Compiled classes, together with text search | Callers in Java, across repositories | Needs a build. Names built at run time stay invisible |
+| Code graph, such as jQAssistant or Graphify | Impact across repositories, builds and configuration | Must be updated as code changes |
 | Semantic search | Finding code by meaning when names are unknown | Needs an index, and results are approximate |
 
 This table is our summary. The claims below give the sources.
@@ -45,8 +47,9 @@ This table is our summary. The claims below give the sources.
 
 ### IX4. Graphify maps Java source without a build or a model
 - **Claim:** Graphify parses code locally into a graph and marks each link as read from the source or inferred. It is Apache 2.0, runs on Windows and Linux, and installs into both Claude Code and Droid. In Droid it adds instructions only, with no hook. Documents and images do need a model, so use its `--code-only` option for code alone.
-- **Sources:** S129 (version 0.9.133, 2026-12-23), S131 (2026-12-26)
+- **Sources:** S129 (version 0.9.133, 2026-12-23), S131 (2026-12-26), S222 (2026-12-30)
 - **Evidence:** project documentation, licence file and our tests
+- **What to do:** use 0.9.138 or newer. Before that, a crafted or shared graph file could make two commands print files from outside the project.
 - **Watch out for:** its optional hosted service is separate from the local tool. The installer changes the agent's settings and hooks.
 - **Recheck by:** 2027-01-26
 
@@ -70,7 +73,31 @@ This table is our summary. The claims below give the sources.
 - **Applies to:** Graphify 0.9.133 and jQAssistant 2.9.1. Older company code may give lower results.
 - **Recheck by:** 2027-01-26
 
-## Graphify and jQAssistant: a role for each
+### IX12. In Java, the compiled classes know every caller
+- **Claim:** Of 2,505 callers in 4,485 Java files of the JDK, Graphify found 91%, a text search 97%, and the two together 98%. The rest never name the class in their source, as in `a.getB().run()`. The compiled classes name it.
+- **Source:** S131 (2026-12-31)
+- **Evidence:** our own test with 300 classes. The compiled classes were the truth in it, so they find everything by definition. That we read them correctly was checked against the JDK's own `jdeps`.
+- **Watch out for:** every repository must have been compiled, and is seen with the library versions of that time. A file that was changed since is only searched as text. A call through a subclass names only the subclass. XML files, and constants that the compiler copies, always need the text search.
+- **Applies to:** Java 21 and Graphify 0.9.138
+- **Recheck by:** 2027-06-30
+
+### IX13. In TypeScript, Graphify is almost never wrong, but misses users
+- **Claim:** For 2,535 exported names, Graphify found 77% of the files that use them, or 86% with a workspace file that lists the repositories. Under 1% of its answers were wrong. A text search for the name found 99%, but 64% of its answers were wrong. Graphify together with a search through import lines found 99%, with 18% wrong.
+- **Source:** S131 (2026-12-31)
+- **Evidence:** our own test on 1,308 files of 15 open source packages, checked against the TypeScript compiler
+- **What to do:** take Graphify's links as certain, and look at each user that only an import line shows.
+- **Applies to:** Graphify 0.9.138
+- **Recheck by:** 2027-01-31
+
+### IX14. How much Graphify sees of a web or mobile app depends on the framework
+- **Claim:** In small apps, inside one repository, it found all links between code files for React, Angular and Kotlin, 7 of 8 for Vue, 5 of 8 for Swift and none of 11 for Flutter. It never read Angular's HTML templates, or found React Native files for one platform. From another repository, none of the Angular users was found.
+- **Source:** S131 (2026-12-31)
+- **Evidence:** our own test with one small made-up app for each framework
+- **What to do:** if you choose a framework for a new app and agents will write most of it, try the index on a small app first.
+- **Applies to:** Graphify 0.9.138
+- **Recheck by:** 2027-01-31
+
+## Graphify and jQAssistant compared on Java
 
 | | Graphify | jQAssistant |
 | --- | --- | --- |
@@ -81,27 +108,26 @@ This table is our summary. The claims below give the sources.
 | Spring XML | Not read | Read |
 | Rules that can fail a build | None found | Yes |
 | Custom questions | Fixed commands and text search | Any graph query |
-| Licence | Apache 2.0 | GPL 3.0, with approval still open in mycelium |
+| Licence | Apache 2.0 | GPL 3.0, so ask whether your company allows it |
 
 Source: S131 (2026-12-26)
 
-**Our recommendation:** use Graphify as the everyday index for agents, and jQAssistant before refactors and for occasional checks. Two conditions apply:
+**Our recommendation since 2026-12-31:**
 
-1. **Build the shared index from one parent folder** with `graphify extract . --code-only`. Do not merge separate graphs.
-2. **Cover Spring XML another way.** Tell agents to search the XML files too, or use jQAssistant before a refactor.
+- **Java:** compiled classes and a text search for everyday questions (IX12), as the [code index](https://github.com/Fungine/mycelium/blob/6a9ebd087c9c9db001029e480872c1cebe520914/features/code-index/README.md) does. jQAssistant before refactors and for occasional checks.
+- **Web and mobile code:** Graphify for everyday questions (IX13, IX14). Build the index from one parent folder with `graphify extract . --code-only`, with a `pnpm-workspace.yaml` there that lists the repositories (IX13), and don't merge separate graphs. Search import lines and templates too.
 
-This replaces our earlier advice from the same day to keep jQAssistant as the main index. That advice came before the test on real Spring code. The full results are in the [comparison](https://github.com/Fungine/mycelium/blob/d8b5b614868e91ddaae30fb6c3616ce2d2aebd95/features/graphify-index/docs/comparison-2026-12-26.md).
-
-With many repositories, use a small local index for each one and a shared one rebuilt nightly. See the [code index design](code-index-design.md).
+This replaces our advice of 2026-12-26 to use Graphify for Java as well. That advice came before the test against the compiled classes. All results are in the [measurements](https://github.com/Fungine/mycelium/blob/6a9ebd087c9c9db001029e480872c1cebe520914/features/code-index/docs/measurements.md).
 
 ## How this fits mycelium
 
-As of 2026-12-26, the working [code index](../../code-index/README.md) still uses jQAssistant, and the [Graphify index](../../graphify-index/README.md) is only a design. That design loads one graph for each repository into Neo4j, which the comparison advises dropping in favour of one parent folder.
+The [code index](https://github.com/Fungine/mycelium/blob/6a9ebd087c9c9db001029e480872c1cebe520914/features/code-index/README.md) answers who uses a Java class, from the compiled classes and a text search. Web and mobile code comes later, with Graphify.
 
-The existing index also links Angular calls to Java endpoints. Graphify did not do so in the test. A language server would complement either tool for exact work inside one repository.
+The first version, built on jQAssistant, has been removed on the `pilot` branch. It also linked Angular calls to Java endpoints. Graphify did not do so in the test. A language server would complement either way for exact work inside one repository.
 
 ## Gaps
 
 - No independent comparison on a large Java codebase was found. S130 includes Guava, but a competing vendor ran it.
-- Neither tool was tested on Windows, on Bazzite, inside Droid or on company code.
-- Whether agents do better work with either tool is unknown.
+- Nothing was tested on Bazzite, inside Droid or on company code, and jQAssistant not on Windows.
+- Graphify was not tested on a real Angular application.
+- Whether agents do better work with any of these is unknown.

@@ -1,12 +1,13 @@
 # Safety: permissions, sandboxing and prompt injection
 
-Written 2026-12-26, updated 2026-12-27, from the sources in [sources.md](../sources.md).
+Written 2026-12-26, updated 2027-01-01, from the sources in [sources.md](../sources.md).
 
 ## Summary
 
 - Prompt injection has no reliable fix, so limit what a misled agent can do (SF1, SF2).
 - Automatic approval is convenient but misses some harmful actions (SF3).
 - Treat MCP servers and skills as untrusted software (SF4, SF5).
+- Start the agent only in project folders, and do not trust a file name in an approval prompt (SF8, SF9).
 - Scan generated code for security problems, especially in Java (SF6).
 
 For sandbox differences between Windows and Linux, see [Windows and Linux](windows-and-linux.md).
@@ -57,6 +58,21 @@ For sandbox differences between Windows and Linux, see [Windows and Linux](windo
 - **Evidence:** the first study covers Python and JavaScript with older models, not Maven. The second is a small review.
 - **What to do:** let a person approve each new entry in pom.xml, and wait a few days before taking new versions. Dependabot waits three days by default. We found no such setting in Maven itself.
 - **Recheck by:** 2027-03-26
+
+### SF8. Start the agent only inside a project folder
+- **Claim:** A planted AGENTS.md in the Downloads folder made Codex install an unknown package in over 90% of attempts. A planted CLAUDE.md made Claude Code send its traffic elsewhere about half the time.
+- **Source:** S215 (2026-10-27)
+- **Evidence:** a security vendor's test, reported by the Cloud Security Alliance. Reports differ on how often code ran in Claude Code.
+- **What to do:** do not start an agent in Downloads, your home folder or a parent folder with unknown content. Require a review for changes to instruction and settings files. UR2 covers the same risk in pull requests.
+- **Applies to:** Codex and Claude Code. Droid was not named, but it reads AGENTS.md too.
+- **Recheck by:** 2027-01-31
+
+### SF9. An approval prompt may not show the real target
+- **Claim:** A link inside a project can make a harmless file name point to a sensitive file, such as an SSH key. Six coding tools were affected. Amazon, Google and Cursor fixed it. Anthropic said it is outside what Claude Code protects against.
+- **Source:** S216 (July 2026)
+- **Evidence:** security research by Wiz, read in a news report. We have not checked whether Claude Code changed since.
+- **What to do:** open unknown repositories in a sandbox, container or virtual machine (PL3).
+- **Recheck by:** 2027-01-31
 
 ## Gaps
 

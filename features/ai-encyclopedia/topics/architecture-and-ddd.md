@@ -74,13 +74,13 @@ Sources: S58 to S65 and S99
 
 ## How this fits mycelium
 
-The [code index](../../code-index/README.md) already scans every repository with jQAssistant into a read-only graph that agents query over MCP. A suggested order, not yet tested:
+We have [measured jQAssistant](https://github.com/Fungine/mycelium/blob/6a9ebd087c9c9db001029e480872c1cebe520914/features/code-index/docs/measurements.md) on code split into modules. A suggested order, not yet tested:
 
 1. **Write package-based ArchUnit rules** for the main boundaries, and freeze existing violations (AR3). This needs no annotations. In Spring applications already arranged in modules, Spring Modulith adds ready-made checks for boundaries and cycles.
 2. **Annotate one bounded context** with jMolecules and add its rules (AR4).
-3. **Try jQAssistant's jMolecules plugin** on the code index for checks across repositories, which ArchUnit tests in a single repository do not cover.
+3. **Try jQAssistant's jMolecules plugin** for checks across repositories, which ArchUnit tests in a single repository do not cover.
 
-Check the plugin before planning around step 3. Its documentation names version 2.1.0, but the newest one we found on Maven Central was 2.1.0-M4 from April 2024. The code index uses jQAssistant 2.9.1, and we have not tested them together.
+Check the plugin before planning around step 3. Its documentation names version 2.1.0, but the newest one we found on Maven Central was 2.1.0-M4 from April 2024. We measured jQAssistant 2.9.1, and have not tested them together.
 
 ## Gaps
 
